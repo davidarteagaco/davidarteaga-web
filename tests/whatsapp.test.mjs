@@ -8,6 +8,7 @@ process.env.WHATSAPP_TOKEN = "t";
 process.env.WHATSAPP_VERIFY_TOKEN = "verifica";
 process.env.OWNER_WHATSAPP = "573000000000";
 process.env.LEADS_WEBHOOK_URL = "https://leads.example/hook";
+process.env.DAVID_WA = "573225347242";
 
 let sent = [];
 let leads = [];
@@ -42,6 +43,7 @@ function checkLimits(m) {
     }
   } else {
     assert.ok(i.action.button.length <= 20);
+    for (const s of i.action.sections) assert.ok(!s.title || s.title.length <= 24, "sección: " + s.title);
     const rows = i.action.sections.flatMap((s) => s.rows);
     assert.ok(rows.length <= 10, "más de 10 filas");
     for (const r of rows) {
@@ -124,7 +126,7 @@ test("ids manipulados vuelven al menú", async () => {
 });
 
 test("todas las respuestas del menú respetan los límites", async () => {
-  for (const id of ["fabricas", "comercial", "productividad", "tools", "resultado", "charlas", "redes", "david", "menu"]) {
+  for (const id of ["banca", "fabricas", "comercial", "productividad", "tools", "resultado", "charlas", "redes", "david", "menu"]) {
     reset();
     await bot.handleMessage(tap(id), contact);
     assert.ok(sent.length > 0, id);
@@ -146,4 +148,55 @@ test("webhook: verificación y firma", async () => {
   const res = await bot.POST(new Request("https://x/api/whatsapp", { method: "POST", body: raw, headers: { "x-hub-signature-256": "sha256=bad" } }));
   assert.equal(res.status, 401);
   delete process.env.WHATSAPP_APP_SECRET;
+});
+
+test("hablar con David entrega el enlace a su WhatsApp personal", async () => {
+  reset();
+  await bot.handleMessage(tap("david"), contact);
+  const body = sent.map((m) => m.text?.body || m.interactive?.body?.text).join("\n");
+  assert.match(body, /wa\.me\/573225347242/);
+  assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
+});
+
+test("portafolio: 7 servicios comerciales, 6 de productividad y 10 de banca", () => {
+  assert.equal(bot.COMERCIAL.length, 7);
+  assert.equal(bot.PRODUCTIVIDAD.length, 6);
+  assert.equal(bot.BANCA.length, 10);
+});
+
+test("banca: lista de productos, ficha sin tasas y aviso a David", async () => {
+  reset();
+  await bot.handleMessage(tap("banca"), contact);
+  assert.equal(sent[0].interactive.type, "list");
+  assert.equal(sent[0].interactive.action.sections.flatMap((s) => s.rows).length, 10);
+  sent.forEach(checkLimits);
+  for (let i = 0; i < 10; i++) {
+    reset();
+    await bot.handleMessage(tap("b" + i), contact);
+    sent.forEach(checkLimits);
+    const body = sent.map((m) => m.text?.body || m.interactive?.body?.text).join("\n");
+    assert.match(body, /sujeto a estudio y aprobación/);
+    assert.doesNotMatch(body, /\d+\s*%|tasa de \d/i, "no debe dar tasas");
+    assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
+  }
+});
+
+test("enlaces del portafolio llegan al servicio o producto correcto", () => {
+  const r = (t) => bot.route("Hola David, quiero información sobre " + t);
+  assert.equal(r("Cupo de tesorería del Banco Agrario"), "b0");
+  assert.equal(r("Libranza compra de obligaciones del Banco Agrario"), "b8");
+  assert.equal(r("Libranza libre inversión del Banco Agrario"), "b9");
+  assert.equal(r("Crédito de libre destinación del Banco Agrario"), "b7");
+  assert.equal(r("Vivienda No VIS del Banco Agrario"), "b4");
+  assert.equal(r("Vivienda VIS del Banco Agrario"), "b3");
+  assert.equal(r("Embudo de ventas y ciclo comercial"), "comercial");
+  assert.equal(r("Análisis de cargas laborales"), "productividad");
+  assert.equal(bot.route("Necesito un crédito"), "banca");
+});
+
+test("audios y fotos: se remiten al WhatsApp personal de David", async () => {
+  reset();
+  await bot.handleMessage({ id: "m" + n++, from: "573111111111", type: "audio", audio: { id: "x" } }, contact);
+  const body = sent.map((m) => m.text?.body || m.interactive?.body?.text).join("\n");
+  assert.match(body, /wa\.me\/573225347242/);
 });
