@@ -1,23 +1,67 @@
-# Bot de WhatsApp (API oficial de Meta)
+# Bot de WhatsApp del ecosistema David Arteaga®
 
-Código: `api/whatsapp.mjs`. Webhook: `https://davidarteaga.co/api/whatsapp`.
+Código: `api/whatsapp.mjs` · Pruebas: `node --test tests/whatsapp.test.mjs` · Webhook: `https://www.davidarteaga.co/api/whatsapp`
 
-## Qué hace
-- Saluda y muestra un menú: diagnóstico gratuito, Fábricas de Productividad, gestión comercial, productividad laboral, conferencias y "Hablar con David".
-- Si la persona escribe un mensaje largo (sus datos o su necesidad), confirma recibido y puede avisar a otro número de David.
-- Valida la firma de Meta en cada mensaje e ignora lo que David escribe desde la app (coexistencia).
+## Arquitectura
+
+```
+Instagram (bio, historias, reels) ─┐
+Web (formulario, calculadoras)  ───┼─► wa.me / davidarteaga.co/whatsapp|diagnostico|agendar
+Google, tarjetas, firma de correo ─┘                     │
+                                                         ▼
+                              WhatsApp 322 534 7242 (app Business + Cloud API, coexistencia)
+                                                         │  webhook firmado por Meta
+                                                         ▼
+                              Vercel · api/whatsapp.mjs (flujos sin IA generativa)
+                                 │            │                 │
+                       Aviso a David   Registro de contactos   Pausa del bot cuando
+                       (WhatsApp)      (Redis y/o Hoja)        David responde desde la app
+```
+
+- **Sin IA generativa**: flujos estructurados (menú, diagnóstico, agenda, derivación). Cumple la política de Meta vigente desde el 15-ene-2026, que prohíbe asistentes de propósito general y permite bots de atención, agenda y calificación de contactos.
+- **Coexistencia**: David sigue usando la app WhatsApp Business en su celular. Cuando escribe a un contacto, el bot se calla en ese chat 12 horas (requiere Redis).
+- **Sin base de datos obligatoria**: el diagnóstico guarda las respuestas en el id de cada botón. Redis y la Hoja de contactos son opcionales.
+
+## Entradas al bot
+
+| Enlace | Texto prellenado | Flujo |
+|---|---|---|
+| `davidarteaga.co/whatsapp` (bio de Instagram) | Hola | Bienvenida y menú |
+| `davidarteaga.co/diagnostico` (historias, reels, firma) | Quiero el diagnóstico rápido | Diagnóstico |
+| `davidarteaga.co/agendar` | Quiero agendar una sesión | Agenda |
+| Botón en cada calculadora de `/finanzas` | Quiero revisar mi resultado de … | Revisión de resultado y aviso a David |
+| Formulario de asesoría de la web | Datos del formulario | Registro de solicitud y aviso a David |
+
+Palabras que también activan flujos: diagnóstico, agendar/cita/sábado, herramienta/calculadora, fábricas/programa, Instagram/redes, conferencia/taller, productividad, ventas, «hablar con David», «menú».
+
+## Flujos
+
+1. **Diagnóstico rápido (7 preguntas)**: sector, personas vinculadas, medición de ventas por cliente, conversión, productividad por trabajador, procesos y metas, reto principal. Entrega: nivel de brecha en ventas y productividad, por dónde empezar, 2 o 3 calculadoras según el reto y una lectura de requisitos básicos de Fábricas de Productividad (sector y mínimo 4 personas). Aclara que es una lectura preliminar.
+2. **Agendar sesión**: sábado presencial en Medellín, Caucasia u otro municipio de Antioquia, o videollamada de 2 horas cualquier día; franja mañana o tarde. David confirma fecha y hora. Si se configura `CALENDAR_URL`, se ofrece el enlace de agenda.
+3. **Información**: Fábricas de Productividad, gestión comercial, productividad laboral, conferencias, herramientas gratuitas, redes.
+4. **Derivación a David**: «Hablar con David», mensajes largos, audios, fotos o documentos. Se avisa a David y el bot se pausa en ese chat.
+5. **Registro de contactos**: cada diagnóstico, agenda o solicitud se guarda con fecha, número, nombre de perfil, motivo y texto.
 
 ## Puesta en marcha (una sola vez)
-1. **Meta Business**: en business.facebook.com, verificar el portafolio comercial de David Arteaga®.
-2. **App de Meta**: en developers.facebook.com, crear una app tipo "Business" y agregar el producto **WhatsApp**.
-3. **Conectar el número 322 534 7242 con coexistencia**: el número debe llevar al menos 7 días activo en la app WhatsApp Business (versión actualizada). En el registro elegir conectar el número existente de la app; así se sigue usando la app en el celular.
-4. **Token permanente**: en Configuración del negocio → Usuarios del sistema, crear un usuario del sistema con permisos `whatsapp_business_messaging` y `whatsapp_business_management`, y generar el token.
-5. **Variables en Vercel** (Settings → Environment Variables): `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, `WHATSAPP_VERIFY_TOKEN` (texto que tú defines), `WHATSAPP_APP_SECRET`. Opcional: `OWNER_WHATSAPP` (otro número de David para avisos) y `OWNER_TEMPLATE`. Después, hacer "Redeploy".
-6. **Webhook**: en la app de Meta → WhatsApp → Configuración: URL `https://davidarteaga.co/api/whatsapp`, token de verificación = `WHATSAPP_VERIFY_TOKEN`, y suscribir el campo `messages`.
-7. **Prueba**: escribir "Hola" al número desde otro celular.
 
-## Costos (Meta)
-Desde el 1 de octubre de 2026 Meta cobra los mensajes de servicio (respuestas dentro de la ventana de 24 horas), con 1.000 mensajes de servicio gratis por número al mes. Las plantillas de marketing siempre se cobran. Revisar tarifas vigentes para Colombia en la documentación de precios de Meta antes de activar campañas.
+1. **Meta Business**: en business.facebook.com, verificar el portafolio comercial de David Arteaga® (documento de la empresa o RUT y dominio davidarteaga.co).
+2. **App de Meta**: en developers.facebook.com, crear una app tipo «Business» y agregar el producto **WhatsApp**.
+3. **Conectar el 322 534 7242 con coexistencia**: el número debe llevar al menos 7 días activo en la app WhatsApp Business actualizada. En el registro, elegir conectar el número existente de la app.
+4. **Token permanente**: Configuración del negocio → Usuarios del sistema → crear usuario con permisos `whatsapp_business_messaging` y `whatsapp_business_management` y generar el token.
+5. **Variables en Vercel** (Settings → Environment Variables): `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, `WHATSAPP_VERIFY_TOKEN` (texto que tú defines), `WHATSAPP_APP_SECRET`. Recomendadas: `OWNER_WHATSAPP` (otro número de David para avisos) y Redis de Upstash desde Vercel → Storage → Marketplace (crea `KV_REST_API_URL` y `KV_REST_API_TOKEN`). Opcionales: `OWNER_TEMPLATE`, `CALENDAR_URL`, `LEADS_WEBHOOK_URL`. Luego «Redeploy».
+6. **Webhook**: en la app de Meta → WhatsApp → Configuración: URL `https://www.davidarteaga.co/api/whatsapp`, token de verificación = `WHATSAPP_VERIFY_TOKEN`; suscribir los campos `messages` y `smb_message_echoes`.
+7. **Aviso a David**: el aviso en texto libre solo llega si el número personal de David escribió al bot en las últimas 24 horas. Para avisos siempre disponibles, crear en Meta una plantilla de utilidad con un parámetro en el cuerpo (p. ej. «Nuevo contacto: {{1}}») y ponerla en `OWNER_TEMPLATE`.
+8. **Prueba**: escribir «Hola» al número desde otro celular y recorrer diagnóstico y agenda.
 
-## Limitaciones
-- El bot no guarda memoria entre mensajes: si estás conversando personalmente con alguien y esa persona escribe un mensaje largo, el bot también responde "Recibí tu mensaje". Si molesta, se puede añadir una base de datos (por ejemplo Vercel KV) para pausar el bot por contacto.
+## Costos (verificar en la tabla oficial de Meta antes de activar)
+
+- Meta cobra por mensaje entregado, en dólares. Tarifas de referencia para Colombia publicadas por proveedores (nov-2026): marketing ≈ USD 0,0125; utilidad y autenticación ≈ USD 0,0008.
+- Mensajes de servicio (respuestas dentro de las 24 horas): según SleekFlow (actualizado 11-nov-2026), desde el 1-oct-2026 se cobran por encima de 1.000 gratis por número al mes (≈ USD 0,0008 en Colombia). Otras fuentes aún los muestran gratis. Fuente oficial: https://developers.facebook.com/docs/whatsapp/pricing
+- Estimación propia (supuesto: 10 mensajes del bot por contacto): 100 contactos al mes ≈ 1.000 mensajes de servicio, dentro del cupo gratuito o del orden de USD 1.
+- Vercel: el plan Hobby está pensado para uso no comercial; para un sitio de servicios profesionales conviene evaluar el plan Pro.
+
+## Limitaciones conocidas
+
+- Sin Redis, el bot no puede pausarse cuando David conversa personalmente; responde a saludos y mensajes largos aunque David esté en la conversación.
+- El bot no interpreta audios ni imágenes: los deriva a David.
+- Instagram: el bot no responde mensajes directos de Instagram. Instagram lleva tráfico al bot con los enlaces de la tabla y con el botón de WhatsApp del perfil profesional.

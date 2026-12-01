@@ -246,4 +246,10 @@ host.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){a
   const d=e.target.closest('.del');if(d){const tb=d.closest('tbody');if(tb.children.length>1){d.closest('tr').remove();const id=d.closest('table').dataset.tbl,btn=$(`[data-add="${id}"]`);if(btn)btn.hidden=false;run()}}});
 $('#csv').onclick=()=>{if(!csv)return;const txt='﻿'+csv.map(r=>r.join(';')).join('\n'),u=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=slug+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
 run();
+// Puente al bot de WhatsApp: la persona llega con el nombre de la herramienta y el bot le pide el resultado.
+const cta=$('.cta'),h1=$('h1');
+if(cta&&h1){const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';
+  a.href='https://wa.me/573225347242?text='+encodeURIComponent('Quiero revisar mi resultado de '+h1.textContent.trim());
+  a.textContent='Revisar mi resultado por WhatsApp';const g=document.createElement('div');g.style.cssText='display:flex;gap:10px;flex-wrap:wrap';
+  const p=cta.querySelector(':scope>a.btn');g.append(a);if(p){p.before(g);g.append(p)}else cta.append(g)}
 })();
