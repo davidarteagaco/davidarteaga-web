@@ -1,0 +1,149 @@
+// Pruebas del bot de WhatsApp sin conexión a Meta: `node --test tests/`
+import test from "node:test";
+import assert from "node:assert/strict";
+import crypto from "node:crypto";
+
+process.env.WHATSAPP_PHONE_ID = "123";
+process.env.WHATSAPP_TOKEN = "t";
+process.env.WHATSAPP_VERIFY_TOKEN = "verifica";
+process.env.OWNER_WHATSAPP = "573000000000";
+process.env.LEADS_WEBHOOK_URL = "https://leads.example/hook";
+
+let sent = [];
+let leads = [];
+globalThis.fetch = async (url, opts = {}) => {
+  const body = opts.body ? JSON.parse(opts.body) : null;
+  if (url === process.env.LEADS_WEBHOOK_URL) leads.push(body);
+  else if (body && body.status !== "read") sent.push(body);
+  return new Response(JSON.stringify({ ok: true }), { status: 200 });
+};
+
+const bot = await import("../api/whatsapp.mjs");
+const reset = () => { sent = []; leads = []; };
+let n = 0;
+const text = (body) => ({ id: "m" + n++, from: "573111111111", type: "text", text: { body } });
+const tap = (id) => ({ id: "m" + n++, from: "573111111111", type: "interactive", interactive: { button_reply: { id } } });
+const contact = { profile: { name: "Ana Pérez" }, wa_id: "573111111111" };
+
+// Límites de la API de WhatsApp para mensajes interactivos.
+function checkLimits(m) {
+  if (m.type === "text") return assert.ok(m.text.body.length <= 4096);
+  if (m.type !== "interactive") return;
+  const i = m.interactive;
+  assert.ok(i.body.text.length <= (i.type === "button" ? 1024 : 4096), "cuerpo demasiado largo");
+  if (i.type === "button") {
+    assert.ok(i.action.buttons.length <= 3);
+    const ids = new Set();
+    for (const b of i.action.buttons) {
+      assert.ok(b.reply.title.length <= 20, "botón: " + b.reply.title);
+      assert.ok(b.reply.id.length <= 256);
+      assert.ok(!ids.has(b.reply.id), "id repetido");
+      ids.add(b.reply.id);
+    }
+  } else {
+    assert.ok(i.action.button.length <= 20);
+    const rows = i.action.sections.flatMap((s) => s.rows);
+    assert.ok(rows.length <= 10, "más de 10 filas");
+    for (const r of rows) {
+      assert.ok(r.title.length <= 24, "fila: " + r.title);
+      assert.ok(!r.description || r.description.length <= 72, "descripción: " + r.description);
+    }
+  }
+}
+
+test("saludo muestra bienvenida y menú", async () => {
+  reset();
+  await bot.handleMessage(text("Hola buenas"), contact);
+  assert.equal(sent.length, 2);
+  assert.match(sent[0].text.body, /Hola, Ana/);
+  assert.equal(sent[1].interactive.type, "list");
+  sent.forEach(checkLimits);
+});
+
+test("enrutamiento de textos prellenados", () => {
+  assert.equal(bot.route("Quiero el diagnóstico rápido"), "dx");
+  assert.equal(bot.route("Quiero agendar una sesión"), "ag");
+  assert.equal(bot.route("Quiero revisar mi resultado de Ticket Promedio de Compra"), "resultado");
+  assert.equal(bot.route("Vengo de Instagram"), "redes");
+  assert.equal(bot.route("menú"), "menu");
+  assert.equal(bot.route("Hola"), "saludo");
+  const formulario = "Hola David, quiero solicitar la asesoría gratuita.\n\nNombre: Ana\nEmpresa: X\nMunicipio: Caucasia\nTamaño: Pequeña";
+  assert.equal(bot.route(formulario), "solicitud");
+});
+
+test("diagnóstico completo: 7 preguntas, resultado y aviso a David", async () => {
+  reset();
+  await bot.handleMessage(text("diagnóstico"), contact);
+  let answers = "";
+  const choice = [2, 1, 2, 2, 1, 0, 0]; // servicios, 4-10, brechas en ventas
+  for (let k = 0; k < bot.DX.length; k++) {
+    const last = sent.at(-1);
+    checkLimits(last);
+    answers += choice[k];
+    await bot.handleMessage(tap("dx" + answers), contact);
+  }
+  sent.forEach(checkLimits);
+  const all = sent.map((m) => m.text?.body || m.interactive?.body?.text).join("\n");
+  assert.match(all, /Resultado de tu diagnóstico rápido/);
+  assert.match(all, /Ventas: brecha alta/);
+  assert.match(all, /podría\* aplicar a Fábricas/);
+  assert.equal(leads.length, 1);
+  assert.match(leads[0].motivo, /Diagnóstico: Servicios, 4 a 10/);
+  assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
+});
+
+test("todos los resultados del diagnóstico respetan los límites", () => {
+  const sizes = bot.DX.map((d) => d.opts.length);
+  const combos = (k) => (k === sizes.length ? [""] : combos(k + 1).flatMap((r) => [...Array(sizes[k]).keys()].map((i) => i + r)));
+  for (const a of combos(0)) {
+    const { text } = bot.dxResult(a);
+    assert.ok(text.length <= 4096);
+  }
+});
+
+test("empresa de 1 a 3 personas no se presenta como elegible", () => {
+  assert.match(bot.dxResult("0000000").text, /mínimo 4 personas/);
+  assert.match(bot.dxResult("3100000").text, /revisamos con la Cámara/);
+});
+
+test("agenda: modalidad, franja y registro", async () => {
+  reset();
+  await bot.handleMessage(tap("ag"), contact);
+  await bot.handleMessage(tap("ag3"), contact);
+  await bot.handleMessage(tap("ag3f0"), contact);
+  sent.forEach(checkLimits);
+  assert.match(sent.at(-2).interactive.body.text, /Solicitud registrada/);
+  assert.match(leads[0].motivo, /Videollamada de 2 horas.*Mañana/);
+});
+
+test("ids manipulados vuelven al menú", async () => {
+  reset();
+  await bot.handleMessage(tap("dx9"), contact);
+  await bot.handleMessage(tap("ag9"), contact);
+  assert.ok(sent.every((m) => m.interactive?.type === "list"));
+});
+
+test("todas las respuestas del menú respetan los límites", async () => {
+  for (const id of ["fabricas", "comercial", "productividad", "tools", "resultado", "charlas", "redes", "david", "menu"]) {
+    reset();
+    await bot.handleMessage(tap(id), contact);
+    assert.ok(sent.length > 0, id);
+    sent.forEach(checkLimits);
+  }
+});
+
+test("webhook: verificación y firma", async () => {
+  const ok = await bot.GET(new Request("https://x/api/whatsapp?hub.mode=subscribe&hub.verify_token=verifica&hub.challenge=42"));
+  assert.equal(await ok.text(), "42");
+  const bad = await bot.GET(new Request("https://x/api/whatsapp?hub.mode=subscribe&hub.verify_token=otro&hub.challenge=42"));
+  assert.equal(bad.status, 403);
+
+  process.env.WHATSAPP_APP_SECRET = "s";
+  const raw = JSON.stringify({ entry: [] });
+  const sig = "sha256=" + crypto.createHmac("sha256", "s").update(raw).digest("hex");
+  assert.ok(bot.validSignature(raw, sig));
+  assert.ok(!bot.validSignature(raw, "sha256=00"));
+  const res = await bot.POST(new Request("https://x/api/whatsapp", { method: "POST", body: raw, headers: { "x-hub-signature-256": "sha256=bad" } }));
+  assert.equal(res.status, 401);
+  delete process.env.WHATSAPP_APP_SECRET;
+});
