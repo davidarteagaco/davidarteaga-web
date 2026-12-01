@@ -8,6 +8,7 @@ process.env.WHATSAPP_TOKEN = "t";
 process.env.WHATSAPP_VERIFY_TOKEN = "verifica";
 process.env.OWNER_WHATSAPP = "573000000000";
 process.env.LEADS_WEBHOOK_URL = "https://leads.example/hook";
+process.env.DAVID_WA = "573225347242";
 
 let sent = [];
 let leads = [];
@@ -146,4 +147,12 @@ test("webhook: verificación y firma", async () => {
   const res = await bot.POST(new Request("https://x/api/whatsapp", { method: "POST", body: raw, headers: { "x-hub-signature-256": "sha256=bad" } }));
   assert.equal(res.status, 401);
   delete process.env.WHATSAPP_APP_SECRET;
+});
+
+test("hablar con David entrega el enlace a su WhatsApp personal", async () => {
+  reset();
+  await bot.handleMessage(tap("david"), contact);
+  const body = sent.map((m) => m.text?.body || m.interactive?.body?.text).join("\n");
+  assert.match(body, /wa\.me\/573225347242/);
+  assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
 });

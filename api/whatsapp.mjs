@@ -151,9 +151,13 @@ const RESPUESTAS = {
     buttons: [DX_BTN, MENU_BTN],
   },
   david: {
-    text:
-      "Listo. Le avisé a David y te responderá personalmente por este chat.\n\n" +
-      "Mientras tanto, cuéntame en un mensaje cómo te puedo ayudar para que llegue con todo el contexto. Si quieres volver a las opciones automáticas, escribe *menú*.",
+    // Si DAVID_WA está configurado (número personal de David), la conversación humana pasa a ese chat.
+    text: process.env.DAVID_WA
+      ? "Con gusto. David atiende personalmente en su WhatsApp:\n\n" +
+        "https://wa.me/" + process.env.DAVID_WA + "?text=" + encodeURIComponent("Hola David, vengo del asistente y quiero conversar contigo.") +
+        "\n\nYa le avisé que vas a escribirle. Si prefieres volver a las opciones automáticas, escribe *menú*."
+      : "Listo. Le avisé a David y te responderá personalmente por este chat.\n\n" +
+        "Mientras tanto, cuéntame en un mensaje cómo te puedo ayudar para que llegue con todo el contexto. Si quieres volver a las opciones automáticas, escribe *menú*.",
     buttons: [MENU_BTN],
     notify: "pidió hablar con David",
     pause: true,
