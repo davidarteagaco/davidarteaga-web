@@ -12,11 +12,6 @@
       "permanent": true
     },
     {
-      "source": "/catalogo",
-      "destination": "/#inicio",
-      "permanent": true
-    },
-    {
       "source": "/finanzas/productividad-laboral",
       "destination": "/finanzas/productividad-laboral-pl/",
       "permanent": true

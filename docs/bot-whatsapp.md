@@ -38,9 +38,10 @@ Palabras que también activan flujos: diagnóstico, agendar/cita/sábado, herram
 
 1. **Diagnóstico rápido (7 preguntas)**: sector, personas vinculadas, medición de ventas por cliente, conversión, productividad por trabajador, procesos y metas, reto principal. Entrega: nivel de brecha en ventas y productividad, por dónde empezar, 2 o 3 calculadoras según el reto y una lectura de requisitos básicos de Fábricas de Productividad (sector y mínimo 4 personas). Aclara que es una lectura preliminar.
 2. **Agendar sesión**: sábado presencial en Medellín, Caucasia u otro municipio de Antioquia, o videollamada de 2 horas cualquier día; franja mañana o tarde. David confirma fecha y hora. Si se configura `CALENDAR_URL`, se ofrece el enlace de agenda.
-3. **Información**: Fábricas de Productividad, gestión comercial, productividad laboral, conferencias, herramientas gratuitas, redes.
-4. **Derivación a David**: «Hablar con David», mensajes largos, audios, fotos o documentos. Se avisa a David y el bot se pausa en ese chat.
-5. **Registro de contactos**: cada diagnóstico, agenda o solicitud se guarda con fecha, número, nombre de perfil, motivo y texto.
+3. **Información**: Fábricas de Productividad, gestión comercial (7 servicios), productividad laboral (6 servicios), conferencias, herramientas gratuitas, redes. Los servicios son los mismos de `/catalogo/` (listas `COMERCIAL`, `PRODUCTIVIDAD` y `BANCA` en `api/whatsapp.mjs`).
+4. **Banca comercial (Banco Agrario)**: lista de 10 productos (empresas, vivienda, personas). Cada ficha pide nombre, ciudad, tipo de cliente y monto aproximado, avisa a David y aclara que todo crédito está sujeto a estudio del banco. El bot nunca da tasas.
+5. **Derivación a David**: «Hablar con David», mensajes largos, audios, fotos o documentos. Con `DAVID_WA`, el cliente recibe el enlace al WhatsApp personal de David; se le avisa y el bot se pausa en ese chat.
+6. **Registro de contactos**: cada diagnóstico, agenda o solicitud se guarda con fecha, número, nombre de perfil, motivo y texto.
 
 ## Puesta en marcha (una sola vez)
 
@@ -52,6 +53,17 @@ Palabras que también activan flujos: diagnóstico, agendar/cita/sábado, herram
 6. **Webhook**: en la app de Meta → WhatsApp → Configuración: URL `https://www.davidarteaga.co/api/whatsapp`, token de verificación = `WHATSAPP_VERIFY_TOKEN`; suscribir los campos `messages` y `smb_message_echoes`.
 7. **Aviso a David**: el aviso en texto libre solo llega si el número personal de David escribió al bot en las últimas 24 horas. Para avisos siempre disponibles, crear en Meta una plantilla de utilidad con un parámetro en el cuerpo (p. ej. «Nuevo contacto: {{1}}») y ponerla en `OWNER_TEMPLATE`.
 8. **Prueba**: escribir «Hola» al número desde otro celular y recorrer diagnóstico y agenda.
+
+## Paso del número de prueba a la SIM real
+
+1. Comprar la SIM prepago y activarla. No instalar WhatsApp con ese número: Meta solo necesita recibir un SMS o una llamada con el código.
+2. En developers.facebook.com → la app → WhatsApp → Configuración de la API → «Agregar número de teléfono»: nombre visible «David Arteaga®», categoría y el número de la SIM. Ingresar el código del SMS.
+3. Copiar el nuevo **Phone number ID** y registrar el número (PIN de dos pasos de 6 dígitos que define David).
+4. Confirmar que la WABA del número tiene la app suscrita (`POST /{WABA_ID}/subscribed_apps`).
+5. Crear el token permanente del usuario del sistema y reemplazar `WHATSAPP_TOKEN`.
+6. En Vercel: `WHATSAPP_PHONE_ID` = nuevo ID, `OWNER_WHATSAPP=573225347242`, `DAVID_WA=573225347242`, y Redeploy.
+7. Cambiar en `vercel.json` los enlaces `/whatsapp`, `/diagnostico` y `/agendar` al número de la SIM, y en `/catalogo/` los botones «Consultar» si se quiere que pasen primero por el bot.
+8. Probar desde otro celular: saludo, banca, diagnóstico, agenda, audio y «Hablar con David».
 
 ## Costos (verificar en la tabla oficial de Meta antes de activar)
 

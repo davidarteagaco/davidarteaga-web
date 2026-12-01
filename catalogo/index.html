@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Catálogo de servicios | David Arteaga®</title>
-<meta name="description" content="Catálogo de servicios de David Arteaga®: Fábricas de Productividad, gestión comercial, productividad laboral, finanzas e indicadores, conferencias y asesoría inicial sin costo. Medellín, Caucasia y Antioquia.">
+<title>Portafolio de servicios | David Arteaga®</title>
+<meta name="description" content="Portafolio de David Arteaga®: Fábricas de Productividad, 7 servicios de gestión comercial, 6 de productividad laboral, 10 productos de banca, conferencias y asesoría inicial sin costo. Medellín, Caucasia y Antioquia.">
 <link rel="canonical" href="https://www.davidarteaga.co/catalogo/">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_CO">
-<meta property="og:title" content="Catálogo de servicios · David Arteaga®">
+<meta property="og:title" content="Portafolio de servicios · David Arteaga®">
 <meta property="og:description" content="Cada empresa es una partida. Estas son las jugadas con las que te acompaño a vender más y producir mejor.">
 <meta property="og:url" content="https://www.davidarteaga.co/catalogo/"><meta property="og:image" content="https://www.davidarteaga.co/media/catalogo/og.jpg"><meta property="og:site_name" content="David Arteaga®"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05080f">
@@ -73,6 +73,34 @@ p{margin:0}
 .box p{font-size:15px}
 .item .go{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
 
+.item>.grid,.item>.banca{grid-column:1/-1}
+.grid{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.svc{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;background:linear-gradient(180deg,#0d1526,var(--card));box-shadow:inset 0 1px 0 rgba(127,166,255,.06)}
+.svc .code,.blist .code{font:500 11.5px var(--f-mono);letter-spacing:.14em;color:var(--blue2)}
+.svc h3{font-size:25px;line-height:1.15;margin:8px 0 8px}
+.svc p{color:var(--muted);font-size:15px}
+.svc ul{margin:12px 0 16px;padding-left:18px;font-size:14px;color:var(--ink)}
+.svc a,.blist a{margin-top:auto;align-self:flex-start;font:500 12px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--blue2);border-bottom:1px solid #2a3f70;padding-bottom:2px}
+.svc a:hover,.blist a:hover{color:#fff;border-color:var(--blue2)}
+.banca{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+@media (max-width:980px){.banca{grid-template-columns:minmax(0,1fr)}}
+.bgroup{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--card)}
+.bgroup h3{font-size:27px;font-style:italic;margin-bottom:6px}
+.blist{list-style:none;margin:0;padding:0}
+.blist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.blist li:first-child{border-top:0}
+.blist b{font:500 20px/1.2 var(--f-display)}
+.blist p{color:var(--muted);font-size:14px;margin-top:3px}
+.blist a{grid-column:2;margin-top:6px;justify-self:start}
+.table{margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden;max-width:560px}
+.table>div{display:grid;grid-template-columns:1.3fr 1fr 1fr;padding:11px 16px;border-top:1px solid var(--line);font-size:15px}
+.table>div:first-child{border-top:0}
+.table .th{background:#0d1526;font:500 11.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue2)}
+.table>div span:last-child{text-align:right;font-family:var(--f-mono);font-size:14px}
+.fine{color:var(--muted);font:400 12.5px/1.6 var(--f-mono);margin-top:12px;max-width:70ch}
+.item.compact{grid-template-columns:220px minmax(0,1fr)}
+@media (max-width:720px){.item.compact{grid-template-columns:minmax(0,1fr)}}
+
 .close{margin:40px 0 70px;border:1px solid #22304f;border-radius:22px;padding:clamp(24px,4vw,44px);background:radial-gradient(70% 120% at 100% 0,rgba(47,123,255,.2),transparent 60%),var(--bg2);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
 @media (max-width:720px){.close{grid-template-columns:minmax(0,1fr)}}
 .close h2{font-size:clamp(34px,4vw,50px);font-weight:400;font-style:italic}
@@ -87,14 +115,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <body>
 
 <header class="top"><div class="wrap"><a class="brand" href="/"><span class="mono">DA</span><span><b>David Arteaga®</b><small>Vender más y producir mejor</small></span></a>
-<nav style="display:flex;gap:8px"><a class="btn" href="/finanzas/">Herramientas</a><a class="btn primary" href="/whatsapp">WhatsApp</a></nav></div></header>
+<nav style="display:flex;gap:8px"><a class="btn" href="#comercial">Comercial</a><a class="btn" href="#productividad">Productividad</a><a class="btn" href="#banca">Banca</a><a class="btn primary" href="/whatsapp">WhatsApp</a></nav></div></header>
 
 <main>
 <section class="hero"><div class="wrap">
  <div>
-  <span class="kicker">Catálogo de servicios · 2026</span>
+  <span class="kicker">Portafolio de servicios · 2026</span>
   <h1>Cada empresa es una partida. <b>Gana quien juega con método.</b></h1>
-  <p class="lead">Seis jugadas para vender más y producir mejor. Cada una parte de tus datos, tiene un responsable y se mide con indicadores. Atiendo en Medellín, Caucasia y el resto de Antioquia.</p>
+  <p class="lead">Veintitrés jugadas para vender más y producir mejor: siete en gestión comercial, seis en productividad laboral y diez en banca. Cada una parte de tus datos y se mide con indicadores. Atiendo en Medellín, Caucasia y el resto de Antioquia.</p>
   <div class="cta"><a class="btn primary" href="/diagnostico">Hacer el diagnóstico rápido</a><a class="btn" href="/agendar">Agendar una sesión</a></div>
  </div>
  <figure class="board"><img src="/media/catalogo/tablero.webp" width="1600" height="1000" alt="Piezas de ajedrez negras y blancas sobre un tablero azul oscuro" fetchpriority="high"></figure>
@@ -102,98 +130,96 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 
 <div class="intro"><div class="wrap"><span>Ingeniero Administrador · Especialista en Alta Gerencia · MBA</span><span>16 años en banca · Docente ITM · Extensionista FPS</span></div></div>
 
-<section class="pieces wrap" aria-label="Servicios">
+<section class="pieces wrap" aria-label="Portafolio">
 
  <article class="item" id="fabricas">
   <div class="art"><img src="/media/catalogo/king.webp" width="600" height="733" loading="lazy" alt="Pieza de ajedrez: el rey"></div>
   <div>
-   <span class="num">01 · El rey</span>
+   <span class="num">I · El rey · Programa</span>
    <h2>Fábricas de Productividad y Sostenibilidad</h2>
    <p class="move">La pieza que protege toda la partida: un plan completo, medido de principio a fin.</p>
-   <p class="desc">Acompañamiento como extensionista en las líneas de Gestión Comercial y Productividad Laboral, con la Cámara de Comercio de Medellín para Antioquia. La empresa aporta solo una parte del valor. Las condiciones exactas las define cada convocatoria.</p>
-   <div class="cols">
-    <div class="box"><h3>Para quién</h3><p>Empresas de manufactura, agroindustria o servicios con al menos dos años de operación y mínimo cuatro personas vinculadas.</p></div>
-    <div class="box"><h3>Cómo trabajamos</h3><ul><li>Hasta 60 horas en unas 12 semanas</li><li>Línea base y medición de salida</li><li>Plan con responsables</li></ul></div>
-    <div class="box"><h3>Qué se mide</h3><p>Indicadores oficiales del programa: Ventas, Clientes Rentables o Conversión, Productividad Laboral y CANAC, PANAC o TEANAC.</p></div>
+   <p class="desc">Acompañamiento como extensionista con la Cámara de Comercio de Medellín para Antioquia, en dos líneas: <em>Ventas basadas en datos</em> (Gestión Comercial) y <em>Productividad que genera resultados</em> (Productividad Laboral). Hasta 60 horas de trabajo en la empresa, con línea base y medición de salida.</p>
+   <div class="table" role="table" aria-label="Aporte de la empresa según su tamaño">
+    <div role="row" class="th"><span role="columnheader">Tamaño de empresa</span><span role="columnheader">Aporte de la empresa</span><span role="columnheader">Valor</span></div>
+    <div role="row"><span role="cell">Micro</span><span role="cell">10 %</span><span role="cell">$1.410.000</span></div>
+    <div role="row"><span role="cell">Pequeña</span><span role="cell">20 %</span><span role="cell">$2.820.000</span></div>
+    <div role="row"><span role="cell">Mediana</span><span role="cell">30 %</span><span role="cell">$4.230.000</span></div>
+    <div role="row"><span role="cell">Grande</span><span role="cell">100 %</span><span role="cell">$14.100.000</span></div>
    </div>
-   <div class="go"><a class="btn" href="/fabricas-de-productividad/">Ver requisitos y proceso</a></div>
+   <p class="fine">Valor de referencia de una intervención de 60 horas. El tamaño se clasifica por ingresos en UVT. Las condiciones las define cada convocatoria y se confirman antes de la inscripción.</p>
+   <div class="go"><a class="btn primary" href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20inscribir%20mi%20empresa%20en%20F%C3%A1bricas%20de%20Productividad" target="_blank" rel="noopener">Quiero inscribir mi empresa</a><a class="btn" href="/fabricas-de-productividad/">Requisitos y proceso</a></div>
   </div>
  </article>
 
  <article class="item" id="comercial">
   <div class="art"><img src="/media/catalogo/queen.webp" width="600" height="733" loading="lazy" alt="Pieza de ajedrez: la dama"></div>
   <div>
-   <span class="num">02 · La dama</span>
+   <span class="num">II · La dama · 7 servicios</span>
    <h2>Gestión Comercial</h2>
    <p class="move">La pieza de mayor alcance. Se mueve hacia los clientes que hacen crecer tu empresa.</p>
    <p class="desc">Para empresas que venden, pero no saben con precisión qué clientes, productos o canales son rentables. No se trata solo de vender más, sino de vender mejor.</p>
-   <div class="cols">
-    <div class="box"><h3>Trabajamos</h3><ul><li>Segmentación de clientes</li><li>Propuesta de valor y portafolio</li><li>Embudo y conversión</li><li>Cartera y metas</li></ul></div>
-    <div class="box"><h3>Resultado esperado</h3><p>Claridad sobre qué clientes y productos son más rentables, a quién atender primero y cómo medir el avance cada semana.</p></div>
-    <div class="box"><h3>Indicadores</h3><p>Ventas, clientes rentables, conversión, ticket promedio, recurrencia y cartera, según la ficha técnica de cada proyecto.</p></div>
-   </div>
   </div>
+  <ol class="grid">
+    <li class="svc"><span class="code">C01</span><h3>Segmentación de clientes</h3><p>Identificamos qué clientes compran más, con qué frecuencia y cuáles aportan mayor rentabilidad.</p><ul><li>Base de clientes depurada</li><li>Segmentos con criterios claros</li></ul><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Segmentaci%C3%B3n%20de%20clientes" target="_blank" rel="noopener">Consultar</a></li>
+    <li class="svc"><span class="code">C02</span><h3>Propuesta de valor y portafolio</h3><p>Revisamos qué vende la empresa, a quién y por qué la eligen frente a la competencia.</p><ul><li>Portafolio priorizado</li><li>Mensaje comercial por segmento</li></ul><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Propuesta%20de%20valor%20y%20portafolio" target="_blank" rel="noopener">Consultar</a></li>
+    <li class="svc"><span class="code">C03</span><h3>Embudo de ventas y conversión</h3><p>Medimos cuántos contactos y cotizaciones terminan en venta, y en qué etapa se pierden.</p><ul><li>Etapas del embudo definidas</li><li>Tasa de conversión con línea base</li></ul><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Embudo%20de%20ventas%20y%20conversi%C3%B3n" target="_blank" rel="noopener">Consultar</a></li>
+    <li class="svc"><span class="code">C04</span><h3>Fidelización y recompra</h3><p>Diseñamos acciones para que los clientes actuales vuelvan y compren con mayor frecuencia.</p><ul><li>Plan de seguimiento a clientes</li><li>Indicador de recurrencia</li></ul><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Fidelizaci%C3%B3n%20y%20recompra" target="_blank" rel="noopener">Consultar</a></li>
+    <li class="svc"><span class="code">C05</span><h3>Nuevos mercados y prospección</h3><p>Encontramos segmentos y zonas con potencial, y un método ordenado para llegar a ellos.</p><ul><li>Lista de prospectos priorizada</li><li>Rutina de prospección</li></ul><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Nuevos%20mercados%20y%20prospecci%C3%B3n" target="_blank" rel="noopener">Consultar</a></li>
+    <li class="svc"><span class="code">C06</span><h3>Gestión de cartera</h3><p>Ordenamos las ventas a crédito para que el crecimiento no comprometa la liquidez.</p><ul><li>Políticas de crédito y cobro</li><li>Seguimiento de cartera por edades</li></ul><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Gesti%C3%B3n%20de%20cartera" target="_blank" rel="noopener">Consultar</a></li>
+    <li class="svc"><span class="code">C07</span><h3>Indicadores comerciales</h3><p>Un tablero sencillo para decidir cada semana con datos de ventas, clientes y conversión.</p><ul><li>Fichas de indicadores</li><li>Tablero de seguimiento</li></ul><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Indicadores%20comerciales" target="_blank" rel="noopener">Consultar</a></li>
+  </ol>
  </article>
 
  <article class="item" id="productividad">
   <div class="art"><img src="/media/catalogo/rook.webp" width="600" height="733" loading="lazy" alt="Pieza de ajedrez: la torre"></div>
   <div>
-   <span class="num">03 · La torre</span>
+   <span class="num">III · La torre · 6 servicios</span>
    <h2>Productividad Laboral</h2>
    <p class="move">Estructura y líneas rectas: cada persona sabe qué hace, cuánto y para qué.</p>
-   <p class="desc">Para empresas cuyo equipo se esfuerza, pero los resultados no reflejan ese esfuerzo. Producir más con el mismo equipo, y con menos desgaste.</p>
-   <div class="cols">
-    <div class="box"><h3>Trabajamos</h3><ul><li>Roles y cargas de trabajo</li><li>Tareas fuera del cargo</li><li>Procesos y tiempos</li><li>Seguimiento del desempeño</li></ul></div>
-    <div class="box"><h3>Resultado esperado</h3><p>Una línea base clara y un equipo que produce más sin alargar la jornada.</p></div>
-    <div class="box"><h3>Indicadores</h3><p>Productividad laboral y costo, tiempo o porcentaje de actividades que no agregan valor.</p></div>
-   </div>
+   <p class="desc">Para empresas cuyo equipo se esfuerza, pero los resultados no reflejan ese esfuerzo. Producir mejor con el mismo equipo y con menos desgaste.</p>
   </div>
+  <ol class="grid">
+    <li class="svc"><span class="code">P01</span><h3>Cargas laborales</h3><p>Medimos cómo se distribuye el trabajo para equilibrar responsabilidades y evitar cuellos de botella.</p><ul><li>Mapa de cargas por cargo</li><li>Ajustes priorizados</li></ul><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Cargas%20laborales" target="_blank" rel="noopener">Consultar</a></li>
+    <li class="svc"><span class="code">P02</span><h3>Roles y funciones</h3><p>Precisamos qué hace cada persona y eliminamos las tareas que no corresponden a su cargo.</p><ul><li>Funciones claras por cargo</li><li>Actividades que no aportan identificadas</li></ul><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Roles%20y%20funciones" target="_blank" rel="noopener">Consultar</a></li>
+    <li class="svc"><span class="code">P03</span><h3>Desempeño del equipo</h3><p>Definimos metas medibles por persona y área, con seguimiento periódico.</p><ul><li>Metas e indicadores por cargo</li><li>Rutina de seguimiento</li></ul><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Desempe%C3%B1o%20del%20equipo" target="_blank" rel="noopener">Consultar</a></li>
+    <li class="svc"><span class="code">P04</span><h3>Liderazgo y cultura</h3><p>Fortalecemos la forma de dirigir y comunicar para que el equipo se comprometa con los resultados.</p><ul><li>Prácticas de liderazgo acordadas</li><li>Espacios de seguimiento con el equipo</li></ul><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Liderazgo%20y%20cultura" target="_blank" rel="noopener">Consultar</a></li>
+    <li class="svc"><span class="code">P05</span><h3>Procesos y tiempos</h3><p>Documentamos los procesos clave y reducimos esperas, reprocesos y desperdicios.</p><ul><li>Procesos estandarizados</li><li>Tiempos de ciclo medidos</li></ul><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Procesos%20y%20tiempos" target="_blank" rel="noopener">Consultar</a></li>
+    <li class="svc"><span class="code">P06</span><h3>Medición y seguimiento</h3><p>Calculamos la productividad laboral con línea base y la medimos de forma consistente.</p><ul><li>Línea base de productividad</li><li>Medición periódica comparable</li></ul><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Medici%C3%B3n%20y%20seguimiento" target="_blank" rel="noopener">Consultar</a></li>
+  </ol>
  </article>
 
- <article class="item" id="finanzas">
+ <article class="item" id="banca">
   <div class="art"><img src="/media/catalogo/bishop.webp" width="600" height="733" loading="lazy" alt="Pieza de ajedrez: el alfil"></div>
   <div>
-   <span class="num">04 · El alfil</span>
-   <h2>Finanzas e indicadores para decidir</h2>
-   <p class="move">La diagonal que anticipa: los números que una entidad financiera revisa antes de decidir.</p>
-   <p class="desc">Analizo tu empresa con la mirada de la banca y te la explico con la claridad de un docente. Para gerentes que prefieren decidir con información y no solo con intuición.</p>
-   <div class="cols">
-    <div class="box"><h3>Trabajamos</h3><ul><li>Flujo de caja y capital de trabajo</li><li>Margen por producto</li><li>Crédito y ventas a crédito</li><li>Tablero de indicadores</li></ul></div>
-    <div class="box"><h3>Respaldo</h3><p>16 años en el sector financiero y docencia en Matemáticas Financieras, Costos y Presupuestos.</p></div>
-    <div class="box"><h3>Gratis</h3><p>Más de quince calculadoras para hacer tus cuentas con tus propios datos.</p></div>
-   </div>
-   <div class="go"><a class="btn" href="/finanzas/">Abrir las herramientas</a></div>
+   <span class="num">IV · El alfil · 10 productos</span>
+   <h2>Banca empresarial y personal</h2>
+   <p class="move">La diagonal que anticipa: el respaldo financiero correcto, en el momento oportuno.</p>
+   <p class="desc">Asesoría en productos del Banco Agrario de Colombia para empresas y personas. Te acompaño en la elección del producto y en la preparación de la solicitud.</p>
+   <p class="fine">Todo crédito está sujeto a estudio y aprobación del banco. Las tasas, montos, plazos y requisitos vigentes se confirman directamente con el Banco Agrario.</p>
+  </div>
+  <div class="banca">
+   <div class="bgroup"><h3>Empresas</h3><ul class="blist"><li><span class="code">B01</span><div><b>Cupo de tesorería</b><p>Liquidez de corto plazo para la operación de la empresa, con plazo de hasta 12 meses.</p></div><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Cupo%20de%20tesorer%C3%ADa%20del%20Banco%20Agrario" target="_blank" rel="noopener">Consultar</a></li><li><span class="code">B02</span><div><b>Crédito para vehículos</b><p>Financiación para la compra de vehículo de uso particular.</p></div><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Cr%C3%A9dito%20para%20veh%C3%ADculos%20del%20Banco%20Agrario" target="_blank" rel="noopener">Consultar</a></li><li><span class="code">B03</span><div><b>Compra de cartera</b><p>Traslado de obligaciones de otras entidades para organizar las finanzas en un solo crédito.</p></div><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Compra%20de%20cartera%20del%20Banco%20Agrario" target="_blank" rel="noopener">Consultar</a></li></ul></div><div class="bgroup"><h3>Vivienda</h3><ul class="blist"><li><span class="code">B04</span><div><b>Vivienda VIS</b><p>Crédito hipotecario para vivienda de interés social.</p></div><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Vivienda%20VIS%20del%20Banco%20Agrario" target="_blank" rel="noopener">Consultar</a></li><li><span class="code">B05</span><div><b>Vivienda No VIS</b><p>Crédito hipotecario para vivienda que no es de interés social.</p></div><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Vivienda%20No%20VIS%20del%20Banco%20Agrario" target="_blank" rel="noopener">Consultar</a></li><li><span class="code">B06</span><div><b>Remodelación</b><p>Financiación para mejorar o ampliar la vivienda.</p></div><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Remodelaci%C3%B3n%20del%20Banco%20Agrario" target="_blank" rel="noopener">Consultar</a></li></ul></div><div class="bgroup"><h3>Personas</h3><ul class="blist"><li><span class="code">B07</span><div><b>Tarjetas de crédito</b><p>Medio de pago para compras y gastos personales.</p></div><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Tarjetas%20de%20cr%C3%A9dito%20del%20Banco%20Agrario" target="_blank" rel="noopener">Consultar</a></li><li><span class="code">B08</span><div><b>Crédito de libre destinación</b><p>Crédito personal para el destino que el cliente elija.</p></div><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Cr%C3%A9dito%20de%20libre%20destinaci%C3%B3n%20del%20Banco%20Agrario" target="_blank" rel="noopener">Consultar</a></li><li><span class="code">B09</span><div><b>Libranza compra de obligaciones</b><p>Crédito con descuento por nómina para unificar deudas.</p></div><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Libranza%20compra%20de%20obligaciones%20del%20Banco%20Agrario" target="_blank" rel="noopener">Consultar</a></li><li><span class="code">B10</span><div><b>Libranza libre inversión</b><p>Crédito con descuento por nómina para el proyecto que el cliente defina.</p></div><a href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20informaci%C3%B3n%20sobre%20Libranza%20libre%20inversi%C3%B3n%20del%20Banco%20Agrario" target="_blank" rel="noopener">Consultar</a></li></ul></div>
   </div>
  </article>
 
- <article class="item" id="conferencias">
+ <article class="item compact" id="conferencias">
   <div class="art"><img src="/media/catalogo/knight.webp" width="600" height="733" loading="lazy" alt="Pieza de ajedrez: el caballo"></div>
   <div>
-   <span class="num">05 · El caballo</span>
+   <span class="num">V · El caballo</span>
    <h2>Conferencias y talleres</h2>
    <p class="move">El salto que cambia la perspectiva de un equipo en una sola jugada.</p>
-   <p class="desc">Para empresas, gremios y universidades. Contenido práctico, con casos y ejercicios que el equipo aplica al día siguiente.</p>
-   <div class="cols">
-    <div class="box"><h3>Temas</h3><ul><li>Estrategia comercial</li><li>Productividad laboral</li><li>Liderazgo e indicadores</li><li>IA aplicada a la empresa</li></ul></div>
-    <div class="box"><h3>Formatos</h3><p>Conferencia, taller práctico o jornada de trabajo con el equipo directivo.</p></div>
-    <div class="box"><h3>Para cotizar</h3><p>Entidad, tema, fecha tentativa, ciudad y número de asistentes.</p></div>
-   </div>
-   <div class="go"><a class="btn" href="https://wa.me/573225347242?text=Quiero%20una%20conferencia%20o%20taller" target="_blank" rel="noopener">Solicitar propuesta</a></div>
+   <p class="desc">Para empresas, gremios y universidades: estrategia comercial, productividad laboral, liderazgo, indicadores e inteligencia artificial aplicada a la empresa. Para cotizar: entidad, tema, fecha tentativa, ciudad y número de asistentes.</p>
+   <div class="go"><a class="btn" href="https://wa.me/573225347242?text=Hola%20David%2C%20quiero%20una%20propuesta%20de%20conferencia%20o%20taller" target="_blank" rel="noopener">Solicitar propuesta</a></div>
   </div>
  </article>
 
- <article class="item" id="inicio">
+ <article class="item compact" id="inicio">
   <div class="art"><img src="/media/catalogo/pawn.webp" width="600" height="733" loading="lazy" alt="Pieza de ajedrez: el peón"></div>
   <div>
-   <span class="num">06 · El peón</span>
+   <span class="num">VI · El peón</span>
    <h2>Asesoría inicial sin costo</h2>
    <p class="move">Toda partida empieza con un paso. Un peón bien jugado llega a ser dama.</p>
-   <p class="desc">Un café, treinta minutos y tus cifras sobre la mesa. Revisamos cómo vendes, cómo trabaja tu equipo y qué números tienes hoy. Al final te digo qué haría primero y si el programa te conviene.</p>
-   <div class="cols">
-    <div class="box"><h3>Presencial</h3><p>Sábados de 6:00 a. m. a 6:00 p. m. en Medellín, Caucasia u otro municipio de Antioquia.</p></div>
-    <div class="box"><h3>Virtual</h3><p>Videollamadas de dos horas cualquier día, en el horario que no detenga tu operación.</p></div>
-    <div class="box"><h3>Antes de venir</h3><p>Haz el diagnóstico rápido por WhatsApp: siete preguntas, dos minutos.</p></div>
-   </div>
+   <p class="desc">Treinta minutos y tus cifras sobre la mesa. Revisamos cómo vendes, cómo trabaja tu equipo y qué números tienes hoy. Presencial los sábados de 6:00 a. m. a 6:00 p. m. en Medellín, Caucasia u otro municipio de Antioquia, o por videollamada cualquier día.</p>
    <div class="go"><a class="btn primary" href="/diagnostico">Hacer el diagnóstico</a><a class="btn" href="/agendar">Agendar</a></div>
   </div>
  </article>
@@ -204,7 +230,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div><h2>¿Cuál es tu siguiente jugada?</h2><p>Escríbeme por WhatsApp. Te respondo personalmente, con método y sin fórmulas genéricas.</p></div>
   <div class="cta"><a class="btn primary" href="/whatsapp">+57 322 534 7242</a><a class="btn" href="/">davidarteaga.co</a></div>
  </div>
- <p class="note">Los valores de cada servicio se cotizan según el alcance. Las condiciones de Fábricas de Productividad y Sostenibilidad dependen de cada convocatoria y de la cámara de comercio.</p>
+ <p class="note">Los servicios de gestión comercial y productividad laboral se cotizan según el alcance. Las condiciones de Fábricas de Productividad y Sostenibilidad dependen de cada convocatoria y de la cámara de comercio.</p>
 </section>
 </main>
 <footer><div class="wrap"><span>David Arteaga® · Vender más y producir mejor. Método, estrategia y ejecución.</span><a href="/politica-de-datos">Política de datos</a></div></footer>
