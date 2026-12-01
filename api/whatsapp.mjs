@@ -49,8 +49,8 @@ const MENU = {
         title: "2. Asesoría empresarial",
         rows: [
           { id: "fabricas", title: "Fábricas Productividad", description: "Programa con la Cámara de Comercio (hasta 60 h)" },
-          { id: "comercial", title: "Gestión comercial", description: "7 servicios: clientes, embudo, cartera e indicadores" },
-          { id: "productividad", title: "Productividad laboral", description: "6 servicios: cargas, roles, procesos y medición" },
+          { id: "comercial", title: "Gestión comercial", description: "7 servicios: clientes, embudo, mercados e indicadores" },
+          { id: "productividad", title: "Productividad laboral", description: "6 servicios: roles, cargas, incentivos y desempeño" },
           { id: "dx", title: "Diagnóstico rápido", description: "7 preguntas sobre ventas y productividad" },
           { id: "ag", title: "Agendar sesión", description: "Sábados presencial o videollamada de 2 horas" },
         ],
@@ -77,12 +77,21 @@ const T = (slug) => `${SITE}/finanzas/${slug}/`;
 
 // Portafolio (mismo orden que /catalogo/)
 export const COMERCIAL = [
-  "Segmentación de clientes", "Propuesta de valor y portafolio", "Embudo de ventas y conversión",
-  "Fidelización y recompra", "Nuevos mercados y prospección", "Gestión de cartera", "Indicadores comerciales",
+  "Cliente ideal y segmentación",
+  "Modelo comercial y propuesta de valor",
+  "Prospección y herramientas comerciales",
+  "Embudo de ventas y ciclo comercial",
+  "Fidelización, retención y venta cruzada",
+  "Expansión a nuevos mercados",
+  "Indicadores y tableros comerciales",
 ];
 export const PRODUCTIVIDAD = [
-  "Cargas laborales", "Roles y funciones", "Desempeño del equipo",
-  "Liderazgo y cultura", "Procesos y tiempos", "Medición y seguimiento",
+  "Roles y estándares de desempeño",
+  "Análisis de cargas laborales",
+  "Polivalencia",
+  "Estructura organizacional y liderazgo",
+  "Compensación e incentivos",
+  "Monitoreo y evaluación del desempeño",
 ];
 // Banca: [grupo, nombre (máx. 24 caracteres para la lista), descripción]. Sin tasas: las confirma el banco.
 export const BANCA = [

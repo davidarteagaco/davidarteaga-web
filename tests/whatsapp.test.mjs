@@ -189,8 +189,8 @@ test("enlaces del portafolio llegan al servicio o producto correcto", () => {
   assert.equal(r("Crédito de libre destinación del Banco Agrario"), "b7");
   assert.equal(r("Vivienda No VIS del Banco Agrario"), "b4");
   assert.equal(r("Vivienda VIS del Banco Agrario"), "b3");
-  assert.equal(r("Gestión de cartera"), "comercial");
-  assert.equal(r("Cargas laborales"), "productividad");
+  assert.equal(r("Embudo de ventas y ciclo comercial"), "comercial");
+  assert.equal(r("Análisis de cargas laborales"), "productividad");
   assert.equal(bot.route("Necesito un crédito"), "banca");
 });
 
