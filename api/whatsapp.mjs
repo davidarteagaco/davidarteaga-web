@@ -93,48 +93,86 @@ export const PRODUCTIVIDAD = [
   "Compensación e incentivos",
   "Monitoreo y evaluación del desempeño",
 ];
-// Banca: [grupo, nombre (máx. 24 caracteres para la lista), descripción]. Sin tasas: las confirma el banco.
+// Banca: [grupo, nombre (máx. 24 caracteres para la lista), descripción corta (máx. 72), detalle].
+// Solo información comercial general (hoja técnica Pyme del Banco Agrario, vigente desde 04/08/2025);
+// sin códigos internos ni perfiles de riesgo. Todo sujeto a estudio y aprobación del banco.
+export const TASA_PYME = "Tasa según el perfil del cliente, desde IBR + 4,9 % E.A.";
 export const BANCA = [
-  ["Empresas", "Cupo de tesorería", "Liquidez de corto plazo para la operación de la empresa, con plazo de hasta 12 meses."],
-  ["Empresas", "Crédito para vehículos", "Financiación para la compra de vehículo de uso particular."],
-  ["Empresas", "Compra de cartera", "Traslado de obligaciones de otras entidades para organizarlas en un solo crédito."],
-  ["Vivienda", "Vivienda VIS", "Crédito hipotecario para vivienda de interés social."],
-  ["Vivienda", "Vivienda No VIS", "Crédito hipotecario para vivienda que no es de interés social."],
-  ["Vivienda", "Remodelación", "Financiación para mejorar o ampliar la vivienda."],
-  ["Personas", "Tarjetas de crédito", "Medio de pago para compras y gastos personales."],
-  ["Personas", "Libre destinación", "Crédito personal para el destino que elijas."],
-  ["Personas", "Libranza compra deudas", "Crédito con descuento por nómina para unificar obligaciones."],
-  ["Personas", "Libranza libre inversión", "Crédito con descuento por nómina para el proyecto que definas."],
+  ["Empresas", "Cupo de tesorería", "Liquidez de corto plazo para la operación, hasta 12 meses.",
+    "Cupo para capital de trabajo de corto plazo.\n• Para: personas naturales y empresas de todos los sectores.\n• Monto: según capacidad de endeudamiento.\n• Plazo: hasta 12 meses.\n• Pagos: hasta semestrales. La renovación se pide antes del vencimiento."],
+  ["Empresas", "Crédito para vehículos", "Carro nuevo o usado (máx. 5 años) y moto nueva, uso particular.",
+    "Financia carros nuevos (gasolina, híbridos o eléctricos), carros usados de hasta 5 años y motos nuevas. No aplica para servicio público ni comercial.\n• Para: personas naturales de 22 a 70 años; independientes con mínimo 24 meses en su actividad.\n• Ingreso mínimo: 1 SMMLV para moto y 2 SMMLV para carro.\n• Monto: desde 2 SMMLV; automóvil hasta 250 SMMLV, camioneta o campero hasta 400 SMMLV, moto hasta 80 SMMLV.\n• Plazo: carro nuevo 12 a 84 meses, carro usado 12 a 60 meses, moto 12 a 72 meses.\n• Financiación de hasta el 100 % del vehículo según el perfil.\n• Garantía: prenda sobre el vehículo. Pagos mensuales."],
+  ["Empresas", "Compra de cartera", "Trae a un solo crédito las deudas que tienes con otras entidades.",
+    "Compra obligaciones que tengas con bancos vigilados por la Superintendencia Financiera o cooperativas vigiladas por la Supersolidaria.\n• Para: personas naturales y empresas de todos los sectores.\n• Monto: hasta el 100 % de los saldos, según capacidad de endeudamiento.\n• Plazo y periodo de gracia: según tu flujo de caja.\n• Requisito clave: obligaciones al día y con buen comportamiento de pago."],
+  ["Vivienda", "Vivienda VIS", "Crédito hipotecario para vivienda de interés social.", ""],
+  ["Vivienda", "Vivienda No VIS", "Crédito hipotecario para vivienda que no es de interés social.", ""],
+  ["Vivienda", "Remodelación", "Financiación para mejorar o ampliar la vivienda.", ""],
+  ["Personas", "Tarjetas de crédito", "Medio de pago para compras y gastos personales.", ""],
+  ["Personas", "Libre destinación", "Crédito personal para el destino que elijas.", ""],
+  ["Personas", "Libranza compra deudas", "Crédito con descuento por nómina para unificar obligaciones.", ""],
+  ["Personas", "Libranza libre inversión", "Crédito con descuento por nómina para el proyecto que definas.", ""],
+  ["Empresas", "Capital de trabajo", "Materia prima, insumos, inventarios y gastos de operación.",
+    "Financia materia prima, insumos, inventarios y demás gastos de operación y funcionamiento.\n• Para: personas naturales y empresas de todos los sectores.\n• Monto: hasta el 100 % de la necesidad, según capacidad de endeudamiento.\n• Plazo: hasta 36 meses.\n• Pagos: mensuales, trimestrales o semestrales."],
+  ["Empresas", "Inversión", "Maquinaria, vehículos, bodegas, locales y adecuaciones.",
+    "Financia maquinaria y vehículos nuevos o usados, bodegas, locales, adecuación de instalaciones y otras inversiones para producir, comercializar o crecer.\n• Para: personas naturales y empresas de todos los sectores.\n• Monto: según estudio de crédito y capacidad de endeudamiento.\n• Plazo y periodo de gracia: según tu flujo de caja.\n• Pagos: mensuales, trimestrales o semestrales."],
+  ["Empresas", "Crédito verde", "Proyectos de sostenibilidad ambiental y cambio climático.",
+    "Financia proyectos de inversión que cuidan el medio ambiente o ayudan a mitigar y adaptarse al cambio climático (por ejemplo, reconversión o proyectos con certificación ambiental), según los criterios de crédito verde del banco.\n• Para: personas naturales y empresas de todos los sectores.\n• Monto: según estudio de crédito.\n• Plazo y periodo de gracia: según tu flujo de caja."],
+  ["Empresas", "Compra cartera agro", "Deudas de actividades agropecuarias con otras entidades.",
+    "Compra obligaciones que financiaron actividades agropecuarias en otros bancos o cooperativas.\n• Para: personas naturales y empresas.\n• Monto: hasta el 100 % de los saldos, según capacidad de endeudamiento.\n• Plazo: hasta 144 meses, ajustado a los ciclos de tu actividad.\n• Pagos: hasta semestrales, según tus cosechas o flujo de caja."],
+  ["Empresas", "Cupo virtual", "Cupo rotativo para capital de trabajo, hasta 24 meses.",
+    "Cupo de crédito para atender necesidades de capital de trabajo.\n• Para: personas naturales con establecimiento de comercio y empresas.\n• Monto: según capacidad de endeudamiento.\n• Plazo: hasta 24 meses.\n• Pagos: mensuales o trimestrales."],
+  ["Empresas", "Cupo de cesantías", "Para que la empresa pague las cesantías de sus empleados.",
+    "Cupo destinado exclusivamente al pago de cesantías en cualquier fondo de Colombia.\n• Para: empresas con más de 2 años e ingresos superiores a $5.000 millones en el último balance.\n• Plazo: hasta 12 meses, con pagos mensuales.\n• Desembolsos en enero y febrero."],
+  ["Empresas", "Sobregiro", "Respaldo para pagar cheques por encima del saldo en cuenta.",
+    "Cupo para pagar cheques por un valor superior al saldo de la cuenta corriente.\n• Para: personas naturales y empresas.\n• Monto: desde 2 SMMLV, según capacidad de pago.\n• Plazo de uso: hasta 30 días; vigencia del cupo hasta 1 año."],
+];
+
+export const BANCA_GRUPOS = [
+  ["Empresas", "Empresas y pymes"],
+  ["Vivienda", "Vivienda"],
+  ["Personas", "Personas"],
 ];
 
 function bancaMenu() {
-  const grupos = [...new Set(BANCA.map((b) => b[0]))];
+  return {
+    type: "button",
+    body: { text: "Productos del *Banco Agrario de Colombia*, con más de 16 años de experiencia en la banca colombiana para orientarte.\n\n¿Para quién es el crédito?" },
+    footer: { text: "Sujeto a estudio y aprobación del banco" },
+    action: { buttons: BANCA_GRUPOS.map(([, t], g) => ({ type: "reply", reply: { id: `bg${g}`, title: t } })) },
+  };
+}
+
+function bancaGrupo(g) {
+  const [grupo, titulo] = BANCA_GRUPOS[g];
   return {
     type: "list",
-    header: { type: "text", text: "Banca comercial" },
-    body: { text: "Productos del *Banco Agrario de Colombia* para empresas y personas.\n\n¿Cuál te interesa?" },
+    header: { type: "text", text: titulo },
+    body: { text: grupo === "Empresas"
+      ? "Líneas de crédito del Banco Agrario para empresas, comerciantes y productores.\n\n" + TASA_PYME + "\n\n¿Cuál necesitas?"
+      : "¿Cuál producto te interesa?" },
     footer: { text: "Sujeto a estudio y aprobación del banco" },
     action: {
       button: "Ver productos",
-      sections: grupos.map((g) => ({
-        title: g,
-        rows: BANCA.map((b, i) => [b, i]).filter(([b]) => b[0] === g)
+      sections: [{
+        title: titulo,
+        rows: BANCA.map((b, i) => [b, i]).filter(([b]) => b[0] === grupo)
           .map(([b, i]) => ({ id: `b${i}`, title: b[1], description: b[2].slice(0, 72) })),
-      })),
+      }],
     },
   };
 }
 
 function bancaProducto(i) {
-  const [grupo, nombre, desc] = BANCA[i];
+  const [grupo, nombre, desc, detalle] = BANCA[i];
+  const tasa = grupo === "Empresas" && nombre !== "Crédito para vehículos" ? "\n• " + TASA_PYME : "";
   return (
-    `*${nombre}* · ${grupo}\n\n${desc}\n\n` +
-    "Para orientarte bien, envíame en un solo mensaje:\n" +
+    `*${nombre}* · Banco Agrario\n\n${detalle || desc}${tasa}\n\n` +
+    "Para revisar tu caso, envíame en un solo mensaje:\n" +
     "• Nombre completo y ciudad\n" +
     "• Si es para empresa o persona natural, y tu actividad\n" +
     "• Monto aproximado que necesitas\n\n" +
-    "David revisa tu caso y te responde personalmente con los requisitos vigentes.\n\n" +
-    "_Todo crédito está sujeto a estudio y aprobación del Banco Agrario. Tasas, plazos y requisitos se confirman directamente con el banco._"
+    "David te responde personalmente con los requisitos y documentos.\n\n" +
+    "_Todo crédito está sujeto a estudio y aprobación del Banco Agrario. Las condiciones finales se confirman con el banco._"
   );
 }
 
@@ -464,8 +502,8 @@ function rutaPortafolio(text) {
   const banca = BANCA.findIndex(([, n]) => t.startsWith(sinNombre(n)) || t.includes(sinNombre(n)));
   if (/banco agrario/.test(t) && banca >= 0) return `b${banca}`;
   if (/banco agrario/.test(t)) {
-    if (/obligaciones/.test(t)) return "b8";
-    if (/libranza/.test(t)) return "b9";
+    if (/obligaciones/.test(t)) return `b${BANCA.findIndex((b) => b[1] === "Libranza compra deudas")}`;
+    if (/libranza/.test(t)) return `b${BANCA.findIndex((b) => b[1] === "Libranza libre inversión")}`;
     return "banca";
   }
   if (COMERCIAL.some((n) => t.startsWith(norm(n)))) return "comercial";
@@ -509,9 +547,11 @@ async function doAction(from, contact, id) {
   }
 
   if (id === "banca") return sendInteractive(from, bancaMenu());
-  if (/^b\d$/.test(id) && BANCA[+id[1]]) {
-    await sendButtons(from, bancaProducto(+id[1]), [DAVID_BTN, MENU_BTN]);
-    return notifyOwner(from, fullName, `consulta de banca: ${BANCA[+id[1]][1]}`);
+  if (/^bg\d$/.test(id) && BANCA_GRUPOS[+id[2]]) return sendInteractive(from, bancaGrupo(+id[2]));
+  if (/^b\d{1,2}$/.test(id) && BANCA[+id.slice(1)]) {
+    const i = +id.slice(1);
+    await sendButtons(from, bancaProducto(i), [DAVID_BTN, MENU_BTN]);
+    return notifyOwner(from, fullName, `consulta de banca: ${BANCA[i][1]}`);
   }
 
   if (id === "ag") return sendInteractive(from, agendaMenu());

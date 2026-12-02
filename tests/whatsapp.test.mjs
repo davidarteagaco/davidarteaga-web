@@ -158,25 +158,38 @@ test("hablar con David entrega el enlace a su WhatsApp personal", async () => {
   assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
 });
 
-test("portafolio: 7 servicios comerciales, 6 de productividad y 10 de banca", () => {
+test("portafolio: 7 servicios comerciales, 6 de productividad y 17 de banca", () => {
   assert.equal(bot.COMERCIAL.length, 7);
   assert.equal(bot.PRODUCTIVIDAD.length, 6);
-  assert.equal(bot.BANCA.length, 10);
+  assert.equal(bot.BANCA.length, 17);
+  for (const [, n, d] of bot.BANCA) { assert.ok(n.length <= 24, n); assert.ok(d.length <= 72, d); }
 });
 
-test("banca: lista de productos, ficha sin tasas y aviso a David", async () => {
+test("banca: grupos, listas, fichas y aviso a David", async () => {
   reset();
   await bot.handleMessage(tap("banca"), contact);
-  assert.equal(sent[0].interactive.type, "list");
-  assert.equal(sent[0].interactive.action.sections.flatMap((s) => s.rows).length, 10);
+  assert.equal(sent[0].interactive.type, "button");
   sent.forEach(checkLimits);
-  for (let i = 0; i < 10; i++) {
+  let filas = 0;
+  for (let g = 0; g < bot.BANCA_GRUPOS.length; g++) {
+    reset();
+    await bot.handleMessage(tap("bg" + g), contact);
+    assert.equal(sent[0].interactive.type, "list");
+    sent.forEach(checkLimits);
+    const rows = sent[0].interactive.action.sections.flatMap((s) => s.rows);
+    assert.ok(rows.length <= 10);
+    filas += rows.length;
+  }
+  assert.equal(filas, bot.BANCA.length);
+  for (let i = 0; i < bot.BANCA.length; i++) {
     reset();
     await bot.handleMessage(tap("b" + i), contact);
     sent.forEach(checkLimits);
     const body = sent.map((m) => m.text?.body || m.interactive?.body?.text).join("\n");
     assert.match(body, /sujeto a estudio y aprobación/);
-    assert.doesNotMatch(body, /\d+\s*%|tasa de \d/i, "no debe dar tasas");
+    const [grupo, nombre] = bot.BANCA[i];
+    if (grupo === "Empresas" && nombre !== "Crédito para vehículos") assert.match(body, /IBR \+ 4,9 % E\.A\./);
+    else assert.doesNotMatch(body, /IBR/);
     assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
   }
 });
