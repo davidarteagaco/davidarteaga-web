@@ -183,14 +183,14 @@ const davidLink = (msg) => process.env.DAVID_WA
 const RESPUESTAS = {
   fabricas: {
     text:
-      "*Fábricas de Productividad y Sostenibilidad*\n\n" +
-      "Es un programa de iNNpulsa Colombia con las cámaras de comercio. En Antioquia lo opera la Cámara de Comercio de Medellín para Antioquia.\n\n" +
-      "• Hasta *60 horas* de consultoría en tu empresa.\n" +
-      "• Meta: mejorar al menos *8 %* un indicador clave.\n" +
-      "• Tu empresa aporta solo una parte (contrapartida máxima por 60 h): micro 10 % ($1.410.000), pequeña 20 % ($2.820.000), mediana 30 % ($4.230.000).\n\n" +
-      "Requisitos básicos: manufactura, agroindustria o servicios; mínimo 2 años de constituida y 4 personas vinculadas; matrícula mercantil activa.\n\n" +
-      "Soy extensionista habilitado en *Gestión Comercial* y *Productividad Laboral*. Más información: " + SITE + "/fabricas-de-productividad/\n\n" +
-      "_Las condiciones las define el programa y pueden cambiar; te confirmo las vigentes antes de inscribirte. La elección del extensionista es libre y la hace tu empresa._",
+      "*Fábricas de Productividad*\n\n" +
+      "Programa de iNNpulsa Colombia y las cámaras de comercio, con cobertura en los 32 departamentos.\n\n" +
+      "• Hasta *60 horas* de asistencia técnica en tu empresa, con meta de mejorar al menos *8 %* un indicador.\n" +
+      "• Aporte máximo de tu empresa: micro $1.410.000 (10 %), pequeña $2.820.000 (20 %), mediana $4.230.000 (30 %). El resto lo cubren iNNpulsa y la Cámara.\n\n" +
+      "*Requisitos:* manufactura, agroindustria (sin agricultura) o servicios; 2 años de constituida y de operación; mínimo 4 personas vinculadas; matrícula al día; autodiagnóstico de 49,5 puntos o más; máximo 3 participaciones.\n\n" +
+      "*Pasos:* te postulas en línea, la Cámara te asigna un gestor y tu empresa elige su extensionista. Yo atiendo *Gestión Comercial* y *Productividad Laboral*.\n\n" +
+      "Más información: " + SITE + "/fabricas-de-productividad/\n" +
+      "_Condiciones según los Términos V19.1 (nov. 2026); pueden cambiar._",
     buttons: [DX_BTN, AG_BTN, MENU_BTN],
   },
   comercial: {
