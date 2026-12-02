@@ -227,3 +227,12 @@ test("cliente sin número visible (solo BSUID): el bot responde con recipient", 
   }
   assert.deepEqual(bot.destino({ to: "573111111111", type: "text" }), { to: "573111111111", type: "text" });
 });
+
+test("solicitud con datos: el bot avisa y entrega el enlace al WhatsApp de David", async () => {
+  reset();
+  await bot.handleMessage(text("Soy Ana Pérez de Medellín, persona natural comerciante, necesito 20 millones para capital de trabajo"), { ...contact, wa_id: "573111111199" });
+  const body = sent.map((m) => m.text?.body || m.interactive?.body?.text).join("\n");
+  assert.match(body, /wa\.me\/573225347242\?text=/);
+  assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
+  sent.forEach(checkLimits);
+});

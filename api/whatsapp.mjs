@@ -604,8 +604,12 @@ export async function handleMessage(msg, contact) {
     return sendMenu(from);
   }
   if (ruta === "solicitud") {
+    // Flujo pedido por David: primero el bot, después él en su WhatsApp (DAVID_WA) con el contexto prellenado.
+    const link = davidLink("Hola David, vengo del asistente. " + text.slice(0, 300));
     await sendButtons(from,
-      "Gracias. Recibí tu mensaje y David te responderá personalmente en este chat lo antes posible.",
+      link
+        ? "Gracias, ya tengo tus datos y le avisé a David. Para continuar con él personalmente, escríbele aquí (el mensaje ya va listo):\n\n" + link
+        : "Gracias. Recibí tu mensaje y David te responderá personalmente en este chat lo antes posible.",
       [AG_BTN, MENU_BTN]);
     await pause(from);
     return notifyOwner(from, contact?.profile?.name, "dejó una solicitud", text);
