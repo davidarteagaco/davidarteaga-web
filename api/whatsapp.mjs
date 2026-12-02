@@ -19,6 +19,17 @@ import crypto from "node:crypto";
 
 const GRAPH = "https://graph.facebook.com/v23.0";
 const SITE = "https://www.davidarteaga.co";
+// Video corto de marca al entrar a cada bloque (cabecera de video de WhatsApp: MP4 H.264 + AAC, menos de 16 MB).
+// Para cambiar un video, reemplaza el archivo en media/ o apunta aquí a otro MP4.
+const VIDEOS = {
+  banca: "media/videos/credito-banco-agrario.mp4",
+  fabricas: "media/videos/asesoria-fabricas.mp4",
+  comercial: "media/bot/comercial.mp4",
+  productividad: "media/bot/productividad.mp4",
+};
+export const VIDEO = (n) => (VIDEOS[n] ? `${SITE}/${VIDEOS[n]}` : null);
+const cabecera = (n, conVideo) =>
+  conVideo && VIDEO(n) ? { type: "video", video: { link: VIDEO(n) } } : { type: "image", image: { link: IMG(n) } };
 const PAUSA_HORAS = 12; // tiempo que el bot calla en un chat cuando David responde personalmente
 
 // ---------- Contenido ----------
@@ -30,50 +41,10 @@ export const saludo = (nombre = "") =>
   "Te ayudo con créditos del Banco Agrario, con Fábricas de Productividad y con asesoría para que tu empresa venda más y produzca mejor.\n\n" +
   "Te doy la información completa y, si te queda una duda, te paso con David.\n\n" + POLITICA;
 
-function menu(nombre = "", vuelta = false) {
-  return {
-    type: "list",
-    header: { type: "text", text: "David Arteaga®" },
-    body: {
-      text: vuelta ? "¿En qué te ayudo? Elige una opción o escríbeme lo que necesitas 👇" : saludo(nombre),
-    },
-    footer: { text: "Vender más y producir mejor" },
-    action: {
-      button: "Ver opciones",
-      sections: [
-        {
-          title: "Para tu empresa",
-          rows: [
-            { id: "comercial", title: "📈 Vender más", description: "Clientes, embudo de ventas, fidelización e indicadores" },
-            { id: "productividad", title: "⚙️ Producir mejor", description: "Roles, cargas de trabajo, incentivos y desempeño" },
-            { id: "fabricas", title: "🏭 Programa Fábricas", description: "Hasta 60 horas de acompañamiento, con aporte desde $1.410.000" },
-            { id: "bg0", title: "🏦 Créditos Pyme", description: "Banco Agrario: capital de trabajo, inversión, cupos y más" },
-          ],
-        },
-        {
-          title: "Para ti",
-          rows: [
-            { id: "bg1", title: "🏠 Vivienda y personas", description: "Vivienda, tarjetas, libre inversión y libranza" },
-            { id: "charlas", title: "🎤 Conferencias", description: "Para empresas, gremios y universidades" },
-            { id: "tools", title: "🧮 Herramientas gratis", description: "Calcula tus ventas y tu productividad en minutos" },
-          ],
-        },
-        {
-          title: "Siguiente paso",
-          rows: [
-            { id: "dx", title: "📊 Diagnóstico gratis", description: "Unas preguntas rápidas para saber por dónde empezar" },
-            { id: "ag", title: "📅 Agendar una cita", description: "Sábados presencial o videollamada de lunes a sábado" },
-            { id: "david", title: "💬 Hablar con David", description: "Te atiende personalmente en su WhatsApp" },
-          ],
-        },
-      ],
-    },
-  };
-}
-const MENU = menu("", true);
 
-const MENU_BTN = { id: "menu", title: "📋 Ver opciones" };
-const DX_BTN = { id: "dx", title: "📊 Diagnóstico" };
+const MENU_BTN = { id: "menu", title: "📋 Inicio" };
+const MENU_INICIO = MENU_BTN;
+const DX_BTN = { id: "dx", title: "📊 Test rápido" };
 const AG_BTN = { id: "ag", title: "📅 Agendar una cita" };
 const DAVID_BTN = { id: "david", title: "💬 Hablar con David" };
 
@@ -176,8 +147,8 @@ export const BANCA = [
 
 // Grupos que se muestran como listas. Pyme va primero y en el orden en que más se consulta.
 export const BANCA_GRUPOS = [
-  ["Créditos Pyme", ["Capital de trabajo", "Inversión", "Cupo de tesorería", "Cupo virtual", "Compra de cartera", "Compra cartera agro", "Crédito verde", "Cupo de cesantías", "Sobregiro", "Crédito para vehículos"]],
-  ["Vivienda y personas", ["Vivienda VIS", "Vivienda No VIS", "Remodelación", "Libre destinación", "Libranza libre inversión", "Libranza compra deudas", "Tarjetas de crédito"]],
+  ["Pymes", ["Capital de trabajo", "Inversión", "Cupo de tesorería", "Cupo virtual", "Compra de cartera", "Compra cartera agro", "Crédito verde", "Cupo de cesantías", "Sobregiro"]],
+  ["Personas naturales", ["Vivienda VIS", "Vivienda No VIS", "Remodelación", "Crédito para vehículos", "Libre destinación", "Libranza libre inversión", "Libranza compra deudas", "Tarjetas de crédito"]],
 ];
 const bancaIdx = (nombre) => BANCA.findIndex((b) => b[1] === nombre);
 const grupoDe = (i) => BANCA_GRUPOS.findIndex(([, ns]) => ns.includes(BANCA[i][1]));
@@ -185,13 +156,13 @@ const grupoDe = (i) => BANCA_GRUPOS.findIndex(([, ns]) => ns.includes(BANCA[i][1
 function bancaMenu() {
   return {
     type: "button",
-    header: { type: "image", image: { link: IMG("banca") } },
-    body: { text: "*Banco Agrario de Colombia*\n\nTe cuento el monto, el plazo, la tasa, la garantía y los documentos de cada crédito.\n\n🕗 " + HORARIO_BANCO + "\n\n¿Para qué es el crédito?" },
+    header: cabecera("banca", true),
+    body: { text: "*Banco Agrario de Colombia*\n\nTenemos líneas de crédito a la medida de tus necesidades, para tu negocio o para ti. Te cuento el monto, el plazo, la tasa, la garantía y los documentos de cada una.\n\n🕗 " + HORARIO_BANCO + "\n\n¿Para quién es el crédito?" },
     footer: { text: "Aplican términos y condiciones del banco" },
     action: { buttons: [
-      { type: "reply", reply: { id: "bg0", title: "🏦 Para mi negocio" } },
-      { type: "reply", reply: { id: "bg1", title: "🏠 Vivienda y otros" } },
-      { type: "reply", reply: { id: "menu", title: "📋 Ver opciones" } },
+      { type: "reply", reply: { id: "bg0", title: "🏢 Pymes" } },
+      { type: "reply", reply: { id: "bg1", title: "👤 Personas" } },
+      { type: "reply", reply: { id: "menu", title: "⬅️ Inicio" } },
     ] },
   };
 }
@@ -202,8 +173,8 @@ function bancaGrupo(g) {
     type: "list",
     header: { type: "text", text: titulo },
     body: { text: g === 0
-      ? "Créditos del Banco Agrario para negocios y empresas de todos los sectores, desde los que venden $50 millones al año.\n\n" + TASA_PYME + "\n\n¿Qué necesitas financiar?"
-      : "Créditos del Banco Agrario para tu casa y tus proyectos personales.\n\n¿Cuál te interesa?" },
+      ? "Créditos para negocios y empresas de todos los sectores, desde los que venden $50 millones al año.\n\n" + TASA_PYME + "\n\n¿Qué necesitas financiar?"
+      : "Créditos para tu casa, tu vehículo y tus proyectos personales.\n\n¿Cuál te interesa?" },
     footer: { text: "Aplican términos y condiciones del banco" },
     action: {
       button: "Ver créditos",
@@ -219,11 +190,9 @@ function bancaProducto(i) {
   const [, nombre, necesidad, c] = BANCA[i];
   const cond = c.monto
     ? `${c.que}\n\n💰 *Condiciones*\n• Monto: ${c.monto}.\n• Plazo: ${c.plazo}.\n• Tasa: ${c.tasa}.\n• Garantía: ${c.garantia}.\n• Pagos: ${c.pagos}.\n• Para: ${c.para}.` + (c.nota ? `\n${c.nota}` : "")
-    : `${necesidad}\n\n💰 *Condiciones*\nMonto, plazo, tasa y garantía dependen de tu perfil. Envía los documentos y David te las confirma.`;
+    : `${necesidad}\n\n💰 *Condiciones*\nMonto, plazo, tasa y garantía dependen de tu perfil. Revisa los documentos y te las confirmamos en el estudio.`;
   return (
-    `🏦 *${nombre}* · Banco Agrario\n\n${cond}\n\n` +
-    bancaDocumentos(i) + "\n\n" +
-    "🕗 " + HORARIO_BANCO + "\n\n" + NOTA_BANCO
+    `🏦 *${nombre}* · Banco Agrario\n\n${cond}\n\n📝 Solicita tu crédito en línea: ${SOLICITUD_CREDITO}\n\n` + NOTA_BANCO
   );
 }
 
@@ -237,16 +206,23 @@ export const DOCS_EMPRESA = [
   "Declaración de renta 2025 y 2024 de los socios, con sus anexos (los socios firman como deudores solidarios)",
 ];
 
+// Personas naturales (dicho por David, 2026-12-02).
+export const DOCS_ASALARIADO = ["Carta laboral", "Colillas de pago", "Declaración de renta 2025", "Certificado de ingresos y retenciones"];
+export const DOCS_INDEPENDIENTE = ["Declaración de renta 2025", "Soportes de tus ingresos", "Registro de Cámara de Comercio, si tienes negocio"];
+
 function bancaDocumentos(i) {
   const [grupo, nombre] = BANCA[i];
   const empresa = grupo === "Empresas" && nombre !== "Crédito para vehículos";
-  const link = davidLink(`Hola David, vengo del asistente. Te envío los documentos para ${nombre}.`);
   const lista = empresa
     ? "Para empresas, el banco pide:\n" + DOCS_EMPRESA.map((d) => "• " + d).join("\n") + "\n\n" +
-      "Si eres persona natural con negocio, envía tu declaración de renta, los soportes de tus ingresos y el registro de Cámara de Comercio; David te confirma si falta algo.\n\n"
-    : "Para empezar, ten listos:\n• Foto de tu documento de identidad, por ambos lados\n• Soportes de tus ingresos\n• El monto que necesitas y para qué\n\nDavid revisa tu caso y te confirma si el banco pide algo más.\n\n";
-  return "📄 *Documentos para iniciar el estudio*\n" + lista +
-    (link ? "Cuando los tengas, envíaselos a David por WhatsApp aquí (el mensaje ya va escrito):\n" + link : "Envíalos por este chat y David los revisa.");
+      "Si eres persona natural con negocio: declaración de renta 2025, soportes de ingresos y Cámara de Comercio.\n\n"
+    : "*Si eres asalariado:*\n" + DOCS_ASALARIADO.map((d) => "• " + d).join("\n") + "\n\n" +
+      "*Si eres independiente:*\n" + DOCS_INDEPENDIENTE.map((d) => "• " + d).join("\n") + "\n\n" +
+      "En los dos casos lleva tu documento de identidad y cuéntanos el monto que necesitas.\n\n";
+  return `📄 *Envíame la documentación · ${nombre}*\n\n` + lista +
+    "📍 *Cómo entregarlos:* llévalos a la oficina del Banco Agrario en " + OFICINA_BANCO + ", donde te atendemos personalmente, o envíalos al correo " + CORREO_BANCO + " indicando el crédito que te interesa.\n\n" +
+    "📝 También puedes iniciar la solicitud en línea: " + SOLICITUD_CREDITO + "\n\n" +
+    "🕗 " + HORARIO_BANCO;
 }
 
 const davidLink = (msg) => process.env.DAVID_WA
@@ -270,20 +246,134 @@ const temaDuda = (id) => {
 };
 const dudaBtn = (k) => ({ id: "q" + k, title: "💬 Tengo una duda" });
 
-const RESPUESTAS = {
-  fabricas: {
-    text:
-      "*Fábricas de Productividad*\n\n" +
-      "¿Tu empresa trabaja mucho y no lo ve en las ventas o en el rendimiento del equipo? Este programa la ayuda a organizarse, modernizarse y ganar más y mejor.\n\n" +
-      "🎯 *La meta:* mejorar al menos un 8 % las ventas o la productividad laboral, medidas antes y después.\n\n" +
-      "🛠️ *Cómo:* hasta 60 horas de trabajo dentro de tu empresa: diagnóstico, plan, implementación y medición, con la metodología del programa.\n\n" +
-      "📊 *Qué se mide:* ventas, conversión de clientes, clientes rentables y ticket promedio; o productividad por trabajador y el costo del tiempo en tareas que no aportan.\n\n" +
-      "💰 Tu empresa aporta solo una parte: desde $1.410.000 si es micro.\n\n" +
-      "David acompaña las líneas de Gestión Comercial y Productividad Laboral.\n\n" +
-      NOTA_FPS,
-    buttons: [{ id: "fpsreq", title: "✅ Requisitos" }, dudaBtn("f"), MENU_BTN],
-    img: "fabricas",
+// ---------- Navegación por bloques (pedido de David, 2026-12-02) ----------
+// Inicio en tres bloques; después, dos nodos por nivel y un botón para volver. Liviano a la vista, completo en contenido.
+const INSCRIPCION = "https://www.innpulsacolombia.com/portfolio/fabricas-de-productividad/";
+export const CORREO_BANCO = "David.arteaga@bancoagrario.gov.co";
+export const OFICINA_BANCO = "Calle 44 #84-11 (San Juan), barrio La América, Medellín";
+// Enlace oficial de solicitud digital del Banco Agrario (referido de David, el mismo de la web).
+export const SOLICITUD_CREDITO = "https://digital.bancoagrario.gov.co/api/campaigns/referral/becccfce-e436-49ed-a6e1-1389fb0f59ee";
+
+function inicio(nombre = "", primera = false) {
+  return {
+    type: "button",
+    header: { type: "image", image: { link: IMG("bienvenida") } },
+    body: { text: primera ? saludo(nombre) : "¿En qué te ayudo? Elige un bloque o escríbeme lo que necesitas 👇" },
+    footer: { text: "Vender más y producir mejor" },
+    action: { buttons: [
+      { type: "reply", reply: { id: "banca", title: "🏦 Banco Agrario" } },
+      { type: "reply", reply: { id: "fabricas", title: "🏭 Fábricas" } },
+      { type: "reply", reply: { id: "mas", title: "💼 Asesoría y más" } },
+    ] },
+  };
+}
+
+const MAS = {
+  type: "list",
+  header: { type: "text", text: "Asesoría y más" },
+  body: { text: "Asesoría para tu empresa fuera del programa, conferencias y herramientas gratuitas.\n\n¿Qué te interesa?" },
+  footer: { text: "David Arteaga® · davidarteaga.co" },
+  action: {
+    button: "Ver opciones",
+    sections: [
+      { title: "Para tu empresa", rows: [
+        { id: "comercial", title: "📈 Vender más", description: "Clientes, embudo de ventas, fidelización e indicadores" },
+        { id: "productividad", title: "⚙️ Producir mejor", description: "Roles, cargas de trabajo, incentivos y desempeño" },
+        { id: "dx", title: "📊 Test rápido", description: "Siete preguntas para saber por dónde empezar en tu empresa" },
+        { id: "ag", title: "📅 Agendar una cita", description: "Sábados presencial o videollamada de lunes a sábado" },
+      ] },
+      { title: "Más", rows: [
+        { id: "charlas", title: "🎤 Conferencias", description: "Para empresas, gremios y universidades" },
+        { id: "tools", title: "🧮 Herramientas gratis", description: "Calcula tus ventas y tu productividad en minutos" },
+        { id: "redes", title: "📱 Redes y contenido", description: "Instagram, LinkedIn, YouTube y la web" },
+        { id: "david", title: "💬 Hablar con David", description: "Si te queda una duda, te atiende personalmente" },
+      ] },
+    ],
   },
+};
+
+// Fábricas por línea (Ventas o Productividad Laboral). Separado por completo del Banco Agrario.
+// Entrada de la línea → requisitos y diagnóstico gratis → cinco temas en orden → comenzar ya.
+const TEMAS = ["En qué me ayuda", "Qué me promete", "Cómo se hace", "Qué voy a lograr", "Regístrate"];
+const REQUISITOS_FPS =
+  "✅ *Requisitos*\n" +
+  "• Empresa de manufactura, agroindustria (no agricultura) o servicios\n" +
+  "• 2 años o más de constituida y operando\n" +
+  "• 4 personas o más vinculadas\n" +
+  "• Matrícula mercantil al día\n" +
+  "• Menos de 3 participaciones en el programa\n\n" +
+  "🩺 *Diagnóstico gratis:* al inscribirte haces un autodiagnóstico en línea y la Cámara de Comercio te asigna un gestor que visita tu empresa y hace el diagnóstico, totalmente gratis.";
+const LINEAS = {
+  c: {
+    nombre: "Ventas · Gestión Comercial", img: "comercial",
+    intro: "Esta línea de Fábricas de Productividad ayuda a tu empresa a conseguir clientes, convertirlos y lograr que vuelvan.",
+    temas: [
+      "🤝 *¿En qué me ayuda?*\n\nA dejar de vender por intuición. Ordenamos cómo tu empresa consigue clientes, cómo los convierte y cómo hace que vuelvan.\n\nTe sirve si vendes, pero no sabes qué clientes te dejan ganancia, si cotizas mucho y cierras poco, o si tus clientes compran una vez y no regresan.",
+      "🎯 *¿Qué me promete?*\n\nLa meta del programa es que tus ventas mejoren *al menos un 8 %* frente a la medición inicial.\n\nNo es una promesa vacía: se mide con los datos de tu empresa antes de empezar y al cerrar.\n\n_Es la meta del programa; el resultado depende de la ejecución en tu empresa._",
+      "🛠️ *¿Cómo se hace?*\n\nHasta *60 horas* de trabajo con tu equipo, en visitas y sesiones durante varias semanas.\n\n• *Diagnóstico:* revisamos cómo vendes hoy y tomamos la línea base.\n• *Plan:* elegimos las mejoras con más impacto.\n• *Implementación:* segmentación de clientes, propuesta de valor, embudo de ventas, fidelización e indicadores, según lo que necesite tu empresa.\n• *Medición:* comparamos el antes y el después.",
+      "🏆 *¿Qué voy a lograr?*\n\nUna empresa más organizada para vender:\n• Tu cliente ideal y tus segmentos definidos\n• Un embudo de ventas con etapas claras\n• Un tablero para decidir cada semana con datos\n\n📊 *Así se mide:* ventas (siempre), clientes rentables o tasa de conversión, y otros que apliquen, como el ticket promedio. Se toman el último mes completo antes de empezar y el último antes de cerrar.",
+    ],
+  },
+  p: {
+    nombre: "Productividad Laboral", img: "productividad",
+    intro: "Esta línea de Fábricas de Productividad ayuda a tu empresa a producir mejor con el equipo que ya tiene.",
+    temas: [
+      "🤝 *¿En qué me ayuda?*\n\nA producir mejor con el equipo que ya tienes. Ordenamos quién hace qué, cómo se reparte el trabajo y cómo se mide el desempeño.\n\nTe sirve si la gente está ocupada pero los resultados no llegan, si unos trabajan de más y otros de menos, o si la operación se detiene cuando alguien falta.",
+      "🎯 *¿Qué me promete?*\n\nLa meta del programa es que la productividad laboral mejore *al menos un 8 %* frente a la medición inicial.\n\nNo es una promesa vacía: se mide con los datos de tu empresa antes de empezar y al cerrar.\n\n_Es la meta del programa; el resultado depende de la ejecución en tu empresa._",
+      "🛠️ *¿Cómo se hace?*\n\nHasta *60 horas* de trabajo con tu equipo, en visitas y sesiones durante varias semanas.\n\n• *Diagnóstico:* medimos cómo se trabaja hoy y tomamos la línea base.\n• *Plan:* elegimos las mejoras con más impacto.\n• *Implementación:* roles y estándares, cargas laborales, polivalencia, estructura y liderazgo, incentivos y evaluación del desempeño, según lo que necesite tu empresa.\n• *Medición:* comparamos el antes y el después.",
+      "🏆 *¿Qué voy a lograr?*\n\nUna empresa más organizada para producir:\n• Roles y estándares claros por cargo\n• Cargas de trabajo equilibradas\n• Una forma de medir el desempeño de cada persona\n\n📊 *Así se mide:* productividad laboral (cuánto produce o vende cada trabajador, siempre) y el costo o la proporción del tiempo en tareas que no aportan. Se mide al empezar y al cerrar.",
+    ],
+  },
+};
+// Diagnóstico gratis: el cliente deja sus datos y David pide a la Cámara que lo contacte.
+const diagnosticoGratis = (k) =>
+  "🩺 *Solicita tu diagnóstico gratis*\n\n" +
+  "El diagnóstico lo hace un gestor de la Cámara de Comercio de Medellín para Antioquia, sin costo para tu empresa.\n\n" +
+  "Para solicitarlo:\n" +
+  "• Regístrate en " + INSCRIPCION + "\n" +
+  "• Escríbeme aquí, en un solo mensaje: nombre de la empresa, NIT, municipio y el nombre y cargo de quien atiende.\n\n" +
+  `Con esos datos le pedimos a la Cámara que te contacte para agendar la visita de diagnóstico en ${k === "c" ? "Gestión Comercial" : "Productividad Laboral"}.\n\n` +
+  NOTA_FPS;
+
+const comenzarYa = (k) =>
+  "📝 *Regístrate*\n\nEl primer paso es inscribir tu empresa en la página oficial de iNNpulsa Colombia, para todo el país:\n" + INSCRIPCION + "\n\n" +
+  "En Antioquia, el programa lo opera la Cámara de Comercio de Medellín para Antioquia, que te asigna el gestor.\n\n" +
+  `Después del diagnóstico, tu empresa elige su extensionista en la Base Nacional. Si quieres trabajar con David en ${k === "c" ? "Gestión Comercial" : "Productividad Laboral"}, puedes preseleccionarlo ahí.\n\n` +
+  "💰 *Aporte de la empresa:* micro $1.410.000, pequeña $2.820.000 y mediana $4.230.000. El resto lo cubre el programa.\n\n" +
+  NOTA_FPS;
+
+function fabricasInicio() {
+  return {
+    type: "button",
+    header: cabecera("fabricas", true),
+    body: { text:
+      "*Fábricas de Productividad*\n\n" +
+      "Un programa para que tu empresa se organice, se modernice y gane más y mejor, con hasta 60 horas de acompañamiento experto y la meta de mejorar al menos un 8 %.\n\n" +
+      "Tu empresa aporta solo una parte: desde $1.410.000 si es micro.\n\n¿Qué quieres mejorar?" },
+    footer: { text: "Programa de MinCIT e iNNpulsa Colombia" },
+    action: { buttons: [
+      { type: "reply", reply: { id: "fci", title: "📈 Ventas" } },
+      { type: "reply", reply: { id: "fpi", title: "⚙️ Productividad" } },
+      { type: "reply", reply: { id: "menu", title: "⬅️ Inicio" } },
+    ] },
+  };
+}
+
+// Nodos de una línea: "i" entrada, "r" requisitos y diagnóstico, 0 a 4 temas (4 = comenzar ya).
+export function fabricasTema(k, n) {
+  const L = LINEAS[k];
+  const volver = { id: "fabricas", title: "⬅️ Volver" };
+  const ayuda = { id: `f${k}0`, title: "➡️ " + TEMAS[0] };
+  const ya = { id: `f${k}4`, title: "📝 Regístrate" };
+  if (n === "i") return { text: `*${L.nombre}*\n\n${L.intro}\n\nAntes de empezar, revisa si tu empresa cumple los requisitos. El diagnóstico es totalmente gratis.`, buttons: [{ id: `f${k}r`, title: "✅ Requisitos" }, ayuda, volver], img: L.img, video: true };
+  if (n === "r") return { text: REQUISITOS_FPS, buttons: [ayuda, ya, volver], img: null };
+  if (n === 4) return { text: comenzarYa(k), buttons: [{ id: `f${k}d`, title: "🩺 Pedir diagnóstico" }, dudaBtn("f"), { id: "fabricas", title: "⬅️ Fábricas" }], img: null };
+  if (n === "d") return { text: diagnosticoGratis(k), buttons: [dudaBtn("f"), MENU_INICIO], img: null };
+  const sig = n < 3 ? [{ id: `f${k}${n + 1}`, title: "➡️ " + TEMAS[n + 1] }] : [];
+  return { text: L.temas[n], buttons: [...sig, ya, volver].slice(0, 3), img: null };
+}
+
+const RESPUESTAS = {
   fpsreq: {
     text:
       "*¿Tu empresa aplica?*\n\n" +
@@ -479,9 +569,9 @@ async function wa(payload) {
 
 const sendText = (to, body) => wa({ to, type: "text", text: { body, preview_url: false } });
 const sendInteractive = (to, interactive) => wa({ to, type: "interactive", interactive });
-const sendMenu = (to) => sendInteractive(to, MENU);
+const sendMenu = (to) => sendInteractive(to, inicio());
 
-async function sendButtons(to, text, buttons, img) {
+async function sendButtons(to, text, buttons, img, video = false) {
   // Un mensaje con botones acepta hasta 1.024 caracteres: si el texto es más largo, va aparte (sin imagen).
   if (text.length > 1024) {
     await sendText(to, text);
@@ -490,7 +580,7 @@ async function sendButtons(to, text, buttons, img) {
   }
   return sendInteractive(to, {
     type: "button",
-    ...(img ? { header: { type: "image", image: { link: IMG(img) } } } : {}),
+    ...(img ? { header: cabecera(img, video) } : {}),
     body: { text },
     action: { buttons: buttons.slice(0, 3).map((b) => ({ type: "reply", reply: { id: b.id, title: b.title.slice(0, 20) } })) },
   });
@@ -622,7 +712,22 @@ export function route(text) {
 async function doAction(from, contact, id) {
   const fullName = contact?.profile?.name || "";
 
-  if (id === "menu") return sendMenu(from);
+  if (id === "menu") return sendInteractive(from, inicio());
+  if (id === "mas") return sendInteractive(from, MAS);
+  if (id === "fabricas") return sendInteractive(from, fabricasInicio());
+  if (/^f[cp]([0-4]|i|r|d)$/.test(id)) {
+    const t = fabricasTema(id[1], /\d/.test(id[2]) ? +id[2] : id[2]);
+    await sendButtons(from, t.text, t.buttons, t.img, t.video);
+    if (id[2] === "4") await notifyOwner(from, fullName, `Fábricas: vio el registro (${LINEAS[id[1]].nombre})`);
+    if (id[2] === "d") await notifyOwner(from, fullName, `Fábricas: SOLICITA DIAGNÓSTICO GRATIS (${LINEAS[id[1]].nombre})`);
+    return;
+  }
+  if (/^d\d{1,2}$/.test(id) && BANCA[+id.slice(1)]) {
+    const i = +id.slice(1);
+    const g = grupoDe(i);
+    await sendButtons(from, bancaDocumentos(i), [dudaBtn(`b${i}`), { id: `bg${g < 0 ? 0 : g}`, title: "⬅️ Otros créditos" }, MENU_INICIO]);
+    return notifyOwner(from, fullName, `pidió documentos de ${BANCA[i][1]}`);
+  }
 
   if (id === "dx") {
     const q = dxQuestion("");
@@ -646,7 +751,7 @@ async function doAction(from, contact, id) {
     const i = +id.slice(1);
     const g = grupoDe(i);
     await sendButtons(from, bancaProducto(i),
-      [dudaBtn(`b${i}`), { id: `bg${g < 0 ? 0 : g}`, title: "🏦 Otros créditos" }, MENU_BTN]);
+      [{ id: `d${i}`, title: "📄 Enviar documentos" }, dudaBtn(`b${i}`), { id: `bg${g < 0 ? 0 : g}`, title: "⬅️ Otros créditos" }], "banca");
     return notifyOwner(from, fullName, `consulta de banca: ${BANCA[i][1]}`);
   }
 
@@ -710,8 +815,7 @@ export async function handleMessage(msg, contact) {
   }
 
   if (ruta === "saludo") {
-    await wa({ to: from, type: "image", image: { link: IMG("bienvenida"), caption: saludo(name) } });
-    return sendMenu(from);
+    return sendInteractive(from, inicio(name, true));
   }
   if (ruta === "solicitud") {
     // Flujo pedido por David: primero el bot, después él en su WhatsApp (DAVID_WA) con el contexto prellenado.
