@@ -332,7 +332,18 @@ function agendaMenu() {
 }
 
 // ---------- Utilidades de WhatsApp ----------
+// Desde 2026 Meta puede ocultar el número del cliente (usuarios con nombre de usuario)
+// y enviar solo su BSUID (p. ej. "CO.1234..."). A un BSUID se le escribe con "recipient", no con "to".
+export function destino(payload) {
+  if (payload.to && !/^\d+$/.test(String(payload.to))) {
+    const { to, ...rest } = payload;
+    return { ...rest, recipient_type: "individual", recipient: to };
+  }
+  return payload;
+}
+
 async function wa(payload) {
+  payload = destino(payload);
   const r = await fetch(`${GRAPH}/${process.env.WHATSAPP_PHONE_ID}/messages`, {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.WHATSAPP_TOKEN}`, "Content-Type": "application/json" },
@@ -401,7 +412,7 @@ async function notifyOwner(from, name, motivo, texto = "") {
   await saveLead({ wa_id: from, nombre: name || "", motivo, texto: texto.slice(0, 1000) });
   const owner = process.env.OWNER_WHATSAPP;
   if (!owner || owner === from) return;
-  const resumen = `${name || "Sin nombre"} (+${from}) · ${motivo}${texto ? " · " + texto.slice(0, 300) : ""}`.replace(/\s*\n+\s*/g, " · ");
+  const resumen = `${name || "Sin nombre"} (${/^\d+$/.test(from) ? "+" + from : "usuario de WhatsApp sin número visible"}) · ${motivo}${texto ? " · " + texto.slice(0, 300) : ""}`.replace(/\s*\n+\s*/g, " · ");
   if (process.env.OWNER_TEMPLATE) {
     return wa({
       to: owner,
@@ -526,7 +537,8 @@ async function doAction(from, contact, id) {
 }
 
 export async function handleMessage(msg, contact) {
-  const from = msg.from;
+  const from = msg.from || msg.from_user_id || contact?.wa_id || contact?.user_id;
+  if (!from) return console.error("bot: mensaje sin remitente", Object.keys(msg));
   const name = contact?.profile?.name?.split(" ")[0] || "";
 
   if (!(await firstTime(msg.id))) return;
@@ -598,12 +610,13 @@ export async function POST(request) {
       const v = change.value || {};
       // Coexistencia: lo que David escribe desde la app llega como eco; el bot se pausa en ese chat.
       if (change.field === "smb_message_echoes") {
-        for (const e of v.message_echoes || []) if (e.to) tasks.push(pause(e.to));
+        for (const e of v.message_echoes || []) if (e.to || e.to_user_id) tasks.push(pause(e.to || e.to_user_id));
         continue;
       }
       if (change.field !== "messages") continue;
       for (const msg of v.messages || []) {
-        const contact = (v.contacts || []).find((c) => c.wa_id === msg.from);
+        const contact = (v.contacts || []).find((c) =>
+          (msg.from && c.wa_id === msg.from) || (msg.from_user_id && c.user_id === msg.from_user_id));
         tasks.push(handleMessage(msg, contact).catch((e) => console.error("bot", e)));
       }
     }

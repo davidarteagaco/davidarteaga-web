@@ -200,3 +200,17 @@ test("audios y fotos: se remiten al WhatsApp personal de David", async () => {
   const body = sent.map((m) => m.text?.body || m.interactive?.body?.text).join("\n");
   assert.match(body, /wa\.me\/573225347242/);
 });
+
+test("cliente sin número visible (solo BSUID): el bot responde con recipient", async () => {
+  reset();
+  const bsuid = "CO.13491208655302741918";
+  const c = { profile: { name: "Luis", username: "luis.co" }, user_id: bsuid };
+  await bot.handleMessage({ id: "m" + n++, from_user_id: bsuid, type: "text", text: { body: "Hola" } }, c);
+  assert.ok(sent.length >= 2, "debe enviar bienvenida y menú");
+  for (const m of sent) {
+    assert.equal(m.to, undefined);
+    assert.equal(m.recipient, bsuid);
+    assert.equal(m.recipient_type, "individual");
+  }
+  assert.deepEqual(bot.destino({ to: "573111111111", type: "text" }), { to: "573111111111", type: "text" });
+});
