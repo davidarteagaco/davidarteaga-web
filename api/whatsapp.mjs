@@ -33,7 +33,7 @@ export const saludo = (nombre = "") =>
 
 const MENU_BTN = { id: "menu", title: "📋 Inicio" };
 const MENU_INICIO = MENU_BTN;
-const DX_BTN = { id: "dx", title: "📊 Diagnóstico" };
+const DX_BTN = { id: "dx", title: "📊 Test rápido" };
 const AG_BTN = { id: "ag", title: "📅 Agendar una cita" };
 const DAVID_BTN = { id: "david", title: "💬 Hablar con David" };
 
@@ -268,7 +268,7 @@ const MAS = {
       { title: "Para tu empresa", rows: [
         { id: "comercial", title: "📈 Vender más", description: "Clientes, embudo de ventas, fidelización e indicadores" },
         { id: "productividad", title: "⚙️ Producir mejor", description: "Roles, cargas de trabajo, incentivos y desempeño" },
-        { id: "dx", title: "📊 Diagnóstico gratis", description: "Unas preguntas rápidas para saber por dónde empezar" },
+        { id: "dx", title: "📊 Test rápido", description: "Siete preguntas para saber por dónde empezar en tu empresa" },
         { id: "ag", title: "📅 Agendar una cita", description: "Sábados presencial o videollamada de lunes a sábado" },
       ] },
       { title: "Más", rows: [
@@ -281,34 +281,43 @@ const MAS = {
   },
 };
 
-// Fábricas por línea: cinco temas que se recorren en orden, con dos nodos por paso.
-const TEMAS = ["Para qué me sirve", "Qué voy a lograr", "Cómo funciona", "Cómo se mide", "Cuándo empiezo"];
+// Fábricas por línea (Ventas o Productividad Laboral). Separado por completo del Banco Agrario.
+// Entrada de la línea → requisitos y diagnóstico gratis → cinco temas en orden → comenzar ya.
+const TEMAS = ["En qué me ayuda", "Qué me promete", "Cómo se hace", "Qué voy a lograr", "Comenzar ya"];
+const REQUISITOS_FPS =
+  "✅ *Requisitos*\n" +
+  "• Empresa de manufactura, agroindustria (no agricultura) o servicios\n" +
+  "• 2 años o más de constituida y operando\n" +
+  "• 4 personas o más vinculadas\n" +
+  "• Matrícula mercantil al día\n" +
+  "• Menos de 3 participaciones en el programa\n\n" +
+  "🩺 *Diagnóstico gratis:* al inscribirte haces un autodiagnóstico en línea y la Cámara de Comercio te asigna un gestor que visita tu empresa y hace el diagnóstico, totalmente gratis.";
 const LINEAS = {
   c: {
     nombre: "Ventas · Gestión Comercial", img: "comercial",
+    intro: "Esta línea de Fábricas de Productividad ayuda a tu empresa a conseguir clientes, convertirlos y lograr que vuelvan.",
     temas: [
-      "📈 *¿Para qué me sirve?*\n\nPara dejar de vender por intuición. Ordenamos cómo tu empresa consigue clientes, cómo los convierte y cómo hace que vuelvan.\n\nSirve si vendes, pero no sabes qué clientes te dejan ganancia, cotizas mucho y cierras poco, o tus clientes compran una vez y no regresan.",
-      "🎯 *¿Qué voy a lograr?*\n\nLa meta del programa es que tus ventas mejoren *al menos un 8 %* frente a la medición inicial.\n\nAdemás te quedan herramientas para seguir creciendo: tu cliente ideal definido, un embudo de ventas con etapas claras y un tablero para decidir cada semana.\n\n_Es una meta del programa; el resultado depende de la ejecución en tu empresa._",
-      "🛠️ *¿Cómo funciona?*\n\nHasta *60 horas* de trabajo con tu equipo, en visitas y sesiones durante varias semanas.\n\n• *Diagnóstico:* revisamos cómo vendes hoy y tomamos la línea base.\n• *Plan:* elegimos las mejoras con más impacto.\n• *Implementación:* segmentación de clientes, propuesta de valor, embudo de ventas, fidelización e indicadores, según lo que necesite tu empresa.\n• *Medición:* comparamos el antes y el después.",
-      "📊 *¿Cómo se mide mi éxito?*\n\nCon indicadores del programa, medidos en el último mes completo antes de empezar y en el último mes antes de cerrar:\n\n• *Ventas:* siempre se mide.\n• *Clientes rentables* o *tasa de conversión:* uno de los dos, según tu empresa.\n• Y otros que apliquen, como el ticket promedio o la recompra de clientes.\n\nAsí sabes con datos qué funcionó.",
+      "🤝 *¿En qué me ayuda?*\n\nA dejar de vender por intuición. Ordenamos cómo tu empresa consigue clientes, cómo los convierte y cómo hace que vuelvan.\n\nTe sirve si vendes, pero no sabes qué clientes te dejan ganancia, si cotizas mucho y cierras poco, o si tus clientes compran una vez y no regresan.",
+      "🎯 *¿Qué me promete?*\n\nLa meta del programa es que tus ventas mejoren *al menos un 8 %* frente a la medición inicial.\n\nNo es una promesa vacía: se mide con los datos de tu empresa antes de empezar y al cerrar.\n\n_Es la meta del programa; el resultado depende de la ejecución en tu empresa._",
+      "🛠️ *¿Cómo se hace?*\n\nHasta *60 horas* de trabajo con tu equipo, en visitas y sesiones durante varias semanas.\n\n• *Diagnóstico:* revisamos cómo vendes hoy y tomamos la línea base.\n• *Plan:* elegimos las mejoras con más impacto.\n• *Implementación:* segmentación de clientes, propuesta de valor, embudo de ventas, fidelización e indicadores, según lo que necesite tu empresa.\n• *Medición:* comparamos el antes y el después.",
+      "🏆 *¿Qué voy a lograr?*\n\nUna empresa más organizada para vender:\n• Tu cliente ideal y tus segmentos definidos\n• Un embudo de ventas con etapas claras\n• Un tablero para decidir cada semana con datos\n\n📊 *Así se mide:* ventas (siempre), clientes rentables o tasa de conversión, y otros que apliquen, como el ticket promedio. Se toman el último mes completo antes de empezar y el último antes de cerrar.",
     ],
   },
   p: {
     nombre: "Productividad Laboral", img: "productividad",
+    intro: "Esta línea de Fábricas de Productividad ayuda a tu empresa a producir mejor con el equipo que ya tiene.",
     temas: [
-      "⚙️ *¿Para qué me sirve?*\n\nPara producir mejor con el equipo que ya tienes. Ordenamos quién hace qué, cómo se reparte el trabajo y cómo se mide el desempeño.\n\nSirve si la gente está ocupada pero los resultados no llegan, unos trabajan de más y otros de menos, o la operación se detiene cuando alguien falta.",
-      "🎯 *¿Qué voy a lograr?*\n\nLa meta del programa es que la productividad laboral mejore *al menos un 8 %* frente a la medición inicial.\n\nAdemás te quedan roles y estándares claros, cargas de trabajo equilibradas y una forma de medir el desempeño de cada persona.\n\n_Es una meta del programa; el resultado depende de la ejecución en tu empresa._",
-      "🛠️ *¿Cómo funciona?*\n\nHasta *60 horas* de trabajo con tu equipo, en visitas y sesiones durante varias semanas.\n\n• *Diagnóstico:* medimos cómo se trabaja hoy y tomamos la línea base.\n• *Plan:* elegimos las mejoras con más impacto.\n• *Implementación:* roles y estándares, cargas laborales, polivalencia, estructura y liderazgo, incentivos y evaluación del desempeño, según lo que necesite tu empresa.\n• *Medición:* comparamos el antes y el después.",
-      "📊 *¿Cómo se mide mi éxito?*\n\nCon indicadores del programa, medidos al empezar y al cerrar:\n\n• *Productividad laboral:* cuánto produce o vende cada trabajador. Siempre se mide.\n• *Tiempo que no aporta:* el costo o la proporción de tareas que no corresponden al cargo.\n• Y otros que apliquen, como ausentismo o rotación.\n\nAsí sabes con datos qué funcionó.",
+      "🤝 *¿En qué me ayuda?*\n\nA producir mejor con el equipo que ya tienes. Ordenamos quién hace qué, cómo se reparte el trabajo y cómo se mide el desempeño.\n\nTe sirve si la gente está ocupada pero los resultados no llegan, si unos trabajan de más y otros de menos, o si la operación se detiene cuando alguien falta.",
+      "🎯 *¿Qué me promete?*\n\nLa meta del programa es que la productividad laboral mejore *al menos un 8 %* frente a la medición inicial.\n\nNo es una promesa vacía: se mide con los datos de tu empresa antes de empezar y al cerrar.\n\n_Es la meta del programa; el resultado depende de la ejecución en tu empresa._",
+      "🛠️ *¿Cómo se hace?*\n\nHasta *60 horas* de trabajo con tu equipo, en visitas y sesiones durante varias semanas.\n\n• *Diagnóstico:* medimos cómo se trabaja hoy y tomamos la línea base.\n• *Plan:* elegimos las mejoras con más impacto.\n• *Implementación:* roles y estándares, cargas laborales, polivalencia, estructura y liderazgo, incentivos y evaluación del desempeño, según lo que necesite tu empresa.\n• *Medición:* comparamos el antes y el después.",
+      "🏆 *¿Qué voy a lograr?*\n\nUna empresa más organizada para producir:\n• Roles y estándares claros por cargo\n• Cargas de trabajo equilibradas\n• Una forma de medir el desempeño de cada persona\n\n📊 *Así se mide:* productividad laboral (cuánto produce o vende cada trabajador, siempre) y el costo o la proporción del tiempo en tareas que no aportan. Se mide al empezar y al cerrar.",
     ],
   },
 };
-const cuandoEmpiezo = (k) =>
-  "🚀 *¿Cuándo empiezo?*\n\nInscribe tu empresa en la página oficial de iNNpulsa Colombia, para todo el país:\n" + INSCRIPCION + "\n\n" +
+const comenzarYa = (k) =>
+  "🚀 *Comenzar ya*\n\nInscribe tu empresa en la página oficial de iNNpulsa Colombia, para todo el país:\n" + INSCRIPCION + "\n\n" +
   "En Antioquia, el programa lo opera la Cámara de Comercio de Medellín para Antioquia, que te asigna el gestor.\n\n" +
-  "*Cómo sigue:* haces un autodiagnóstico en línea (debe dar 49,5 o más), la Cámara de Comercio te asigna un gestor y tu empresa elige su extensionista en la Base Nacional. " +
-  `Si quieres trabajar con David en ${k === "c" ? "Gestión Comercial" : "Productividad Laboral"}, puedes preseleccionarlo ahí.\n\n` +
-  "✅ *Requisitos:* manufactura, agroindustria (no agricultura) o servicios; 2 años operando; 4 personas o más; matrícula al día.\n\n" +
+  `Después del diagnóstico, tu empresa elige su extensionista en la Base Nacional. Si quieres trabajar con David en ${k === "c" ? "Gestión Comercial" : "Productividad Laboral"}, puedes preseleccionarlo ahí.\n\n` +
   "💰 *Aporte de la empresa:* micro $1.410.000, pequeña $2.820.000 y mediana $4.230.000. El resto lo cubre el programa.\n\n" +
   NOTA_FPS;
 
@@ -322,20 +331,24 @@ function fabricasInicio() {
       "Tu empresa aporta solo una parte: desde $1.410.000 si es micro.\n\n¿Qué quieres mejorar?" },
     footer: { text: "Programa de MinCIT e iNNpulsa Colombia" },
     action: { buttons: [
-      { type: "reply", reply: { id: "fc0", title: "📈 Ventas" } },
-      { type: "reply", reply: { id: "fp0", title: "⚙️ Productividad" } },
+      { type: "reply", reply: { id: "fci", title: "📈 Ventas" } },
+      { type: "reply", reply: { id: "fpi", title: "⚙️ Productividad" } },
       { type: "reply", reply: { id: "menu", title: "⬅️ Inicio" } },
     ] },
   };
 }
 
-// Paso n de una línea (0 a 4): texto y botones (siguiente tema, cuándo empiezo, volver).
+// Nodos de una línea: "i" entrada, "r" requisitos y diagnóstico, 0 a 4 temas (4 = comenzar ya).
 export function fabricasTema(k, n) {
   const L = LINEAS[k];
-  if (n === 4) return { text: cuandoEmpiezo(k), buttons: [dudaBtn("f"), { id: "fabricas", title: "⬅️ Fábricas" }, MENU_INICIO], img: null };
+  const volver = { id: "fabricas", title: "⬅️ Volver" };
+  const ayuda = { id: `f${k}0`, title: "➡️ " + TEMAS[0] };
+  const ya = { id: `f${k}4`, title: "🚀 Comenzar ya" };
+  if (n === "i") return { text: `*${L.nombre}*\n\n${L.intro}\n\nAntes de empezar, revisa si tu empresa cumple los requisitos. El diagnóstico es totalmente gratis.`, buttons: [{ id: `f${k}r`, title: "✅ Requisitos" }, ayuda, volver], img: L.img };
+  if (n === "r") return { text: REQUISITOS_FPS, buttons: [ayuda, ya, volver], img: null };
+  if (n === 4) return { text: comenzarYa(k), buttons: [dudaBtn("f"), { id: "fabricas", title: "⬅️ Fábricas" }, MENU_INICIO], img: null };
   const sig = n < 3 ? [{ id: `f${k}${n + 1}`, title: "➡️ " + TEMAS[n + 1] }] : [];
-  const text = (n === 0 ? `*${L.nombre}*\n\n` : "") + L.temas[n];
-  return { text, buttons: [...sig, { id: `f${k}4`, title: "🚀 Cuándo empiezo" }, { id: "fabricas", title: "⬅️ Volver" }].slice(0, 3), img: n === 0 ? L.img : null };
+  return { text: L.temas[n], buttons: [...sig, ya, volver].slice(0, 3), img: null };
 }
 
 const RESPUESTAS = {
@@ -680,8 +693,8 @@ async function doAction(from, contact, id) {
   if (id === "menu") return sendInteractive(from, inicio());
   if (id === "mas") return sendInteractive(from, MAS);
   if (id === "fabricas") return sendInteractive(from, fabricasInicio());
-  if (/^f[cp][0-4]$/.test(id)) {
-    const t = fabricasTema(id[1], +id[2]);
+  if (/^f[cp]([0-4]|i|r)$/.test(id)) {
+    const t = fabricasTema(id[1], /\d/.test(id[2]) ? +id[2] : id[2]);
     await sendButtons(from, t.text, t.buttons, t.img);
     if (id[2] === "4") await notifyOwner(from, fullName, `Fábricas: quiere empezar (${LINEAS[id[1]].nombre})`);
     return;
