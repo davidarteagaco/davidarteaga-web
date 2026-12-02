@@ -208,7 +208,7 @@ function bancaDocumentos(i) {
     : "*Si eres asalariado:*\n" + DOCS_ASALARIADO.map((d) => "• " + d).join("\n") + "\n\n" +
       "*Si eres independiente:*\n" + DOCS_INDEPENDIENTE.map((d) => "• " + d).join("\n") + "\n\n" +
       "En los dos casos lleva tu documento de identidad y cuéntanos el monto que necesitas.\n\n";
-  return `📄 *Documentos · ${nombre}*\n\n` + lista +
+  return `📄 *Envíame la documentación · ${nombre}*\n\n` + lista +
     "📍 *Cómo entregarlos:* llévalos a la oficina del Banco Agrario en " + OFICINA_BANCO + ", donde te atendemos personalmente, o envíalos al correo " + CORREO_BANCO + " indicando el crédito que te interesa.\n\n" +
     "📝 También puedes iniciar la solicitud en línea: " + SOLICITUD_CREDITO + "\n\n" +
     "🕗 " + HORARIO_BANCO;
@@ -283,7 +283,7 @@ const MAS = {
 
 // Fábricas por línea (Ventas o Productividad Laboral). Separado por completo del Banco Agrario.
 // Entrada de la línea → requisitos y diagnóstico gratis → cinco temas en orden → comenzar ya.
-const TEMAS = ["En qué me ayuda", "Qué me promete", "Cómo se hace", "Qué voy a lograr", "Comenzar ya"];
+const TEMAS = ["En qué me ayuda", "Qué me promete", "Cómo se hace", "Qué voy a lograr", "Regístrate"];
 const REQUISITOS_FPS =
   "✅ *Requisitos*\n" +
   "• Empresa de manufactura, agroindustria (no agricultura) o servicios\n" +
@@ -314,8 +314,18 @@ const LINEAS = {
     ],
   },
 };
+// Diagnóstico gratis: el cliente deja sus datos y David pide a la Cámara que lo contacte.
+const diagnosticoGratis = (k) =>
+  "🩺 *Solicita tu diagnóstico gratis*\n\n" +
+  "El diagnóstico lo hace un gestor de la Cámara de Comercio de Medellín para Antioquia, sin costo para tu empresa.\n\n" +
+  "Para solicitarlo:\n" +
+  "• Regístrate en " + INSCRIPCION + "\n" +
+  "• Escríbeme aquí, en un solo mensaje: nombre de la empresa, NIT, municipio y el nombre y cargo de quien atiende.\n\n" +
+  `Con esos datos le pedimos a la Cámara que te contacte para agendar la visita de diagnóstico en ${k === "c" ? "Gestión Comercial" : "Productividad Laboral"}.\n\n` +
+  NOTA_FPS;
+
 const comenzarYa = (k) =>
-  "🚀 *Comenzar ya*\n\nInscribe tu empresa en la página oficial de iNNpulsa Colombia, para todo el país:\n" + INSCRIPCION + "\n\n" +
+  "📝 *Regístrate*\n\nEl primer paso es inscribir tu empresa en la página oficial de iNNpulsa Colombia, para todo el país:\n" + INSCRIPCION + "\n\n" +
   "En Antioquia, el programa lo opera la Cámara de Comercio de Medellín para Antioquia, que te asigna el gestor.\n\n" +
   `Después del diagnóstico, tu empresa elige su extensionista en la Base Nacional. Si quieres trabajar con David en ${k === "c" ? "Gestión Comercial" : "Productividad Laboral"}, puedes preseleccionarlo ahí.\n\n` +
   "💰 *Aporte de la empresa:* micro $1.410.000, pequeña $2.820.000 y mediana $4.230.000. El resto lo cubre el programa.\n\n" +
@@ -343,10 +353,11 @@ export function fabricasTema(k, n) {
   const L = LINEAS[k];
   const volver = { id: "fabricas", title: "⬅️ Volver" };
   const ayuda = { id: `f${k}0`, title: "➡️ " + TEMAS[0] };
-  const ya = { id: `f${k}4`, title: "🚀 Comenzar ya" };
+  const ya = { id: `f${k}4`, title: "📝 Regístrate" };
   if (n === "i") return { text: `*${L.nombre}*\n\n${L.intro}\n\nAntes de empezar, revisa si tu empresa cumple los requisitos. El diagnóstico es totalmente gratis.`, buttons: [{ id: `f${k}r`, title: "✅ Requisitos" }, ayuda, volver], img: L.img };
   if (n === "r") return { text: REQUISITOS_FPS, buttons: [ayuda, ya, volver], img: null };
-  if (n === 4) return { text: comenzarYa(k), buttons: [dudaBtn("f"), { id: "fabricas", title: "⬅️ Fábricas" }, MENU_INICIO], img: null };
+  if (n === 4) return { text: comenzarYa(k), buttons: [{ id: `f${k}d`, title: "🩺 Pedir diagnóstico" }, dudaBtn("f"), { id: "fabricas", title: "⬅️ Fábricas" }], img: null };
+  if (n === "d") return { text: diagnosticoGratis(k), buttons: [dudaBtn("f"), MENU_INICIO], img: null };
   const sig = n < 3 ? [{ id: `f${k}${n + 1}`, title: "➡️ " + TEMAS[n + 1] }] : [];
   return { text: L.temas[n], buttons: [...sig, ya, volver].slice(0, 3), img: null };
 }
@@ -693,10 +704,11 @@ async function doAction(from, contact, id) {
   if (id === "menu") return sendInteractive(from, inicio());
   if (id === "mas") return sendInteractive(from, MAS);
   if (id === "fabricas") return sendInteractive(from, fabricasInicio());
-  if (/^f[cp]([0-4]|i|r)$/.test(id)) {
+  if (/^f[cp]([0-4]|i|r|d)$/.test(id)) {
     const t = fabricasTema(id[1], /\d/.test(id[2]) ? +id[2] : id[2]);
     await sendButtons(from, t.text, t.buttons, t.img);
-    if (id[2] === "4") await notifyOwner(from, fullName, `Fábricas: quiere empezar (${LINEAS[id[1]].nombre})`);
+    if (id[2] === "4") await notifyOwner(from, fullName, `Fábricas: vio el registro (${LINEAS[id[1]].nombre})`);
+    if (id[2] === "d") await notifyOwner(from, fullName, `Fábricas: SOLICITA DIAGNÓSTICO GRATIS (${LINEAS[id[1]].nombre})`);
     return;
   }
   if (/^d\d{1,2}$/.test(id) && BANCA[+id.slice(1)]) {
@@ -728,7 +740,7 @@ async function doAction(from, contact, id) {
     const i = +id.slice(1);
     const g = grupoDe(i);
     await sendButtons(from, bancaProducto(i),
-      [{ id: `d${i}`, title: "📄 Documentos" }, dudaBtn(`b${i}`), { id: `bg${g < 0 ? 0 : g}`, title: "⬅️ Otros créditos" }], "banca");
+      [{ id: `d${i}`, title: "📄 Enviar documentos" }, dudaBtn(`b${i}`), { id: `bg${g < 0 ? 0 : g}`, title: "⬅️ Otros créditos" }], "banca");
     return notifyOwner(from, fullName, `consulta de banca: ${BANCA[i][1]}`);
   }
 

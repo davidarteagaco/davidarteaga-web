@@ -310,7 +310,7 @@ test("embudo Pyme: banca → Pymes → crédito con condiciones → documentos c
   await bot.handleMessage(tap(rows[0].id), contact);
   const ficha = sent.find((m) => m.interactive).interactive;
   for (const k of ["Monto", "Plazo", "Tasa", "Garantía"]) assert.match(ficha.body.text, new RegExp("• " + k + ": "));
-  assert.deepEqual(ficha.action.buttons.map((b) => b.reply.title), ["📄 Documentos", "💬 Tengo una duda", "⬅️ Otros créditos"]);
+  assert.deepEqual(ficha.action.buttons.map((b) => b.reply.title), ["📄 Enviar documentos", "💬 Tengo una duda", "⬅️ Otros créditos"]);
   reset();
   await bot.handleMessage(tap(ficha.action.buttons[0].reply.id), contact);
   const docs = sent.find((m) => m.interactive).interactive.body.text;
