@@ -56,9 +56,9 @@ function checkLimits(m) {
 test("saludo muestra bienvenida y menú", async () => {
   reset();
   await bot.handleMessage(text("Hola buenas"), contact);
-  assert.equal(sent.length, 2);
-  assert.match(sent[0].text.body, /Hola, Ana/);
-  assert.equal(sent[1].interactive.type, "list");
+  assert.equal(sent.length, 1, "un solo mensaje: saludo y opciones juntos");
+  assert.equal(sent[0].interactive.type, "list");
+  assert.match(sent[0].interactive.body.text, /Hola, Ana/);
   sent.forEach(checkLimits);
 });
 
@@ -213,8 +213,10 @@ test("enlaces del portafolio llegan al servicio o producto correcto", () => {
   assert.equal(r("Crédito de libre destinación del Banco Agrario"), "b7");
   assert.equal(r("Vivienda No VIS del Banco Agrario"), "b4");
   assert.equal(r("Vivienda VIS del Banco Agrario"), "b3");
-  assert.equal(r("Embudo de ventas y ciclo comercial"), "comercial");
-  assert.equal(r("Análisis de cargas laborales"), "productividad");
+  assert.equal(r("Embudo de ventas y ciclo comercial"), "c3");
+  assert.equal(r("Análisis de cargas laborales"), "p1");
+  assert.equal(bot.route("Necesito capital de trabajo"), "b10");
+  assert.equal(bot.route("Crédito para mi pyme"), "bg0");
   assert.equal(bot.route("Necesito un crédito"), "banca");
 });
 
@@ -230,7 +232,7 @@ test("cliente sin número visible (solo BSUID): el bot responde con recipient", 
   const bsuid = "CO.13491208655302741918";
   const c = { profile: { name: "Luis", username: "luis.co" }, user_id: bsuid };
   await bot.handleMessage({ id: "m" + n++, from_user_id: bsuid, type: "text", text: { body: "Hola" } }, c);
-  assert.ok(sent.length >= 2, "debe enviar bienvenida y menú");
+  assert.ok(sent.length >= 1, "debe enviar el saludo con opciones");
   for (const m of sent) {
     assert.equal(m.to, undefined);
     assert.equal(m.recipient, bsuid);
@@ -246,4 +248,45 @@ test("solicitud con datos: el bot avisa y entrega el enlace al WhatsApp de David
   assert.match(body, /wa\.me\/573225347242\?text=/);
   assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
   sent.forEach(checkLimits);
+});
+
+test("sin listas numeradas ni contadores en ningún mensaje", async () => {
+  const ids = ["menu", "banca", "bg0", "bg1", "fabricas", "fpsreq", "comercial", "productividad", "c0", "p5", "b10", "b3", "qb10", "qc0", "qf", "tools", "charlas", "redes", "david", "dx"];
+  for (const id of ids) {
+    reset();
+    await bot.handleMessage(tap(id), contact);
+    sent.forEach(checkLimits);
+    const body = sent.map((m) => [m.text?.body, m.interactive?.body?.text, ...(m.interactive?.action?.sections || []).map((s) => s.title)].join("\n")).join("\n");
+    assert.doesNotMatch(body, /(^|\n)\s*\*?\d+[.)]\*?\s/, id + ": lista numerada");
+    assert.doesNotMatch(body, /\b\d\/\d\b/, id + ": contador");
+  }
+});
+
+test("embudo Pyme: menú → lista → crédito con documentos y envío a David en un paso", async () => {
+  reset();
+  await bot.handleMessage(tap("bg0"), contact);
+  const rows = sent[0].interactive.action.sections[0].rows;
+  assert.equal(rows[0].title, "Capital de trabajo");
+  assert.equal(rows.length, 10);
+  reset();
+  await bot.handleMessage(tap(rows[0].id), contact);
+  const body = sent.map((m) => m.text?.body || m.interactive?.body?.text).join("\n");
+  for (const d of bot.DOCS_EMPRESA) assert.ok(body.includes(d), d);
+  assert.match(body, /wa\.me\/573225347242\?text=.*documentos/);
+  const botones = sent.filter((m) => m.interactive?.type === "button").at(-1).interactive.action.buttons.map((b) => b.reply.title);
+  assert.deepEqual(botones, ["Tengo una duda", "Ver otros créditos", "Ver opciones"]);
+});
+
+test("servicios: lista por necesidad y ficha con cita o duda", async () => {
+  reset();
+  await bot.handleMessage(tap("comercial"), contact);
+  assert.equal(sent[0].interactive.action.sections[0].rows.length, 7);
+  reset();
+  await bot.handleMessage(tap("c3"), contact);
+  const body = sent[0].interactive.body.text;
+  assert.match(body, /Embudo de ventas/);
+  reset();
+  await bot.handleMessage(tap("qc3"), contact);
+  assert.match(sent[0].interactive.body.text, /wa\.me\/573225347242/);
+  assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
 });
