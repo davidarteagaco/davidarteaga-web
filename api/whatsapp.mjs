@@ -195,15 +195,21 @@ export const DOCS_EMPRESA = [
   "Declaración de renta 2025 y 2024 de los socios, con sus anexos (los socios firman como deudores solidarios)",
 ];
 
+// Personas naturales (dicho por David, 2026-12-02).
+export const DOCS_ASALARIADO = ["Carta laboral", "Colillas de pago", "Declaración de renta 2025", "Certificado de ingresos y retenciones"];
+export const DOCS_INDEPENDIENTE = ["Declaración de renta 2025", "Soportes de tus ingresos", "Registro de Cámara de Comercio, si tienes negocio"];
+
 function bancaDocumentos(i) {
   const [grupo, nombre] = BANCA[i];
   const empresa = grupo === "Empresas" && nombre !== "Crédito para vehículos";
   const lista = empresa
     ? "Para empresas, el banco pide:\n" + DOCS_EMPRESA.map((d) => "• " + d).join("\n") + "\n\n" +
-      "Si eres persona natural con negocio, lleva tu declaración de renta, los soportes de tus ingresos y el registro de Cámara de Comercio.\n\n"
-    : "Para empezar, ten listos:\n• Tu documento de identidad\n• Soportes de tus ingresos\n• El monto que necesitas y para qué\n\nEn el estudio te confirmamos si el banco pide algo más.\n\n";
+      "Si eres persona natural con negocio: declaración de renta 2025, soportes de ingresos y Cámara de Comercio.\n\n"
+    : "*Si eres asalariado:*\n" + DOCS_ASALARIADO.map((d) => "• " + d).join("\n") + "\n\n" +
+      "*Si eres independiente:*\n" + DOCS_INDEPENDIENTE.map((d) => "• " + d).join("\n") + "\n\n" +
+      "En los dos casos lleva tu documento de identidad y cuéntanos el monto que necesitas.\n\n";
   return `📄 *Documentos · ${nombre}*\n\n` + lista +
-    "📍 *Cómo entregarlos:* llévalos a la oficina del Banco Agrario y te atendemos personalmente, o envíalos al correo " + CORREO_BANCO + " indicando el crédito que te interesa.\n\n" +
+    "📍 *Cómo entregarlos:* llévalos a la oficina del Banco Agrario en " + OFICINA_BANCO + ", donde te atendemos personalmente, o envíalos al correo " + CORREO_BANCO + " indicando el crédito que te interesa.\n\n" +
     "📝 También puedes iniciar la solicitud en línea: " + SOLICITUD_CREDITO + "\n\n" +
     "🕗 " + HORARIO_BANCO;
 }
@@ -233,6 +239,7 @@ const dudaBtn = (k) => ({ id: "q" + k, title: "💬 Tengo una duda" });
 // Inicio en tres bloques; después, dos nodos por nivel y un botón para volver. Liviano a la vista, completo en contenido.
 const INSCRIPCION = "https://www.innpulsacolombia.com/portfolio/fabricas-de-productividad/";
 export const CORREO_BANCO = "David.arteaga@bancoagrario.gov.co";
+export const OFICINA_BANCO = "Calle 44 #84-11 (San Juan), barrio La América, Medellín";
 // Enlace oficial de solicitud digital del Banco Agrario (referido de David, el mismo de la web).
 export const SOLICITUD_CREDITO = "https://digital.bancoagrario.gov.co/api/campaigns/referral/becccfce-e436-49ed-a6e1-1389fb0f59ee";
 

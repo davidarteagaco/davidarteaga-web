@@ -300,6 +300,16 @@ test("embudo Pyme: banca → Pymes → crédito con condiciones → documentos c
   for (const d of bot.DOCS_EMPRESA) assert.ok(docs.includes(d), d);
   assert.ok(docs.includes(bot.CORREO_BANCO));
   assert.match(docs, /oficina del Banco Agrario/);
+  assert.ok(docs.includes(bot.OFICINA_BANCO));
+  assert.equal(sent.filter((m) => m.to !== "573000000000").length, 1, "documentos en un solo mensaje");
+});
+
+test("documentos de personas: asalariado e independiente", async () => {
+  reset();
+  await bot.handleMessage(tap("d3"), contact);
+  const docs = sent.find((m) => m.interactive).interactive.body.text;
+  for (const d of [...bot.DOCS_ASALARIADO, ...bot.DOCS_INDEPENDIENTE]) assert.ok(docs.includes(d), d);
+  assert.doesNotMatch(docs, /Composición accionaria/);
 });
 
 test("servicios: lista por necesidad y ficha con cita o duda", async () => {
