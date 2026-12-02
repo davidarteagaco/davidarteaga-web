@@ -56,9 +56,12 @@ function checkLimits(m) {
 test("saludo muestra bienvenida y menú", async () => {
   reset();
   await bot.handleMessage(text("Hola buenas"), contact);
-  assert.equal(sent.length, 1, "un solo mensaje: saludo y opciones juntos");
-  assert.equal(sent[0].interactive.type, "list");
-  assert.match(sent[0].interactive.body.text, /Hola, Ana/);
+  assert.equal(sent.length, 2, "tarjeta de marca con el saludo y, debajo, las opciones");
+  assert.equal(sent[0].type, "image");
+  assert.match(sent[0].image.link, /\/media\/bot\/bienvenida\.jpg$/);
+  assert.match(sent[0].image.caption, /Hola, Ana/);
+  assert.ok(sent[0].image.caption.length <= 1024);
+  assert.equal(sent[1].interactive.type, "list");
   sent.forEach(checkLimits);
 });
 
@@ -274,7 +277,8 @@ test("embudo Pyme: menú → lista → crédito con documentos y envío a David 
   for (const d of bot.DOCS_EMPRESA) assert.ok(body.includes(d), d);
   assert.match(body, /wa\.me\/573225347242\?text=.*documentos/);
   const botones = sent.filter((m) => m.interactive?.type === "button").at(-1).interactive.action.buttons.map((b) => b.reply.title);
-  assert.deepEqual(botones, ["Tengo una duda", "Ver otros créditos", "Ver opciones"]);
+  assert.deepEqual(botones, ["💬 Tengo una duda", "🏦 Otros créditos", "📋 Ver opciones"]);
+  for (const k of ["Monto", "Plazo", "Tasa", "Garantía"]) assert.match(body, new RegExp("• " + k + ": "));
 });
 
 test("servicios: lista por necesidad y ficha con cita o duda", async () => {

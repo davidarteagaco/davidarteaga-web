@@ -25,15 +25,17 @@ const PAUSA_HORAS = 12; // tiempo que el bot calla en un chat cuando David respo
 // Tono: cercano, frases cortas, sin listas numeradas. Embudo: información completa y documentos primero; David, si queda una duda.
 const POLITICA = "_Tus datos se usan solo para responderte: davidarteaga.co/politica-de-datos_";
 
+export const saludo = (nombre = "") =>
+  `Hola${nombre ? ", " + nombre : ""} 👋 Soy el asistente de *David Arteaga®*.\n\n` +
+  "Te ayudo con créditos del Banco Agrario, con Fábricas de Productividad y con asesoría para que tu empresa venda más y produzca mejor.\n\n" +
+  "Te doy la información completa y, si te queda una duda, te paso con David.\n\n" + POLITICA;
+
 function menu(nombre = "", vuelta = false) {
   return {
     type: "list",
     header: { type: "text", text: "David Arteaga®" },
     body: {
-      text: vuelta ? "¿En qué más te ayudo? Elige una opción o escríbeme lo que necesitas." :
-        `Hola${nombre ? ", " + nombre : ""}. Soy el asistente de David Arteaga.\n\n` +
-        "Te ayudo con créditos del Banco Agrario, con Fábricas de Productividad y con asesoría para que tu empresa venda más y produzca mejor.\n\n" +
-        "Elige una opción o escríbeme lo que necesitas. Te doy la información completa y, si te queda una duda, te paso con David.\n\n" + POLITICA,
+      text: vuelta ? "¿En qué te ayudo? Elige una opción o escríbeme lo que necesitas 👇" : saludo(nombre),
     },
     footer: { text: "Vender más y producir mejor" },
     action: {
@@ -42,26 +44,26 @@ function menu(nombre = "", vuelta = false) {
         {
           title: "Para tu empresa",
           rows: [
-            { id: "comercial", title: "Vender más", description: "Clientes, embudo de ventas, fidelización e indicadores" },
-            { id: "productividad", title: "Producir mejor", description: "Roles, cargas de trabajo, incentivos y desempeño" },
-            { id: "fabricas", title: "Fábricas Productividad", description: "Hasta 60 horas de acompañamiento, con aporte desde $1.410.000" },
-            { id: "bg0", title: "Créditos Pyme", description: "Banco Agrario: capital de trabajo, inversión, cupos y más" },
+            { id: "comercial", title: "📈 Vender más", description: "Clientes, embudo de ventas, fidelización e indicadores" },
+            { id: "productividad", title: "⚙️ Producir mejor", description: "Roles, cargas de trabajo, incentivos y desempeño" },
+            { id: "fabricas", title: "🏭 Programa Fábricas", description: "Hasta 60 horas de acompañamiento, con aporte desde $1.410.000" },
+            { id: "bg0", title: "🏦 Créditos Pyme", description: "Banco Agrario: capital de trabajo, inversión, cupos y más" },
           ],
         },
         {
           title: "Para ti",
           rows: [
-            { id: "bg1", title: "Vivienda y personas", description: "Vivienda, tarjetas, libre inversión y libranza" },
-            { id: "charlas", title: "Conferencias", description: "Para empresas, gremios y universidades" },
-            { id: "tools", title: "Herramientas gratis", description: "Calcula tus ventas y tu productividad en minutos" },
+            { id: "bg1", title: "🏠 Vivienda y personas", description: "Vivienda, tarjetas, libre inversión y libranza" },
+            { id: "charlas", title: "🎤 Conferencias", description: "Para empresas, gremios y universidades" },
+            { id: "tools", title: "🧮 Herramientas gratis", description: "Calcula tus ventas y tu productividad en minutos" },
           ],
         },
         {
           title: "Siguiente paso",
           rows: [
-            { id: "dx", title: "Diagnóstico gratis", description: "Unas preguntas rápidas para saber por dónde empezar" },
-            { id: "ag", title: "Agendar una cita", description: "Sábados presencial o videollamada de lunes a sábado" },
-            { id: "david", title: "Hablar con David", description: "Te atiende personalmente en su WhatsApp" },
+            { id: "dx", title: "📊 Diagnóstico gratis", description: "Unas preguntas rápidas para saber por dónde empezar" },
+            { id: "ag", title: "📅 Agendar una cita", description: "Sábados presencial o videollamada de lunes a sábado" },
+            { id: "david", title: "💬 Hablar con David", description: "Te atiende personalmente en su WhatsApp" },
           ],
         },
       ],
@@ -70,12 +72,14 @@ function menu(nombre = "", vuelta = false) {
 }
 const MENU = menu("", true);
 
-const MENU_BTN = { id: "menu", title: "Ver opciones" };
-const DX_BTN = { id: "dx", title: "Diagnóstico gratis" };
-const AG_BTN = { id: "ag", title: "Agendar una cita" };
-const DAVID_BTN = { id: "david", title: "Hablar con David" };
+const MENU_BTN = { id: "menu", title: "📋 Ver opciones" };
+const DX_BTN = { id: "dx", title: "📊 Diagnóstico" };
+const AG_BTN = { id: "ag", title: "📅 Agendar una cita" };
+const DAVID_BTN = { id: "david", title: "💬 Hablar con David" };
 
 const T = (slug) => `${SITE}/finanzas/${slug}/`;
+// Tarjetas de marca (1200×628, JPG) para la cabecera de los mensajes con botones.
+const IMG = (n) => `${SITE}/media/bot/${n}.jpg`;
 
 // Portafolio de servicios (mismos nombres que /catalogo/, porque los enlaces de la web los traen escritos).
 // [nombre, título corto (≤24), necesidad (≤72), qué hacemos, lo que te queda]
@@ -135,9 +139,9 @@ function serviciosLista(tipo) {
 function servicioDetalle(tipo, i) {
   const [nombre, , necesidad, que, queda] = (tipo === "c" ? SERVICIOS_COMERCIAL : SERVICIOS_PRODUCTIVIDAD)[i];
   return (
-    `*${nombre}*\n\n${necesidad}\n\n${que}\n\nTe queda: ${queda}.\n\n` +
+    `*${nombre}*\n\n${necesidad}\n\n${que}\n\n✅ Te queda: ${queda}.\n\n` +
     "Se puede hacer dentro de Fábricas de Productividad, con buena parte del costo cubierto por el programa, o como asesoría particular. En los dos casos medimos antes y después.\n\n" +
-    "El siguiente paso es una cita de diagnóstico sin costo: sábados presencial o videollamada de lunes a sábado."
+    "📅 El siguiente paso es una cita de diagnóstico sin costo: sábados presencial o videollamada de lunes a sábado."
   );
 }
 
@@ -149,34 +153,25 @@ export const HORARIO_BANCO = "Atención en el banco: lunes a viernes, de 7:00 a.
 export const NOTA_BANCO = "_Aplican términos y condiciones del Banco Agrario de Colombia. Todo crédito está sujeto a estudio y aprobación del banco; tasas, montos y plazos se confirman según el perfil del cliente._";
 // Nota exigida por el manual de imagen de iNNpulsa (programa propio, aliado «operado por»).
 export const NOTA_FPS = "_Fábricas de Productividad y Sostenibilidad es un programa del Ministerio de Comercio, Industria y Turismo e iNNpulsa Colombia, operado en Antioquia por la Cámara de Comercio de Medellín para Antioquia._";
+// [grupo, nombre (≤24), necesidad (≤72), condiciones]. Condiciones vacías: David las confirma según el perfil.
 export const BANCA = [
-  ["Empresas", "Cupo de tesorería", "¿Necesitas liquidez rápida para la operación? Hasta 12 meses.",
-    "Cupo para capital de trabajo de corto plazo.\n• Para: personas naturales y empresas de todos los sectores.\n• Monto: según capacidad de endeudamiento.\n• Plazo: hasta 12 meses.\n• Pagos: hasta semestrales. La renovación se pide antes del vencimiento."],
-  ["Empresas", "Crédito para vehículos", "¿Quieres carro o moto? Nuevo o usado de hasta 5 años.",
-    "Financia carros nuevos (gasolina, híbridos o eléctricos), carros usados de hasta 5 años y motos nuevas. No aplica para servicio público ni comercial.\n• Para: personas naturales de 22 a 70 años; independientes con mínimo 24 meses en su actividad.\n• Ingreso mínimo: 1 SMMLV para moto y 2 SMMLV para carro.\n• Monto: desde 2 SMMLV; automóvil hasta 250 SMMLV, camioneta o campero hasta 400 SMMLV, moto hasta 80 SMMLV.\n• Plazo: carro nuevo 12 a 84 meses, carro usado 12 a 60 meses, moto 12 a 72 meses.\n• Financiación de hasta el 100 % del vehículo según el perfil.\n• Garantía: prenda sobre el vehículo. Pagos mensuales."],
-  ["Empresas", "Compra de cartera", "¿Pagas varias deudas en otros bancos? Únelas en una sola.",
-    "Compra obligaciones que tengas con bancos vigilados por la Superintendencia Financiera o cooperativas vigiladas por la Supersolidaria.\n• Para: personas naturales y empresas de todos los sectores.\n• Monto: hasta el 100 % de los saldos, según capacidad de endeudamiento.\n• Plazo y periodo de gracia: según tu flujo de caja.\n• Requisito clave: obligaciones al día y con buen comportamiento de pago."],
-  ["Vivienda", "Vivienda VIS", "¿Vas a comprar vivienda de interés social?", ""],
-  ["Vivienda", "Vivienda No VIS", "¿Vas a comprar vivienda que no es de interés social?", ""],
-  ["Vivienda", "Remodelación", "¿Quieres mejorar o ampliar tu casa?", ""],
-  ["Personas", "Tarjetas de crédito", "Para tus compras y gastos personales.", ""],
-  ["Personas", "Libre destinación", "Un crédito personal para lo que decidas.", ""],
-  ["Personas", "Libranza compra deudas", "Une tus deudas con descuento por nómina.", ""],
-  ["Personas", "Libranza libre inversión", "Crédito con descuento por nómina para tu proyecto.", ""],
-  ["Empresas", "Capital de trabajo", "¿Necesitas comprar inventario, insumos o materia prima?",
-    "Financia materia prima, insumos, inventarios y demás gastos de operación y funcionamiento.\n• Para: personas naturales y empresas de todos los sectores.\n• Monto: hasta el 100 % de la necesidad, según capacidad de endeudamiento.\n• Plazo: hasta 36 meses.\n• Pagos: mensuales, trimestrales o semestrales."],
-  ["Empresas", "Inversión", "¿Vas a comprar maquinaria, un local o adecuar tu negocio?",
-    "Financia maquinaria y vehículos nuevos o usados, bodegas, locales, adecuación de instalaciones y otras inversiones para producir, comercializar o crecer.\n• Para: personas naturales y empresas de todos los sectores.\n• Monto: según estudio de crédito y capacidad de endeudamiento.\n• Plazo y periodo de gracia: según tu flujo de caja.\n• Pagos: mensuales, trimestrales o semestrales."],
-  ["Empresas", "Crédito verde", "¿Tu proyecto cuida el medio ambiente? Tiene línea propia.",
-    "Financia proyectos de inversión que cuidan el medio ambiente o ayudan a mitigar y adaptarse al cambio climático (por ejemplo, reconversión o proyectos con certificación ambiental), según los criterios de crédito verde del banco.\n• Para: personas naturales y empresas de todos los sectores.\n• Monto: según estudio de crédito.\n• Plazo y periodo de gracia: según tu flujo de caja."],
-  ["Empresas", "Compra cartera agro", "¿Tienes deudas del campo en otras entidades? Hasta 144 meses.",
-    "Compra obligaciones que financiaron actividades agropecuarias en otros bancos o cooperativas.\n• Para: personas naturales y empresas.\n• Monto: hasta el 100 % de los saldos, según capacidad de endeudamiento.\n• Plazo: hasta 144 meses, ajustado a los ciclos de tu actividad.\n• Pagos: hasta semestrales, según tus cosechas o flujo de caja."],
-  ["Empresas", "Cupo virtual", "Un cupo rotativo para el día a día del negocio, hasta 24 meses.",
-    "Cupo de crédito para atender necesidades de capital de trabajo.\n• Para: personas naturales con establecimiento de comercio y empresas.\n• Monto: según capacidad de endeudamiento.\n• Plazo: hasta 24 meses.\n• Pagos: mensuales o trimestrales."],
-  ["Empresas", "Cupo de cesantías", "¿Se acerca el pago de cesantías de tus empleados?",
-    "Cupo destinado exclusivamente al pago de cesantías en cualquier fondo de Colombia.\n• Para: empresas con más de 2 años e ingresos superiores a $5.000 millones en el último balance.\n• Plazo: hasta 12 meses, con pagos mensuales.\n• Desembolsos en enero y febrero."],
-  ["Empresas", "Sobregiro", "Respaldo para pagar cheques por encima del saldo en la cuenta.",
-    "Cupo para pagar cheques por un valor superior al saldo de la cuenta corriente.\n• Para: personas naturales y empresas.\n• Monto: desde 2 SMMLV, según capacidad de pago.\n• Plazo de uso: hasta 30 días; vigencia del cupo hasta 1 año."],
+  ["Empresas", "Cupo de tesorería", "¿Necesitas liquidez rápida para la operación? Hasta 12 meses.", { que: "Cupo para capital de trabajo de corto plazo.", para: "personas naturales y empresas de todos los sectores", monto: "según tu capacidad de endeudamiento", plazo: "hasta 12 meses", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "hasta semestrales", nota: "La renovación se pide antes del vencimiento." }],
+  ["Empresas", "Crédito para vehículos", "¿Quieres carro o moto? Nuevo o usado de hasta 5 años.", { que: "Financia carros nuevos (gasolina, híbridos o eléctricos), carros usados de hasta 5 años y motos nuevas, de uso particular. No aplica para servicio público ni comercial.", para: "personas naturales de 22 a 70 años; independientes con 24 meses o más en su actividad. Ingreso mínimo: 1 SMMLV para moto y 2 SMMLV para carro", monto: "desde 2 SMMLV; automóvil hasta 250 SMMLV, camioneta o campero hasta 400 SMMLV y moto hasta 80 SMMLV; hasta el 100 % del vehículo según tu perfil", plazo: "carro nuevo de 12 a 84 meses, carro usado de 12 a 60 meses y moto de 12 a 72 meses", tasa: "según el perfil del cliente", garantia: "prenda sobre el vehículo", pagos: "mensuales", nota: "" }],
+  ["Empresas", "Compra de cartera", "¿Pagas varias deudas en otros bancos? Únelas en una sola.", { que: "Compra las deudas que tengas con bancos vigilados por la Superintendencia Financiera o cooperativas vigiladas por la Supersolidaria.", para: "personas naturales y empresas de todos los sectores", monto: "hasta el 100 % de los saldos, según tu capacidad de endeudamiento", plazo: "según tu flujo de caja, con posible periodo de gracia", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "según tu flujo de caja", nota: "Las deudas deben estar al día y con buen comportamiento de pago." }],
+  ["Vivienda", "Vivienda VIS", "¿Vas a comprar vivienda de interés social?", { que: "", para: "", monto: "", plazo: "", tasa: "", garantia: "", pagos: "", nota: "" }],
+  ["Vivienda", "Vivienda No VIS", "¿Vas a comprar vivienda que no es de interés social?", { que: "", para: "", monto: "", plazo: "", tasa: "", garantia: "", pagos: "", nota: "" }],
+  ["Vivienda", "Remodelación", "¿Quieres mejorar o ampliar tu casa?", { que: "", para: "", monto: "", plazo: "", tasa: "", garantia: "", pagos: "", nota: "" }],
+  ["Personas", "Tarjetas de crédito", "Para tus compras y gastos personales.", { que: "", para: "", monto: "", plazo: "", tasa: "", garantia: "", pagos: "", nota: "" }],
+  ["Personas", "Libre destinación", "Un crédito personal para lo que decidas.", { que: "", para: "", monto: "", plazo: "", tasa: "", garantia: "", pagos: "", nota: "" }],
+  ["Personas", "Libranza compra deudas", "Une tus deudas con descuento por nómina.", { que: "", para: "", monto: "", plazo: "", tasa: "", garantia: "", pagos: "", nota: "" }],
+  ["Personas", "Libranza libre inversión", "Crédito con descuento por nómina para tu proyecto.", { que: "", para: "", monto: "", plazo: "", tasa: "", garantia: "", pagos: "", nota: "" }],
+  ["Empresas", "Capital de trabajo", "¿Necesitas comprar inventario, insumos o materia prima?", { que: "Financia materia prima, insumos, inventarios y demás gastos de operación.", para: "personas naturales y empresas de todos los sectores", monto: "hasta el 100 % de la necesidad, según tu capacidad de endeudamiento", plazo: "hasta 36 meses", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "mensuales, trimestrales o semestrales", nota: "" }],
+  ["Empresas", "Inversión", "¿Vas a comprar maquinaria, un local o adecuar tu negocio?", { que: "Financia maquinaria y vehículos nuevos o usados, bodegas, locales, adecuaciones y otras inversiones para producir, vender o crecer.", para: "personas naturales y empresas de todos los sectores", monto: "según el estudio de crédito y tu capacidad de endeudamiento", plazo: "según tu flujo de caja, con posible periodo de gracia", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "mensuales, trimestrales o semestrales", nota: "" }],
+  ["Empresas", "Crédito verde", "¿Tu proyecto cuida el medio ambiente? Tiene línea propia.", { que: "Financia proyectos que cuidan el medio ambiente o ayudan a adaptarse al cambio climático (por ejemplo, reconversión o proyectos con certificación ambiental), según los criterios de crédito verde del banco.", para: "personas naturales y empresas de todos los sectores", monto: "según el estudio de crédito", plazo: "según tu flujo de caja, con posible periodo de gracia", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "según tu flujo de caja", nota: "" }],
+  ["Empresas", "Compra cartera agro", "¿Tienes deudas del campo en otras entidades? Hasta 144 meses.", { que: "Compra deudas que financiaron actividades agropecuarias en otros bancos o cooperativas.", para: "personas naturales y empresas", monto: "hasta el 100 % de los saldos, según tu capacidad de endeudamiento", plazo: "hasta 144 meses, ajustado a los ciclos de tu actividad", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "hasta semestrales, según tus cosechas o flujo de caja", nota: "" }],
+  ["Empresas", "Cupo virtual", "Un cupo rotativo para el día a día del negocio, hasta 24 meses.", { que: "Cupo de crédito para capital de trabajo.", para: "personas naturales con establecimiento de comercio y empresas", monto: "según tu capacidad de endeudamiento", plazo: "hasta 24 meses", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "mensuales o trimestrales", nota: "" }],
+  ["Empresas", "Cupo de cesantías", "¿Se acerca el pago de cesantías de tus empleados?", { que: "Cupo solo para pagar las cesantías de tus empleados en cualquier fondo de Colombia. Los desembolsos son en enero y febrero.", para: "empresas con más de 2 años e ingresos superiores a $5.000 millones en el último balance", monto: "según el estudio de crédito", plazo: "hasta 12 meses", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "mensuales", nota: "" }],
+  ["Empresas", "Sobregiro", "Respaldo para pagar cheques por encima del saldo en la cuenta.", { que: "Cupo para pagar cheques por un valor mayor al saldo de tu cuenta corriente.", para: "personas naturales y empresas con cuenta corriente", monto: "desde 2 SMMLV, según tu capacidad de pago", plazo: "uso hasta 30 días; el cupo tiene vigencia de 1 año", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "al cubrir el sobregiro", nota: "" }],
 ];
 
 // Grupos que se muestran como listas. Pyme va primero y en el orden en que más se consulta.
@@ -190,12 +185,13 @@ const grupoDe = (i) => BANCA_GRUPOS.findIndex(([, ns]) => ns.includes(BANCA[i][1
 function bancaMenu() {
   return {
     type: "button",
-    body: { text: "*Banco Agrario de Colombia*\n\nTe cuento las condiciones de cada crédito y qué documentos necesitas para empezar.\n\n" + HORARIO_BANCO + "\n\n¿Para qué es el crédito?" },
+    header: { type: "image", image: { link: IMG("banca") } },
+    body: { text: "*Banco Agrario de Colombia*\n\nTe cuento el monto, el plazo, la tasa, la garantía y los documentos de cada crédito.\n\n🕗 " + HORARIO_BANCO + "\n\n¿Para qué es el crédito?" },
     footer: { text: "Aplican términos y condiciones del banco" },
     action: { buttons: [
-      { type: "reply", reply: { id: "bg0", title: "Para mi negocio" } },
-      { type: "reply", reply: { id: "bg1", title: "Vivienda o personal" } },
-      { type: "reply", reply: { id: "menu", title: "Ver opciones" } },
+      { type: "reply", reply: { id: "bg0", title: "🏦 Para mi negocio" } },
+      { type: "reply", reply: { id: "bg1", title: "🏠 Vivienda y otros" } },
+      { type: "reply", reply: { id: "menu", title: "📋 Ver opciones" } },
     ] },
   };
 }
@@ -220,12 +216,14 @@ function bancaGrupo(g) {
 }
 
 function bancaProducto(i) {
-  const [grupo, nombre, desc, detalle] = BANCA[i];
-  const tasa = grupo === "Empresas" && nombre !== "Crédito para vehículos" ? "\n• " + TASA_PYME : "";
+  const [, nombre, necesidad, c] = BANCA[i];
+  const cond = c.monto
+    ? `${c.que}\n\n💰 *Condiciones*\n• Monto: ${c.monto}.\n• Plazo: ${c.plazo}.\n• Tasa: ${c.tasa}.\n• Garantía: ${c.garantia}.\n• Pagos: ${c.pagos}.\n• Para: ${c.para}.` + (c.nota ? `\n${c.nota}` : "")
+    : `${necesidad}\n\n💰 *Condiciones*\nMonto, plazo, tasa y garantía dependen de tu perfil. Envía los documentos y David te las confirma.`;
   return (
-    `*${nombre}* · Banco Agrario\n\n${detalle || desc}${tasa}\n\n` +
+    `🏦 *${nombre}* · Banco Agrario\n\n${cond}\n\n` +
     bancaDocumentos(i) + "\n\n" +
-    HORARIO_BANCO + "\n\n" + NOTA_BANCO
+    "🕗 " + HORARIO_BANCO + "\n\n" + NOTA_BANCO
   );
 }
 
@@ -247,7 +245,7 @@ function bancaDocumentos(i) {
     ? "Para empresas, el banco pide:\n" + DOCS_EMPRESA.map((d) => "• " + d).join("\n") + "\n\n" +
       "Si eres persona natural con negocio, envía tu declaración de renta, los soportes de tus ingresos y el registro de Cámara de Comercio; David te confirma si falta algo.\n\n"
     : "Para empezar, ten listos:\n• Foto de tu documento de identidad, por ambos lados\n• Soportes de tus ingresos\n• El monto que necesitas y para qué\n\nDavid revisa tu caso y te confirma si el banco pide algo más.\n\n";
-  return "*Documentos para iniciar el estudio*\n" + lista +
+  return "📄 *Documentos para iniciar el estudio*\n" + lista +
     (link ? "Cuando los tengas, envíaselos a David por WhatsApp aquí (el mensaje ya va escrito):\n" + link : "Envíalos por este chat y David los revisa.");
 }
 
@@ -270,17 +268,21 @@ const temaDuda = (id) => {
   if (/^p\d$/.test(k) && SERVICIOS_PRODUCTIVIDAD[+k[1]]) return SERVICIOS_PRODUCTIVIDAD[+k[1]][0];
   return null;
 };
-const dudaBtn = (k) => ({ id: "q" + k, title: "Tengo una duda" });
+const dudaBtn = (k) => ({ id: "q" + k, title: "💬 Tengo una duda" });
 
 const RESPUESTAS = {
   fabricas: {
     text:
       "*Fábricas de Productividad*\n\n" +
-      "Es un programa para que tu empresa venda más o produzca mejor con acompañamiento experto: hasta *60 horas* de trabajo dentro de la empresa, con la meta de mejorar al menos un 8 % un indicador.\n\n" +
-      "La empresa pone solo una parte: $1.410.000 si es micro, $2.820.000 si es pequeña y $4.230.000 si es mediana. El resto lo cubre el programa.\n\n" +
-      "David acompaña las líneas de *Gestión Comercial* y *Productividad Laboral*.\n\n" +
+      "¿Tu empresa trabaja mucho y no lo ve en las ventas o en el rendimiento del equipo? Este programa la ayuda a organizarse, modernizarse y ganar más y mejor.\n\n" +
+      "🎯 *La meta:* mejorar al menos un 8 % las ventas o la productividad laboral, medidas antes y después.\n\n" +
+      "🛠️ *Cómo:* hasta 60 horas de trabajo dentro de tu empresa: diagnóstico, plan, implementación y medición, con la metodología del programa.\n\n" +
+      "📊 *Qué se mide:* ventas, conversión de clientes, clientes rentables y ticket promedio; o productividad por trabajador y el costo del tiempo en tareas que no aportan.\n\n" +
+      "💰 Tu empresa aporta solo una parte: desde $1.410.000 si es micro.\n\n" +
+      "David acompaña las líneas de Gestión Comercial y Productividad Laboral.\n\n" +
       NOTA_FPS,
-    buttons: [{ id: "fpsreq", title: "¿Mi empresa aplica?" }, dudaBtn("f"), MENU_BTN],
+    buttons: [{ id: "fpsreq", title: "✅ Requisitos" }, dudaBtn("f"), MENU_BTN],
+    img: "fabricas",
   },
   fpsreq: {
     text:
@@ -291,6 +293,7 @@ const RESPUESTAS = {
       "• Tiene 4 personas o más vinculadas\n" +
       "• La matrícula mercantil está al día\n" +
       "• No ha participado 3 veces en el programa\n\n" +
+      "💰 *Aporte de la empresa:* micro $1.410.000, pequeña $2.820.000 y mediana $4.230.000. El resto lo cubre el programa.\n\n" +
       "*Cómo entrar:* la empresa se inscribe en línea y hace un autodiagnóstico (debe sacar 49,5 o más). La Cámara de Comercio le asigna un gestor y la empresa elige su extensionista de la Base Nacional.\n\n" +
       "Inscripción: https://www.innpulsacolombia.com/portfolio/fabricas-de-productividad/\n" +
       "Más detalle: " + SITE + "/fabricas-de-productividad/\n\n" +
@@ -478,14 +481,16 @@ const sendText = (to, body) => wa({ to, type: "text", text: { body, preview_url:
 const sendInteractive = (to, interactive) => wa({ to, type: "interactive", interactive });
 const sendMenu = (to) => sendInteractive(to, MENU);
 
-async function sendButtons(to, text, buttons) {
-  // Un mensaje con botones acepta hasta 1.024 caracteres: si el texto es más largo, va aparte.
+async function sendButtons(to, text, buttons, img) {
+  // Un mensaje con botones acepta hasta 1.024 caracteres: si el texto es más largo, va aparte (sin imagen).
   if (text.length > 1024) {
     await sendText(to, text);
     text = "¿Qué quieres hacer ahora?";
+    img = null;
   }
   return sendInteractive(to, {
     type: "button",
+    ...(img ? { header: { type: "image", image: { link: IMG(img) } } } : {}),
     body: { text },
     action: { buttons: buttons.slice(0, 3).map((b) => ({ type: "reply", reply: { id: b.id, title: b.title.slice(0, 20) } })) },
   });
@@ -641,14 +646,14 @@ async function doAction(from, contact, id) {
     const i = +id.slice(1);
     const g = grupoDe(i);
     await sendButtons(from, bancaProducto(i),
-      [dudaBtn(`b${i}`), { id: `bg${g < 0 ? 0 : g}`, title: "Ver otros créditos" }, MENU_BTN]);
+      [dudaBtn(`b${i}`), { id: `bg${g < 0 ? 0 : g}`, title: "🏦 Otros créditos" }, MENU_BTN]);
     return notifyOwner(from, fullName, `consulta de banca: ${BANCA[i][1]}`);
   }
 
   if (id === "comercial") return sendInteractive(from, serviciosLista("c"));
   if (id === "productividad") return sendInteractive(from, serviciosLista("p"));
   if (/^[cp]\d$/.test(id) && (id[0] === "c" ? SERVICIOS_COMERCIAL : SERVICIOS_PRODUCTIVIDAD)[+id[1]]) {
-    await sendButtons(from, servicioDetalle(id[0], +id[1]), [AG_BTN, dudaBtn(id), MENU_BTN]);
+    await sendButtons(from, servicioDetalle(id[0], +id[1]), [AG_BTN, dudaBtn(id), MENU_BTN], id[0] === "c" ? "comercial" : "productividad");
     return notifyOwner(from, fullName, `consulta de servicio: ${temaDuda("q" + id)}`);
   }
 
@@ -676,7 +681,7 @@ async function doAction(from, contact, id) {
 
   const r = RESPUESTAS[id];
   if (!r) return sendMenu(from);
-  await sendButtons(from, r.text, r.buttons);
+  await sendButtons(from, r.text, r.buttons, r.img);
   if (r.pause) await pause(from);
   if (r.notify) await notifyOwner(from, fullName, r.notify);
 }
@@ -705,7 +710,8 @@ export async function handleMessage(msg, contact) {
   }
 
   if (ruta === "saludo") {
-    return sendInteractive(from, menu(name));
+    await wa({ to: from, type: "image", image: { link: IMG("bienvenida"), caption: saludo(name) } });
+    return sendMenu(from);
   }
   if (ruta === "solicitud") {
     // Flujo pedido por David: primero el bot, después él en su WhatsApp (DAVID_WA) con el contexto prellenado.
