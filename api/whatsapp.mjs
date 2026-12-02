@@ -283,6 +283,7 @@ const MAS = {
         { id: "ag", title: "📅 Agendar una cita", description: "Sábados presencial o videollamada de lunes a sábado" },
       ] },
       { title: "Más", rows: [
+        { id: "catalogo", title: "🛍️ Catálogo", description: "Todos los productos y servicios en un solo lugar" },
         { id: "charlas", title: "🎤 Conferencias", description: "Para empresas, gremios y universidades" },
         { id: "tools", title: "🧮 Herramientas gratis", description: "Calcula tus ventas y tu productividad en minutos" },
         { id: "redes", title: "📱 Redes y contenido", description: "Instagram, LinkedIn, YouTube y la web" },
@@ -571,6 +572,38 @@ const sendText = (to, body) => wa({ to, type: "text", text: { body, preview_url:
 const sendInteractive = (to, interactive) => wa({ to, type: "interactive", interactive });
 const sendMenu = (to) => sendInteractive(to, inicio());
 
+// Catálogo de Meta conectado al número del bot (WHATSAPP_CATALOG=1 cuando ya está conectado en WhatsApp Manager).
+// Sin catálogo conectado, envía el portafolio de la web.
+export function catalogoMensaje(conectado = !!process.env.WHATSAPP_CATALOG) {
+  if (conectado) return {
+    type: "catalog_message",
+    body: { text: "🛍️ *Catálogo David Arteaga®*\n\nAquí tienes todos los productos y servicios: créditos del Banco Agrario, Fábricas de Productividad y asesoría en ventas y productividad.\n\nToca uno para ver el detalle y escríbeme si te interesa." },
+    footer: { text: "Aplican términos y condiciones" },
+    action: { name: "catalog_message", parameters: { thumbnail_product_retailer_id: "fps-comercial" } },
+  };
+  return null;
+}
+// Convierte el id de un producto del catálogo (catalogo/feed.csv) en la acción del bot.
+export function desdeCatalogo(rid) {
+  if (!rid) return null;
+  if (rid === "fps-comercial") return "fci";
+  if (rid === "fps-productividad") return "fpi";
+  let m = /^([cp])0(\d)$/.exec(rid);
+  if (m) return `${m[1]}${+m[2] - 1}`;
+  m = /^b-(.+)$/.exec(rid);
+  if (m) {
+    const slug = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    const i = BANCA.findIndex(([, n]) => slug(n) === m[1]);
+    if (i >= 0) return `b${i}`;
+  }
+  return null;
+}
+async function sendCatalogo(to) {
+  const m = catalogoMensaje();
+  if (m) return sendInteractive(to, m);
+  return sendButtons(to, "🛍️ *Catálogo David Arteaga®*\n\nMira todos los productos y servicios aquí:\n" + SITE + "/catalogo/", [{ id: "banca", title: "🏦 Banco Agrario" }, { id: "fabricas", title: "🏭 Fábricas" }, MENU_INICIO]);
+}
+
 async function sendButtons(to, text, buttons, img, video = false) {
   // Un mensaje con botones acepta hasta 1.024 caracteres: si el texto es más largo, va aparte (sin imagen).
   if (text.length > 1024) {
@@ -657,6 +690,7 @@ export function validSignature(raw, header) {
 const SALUDOS = /^(hola|buen[oa]s?|buenas|hi|hello|men[uú]|inicio|empezar|info|informaci[oó]n)\b/i;
 const RUTAS = [
   [/diagn[oó]stico/i, "dx"],
+  [/cat[aá]logo|portafolio|productos/i, "catalogo"],
   [/agend|cita|reuni[oó]n|videollamada|s[aá]bado/i, "ag"],
   [/revisar (mi|el) resultado/i, "resultado"],
   [/herramienta|calculadora/i, "tools"],
@@ -714,6 +748,7 @@ async function doAction(from, contact, id) {
 
   if (id === "menu") return sendInteractive(from, inicio());
   if (id === "mas") return sendInteractive(from, MAS);
+  if (id === "catalogo") return sendCatalogo(from);
   if (id === "fabricas") return sendInteractive(from, fabricasInicio());
   if (/^f[cp]([0-4]|i|r|d)$/.test(id)) {
     const t = fabricasTema(id[1], /\d/.test(id[2]) ? +id[2] : id[2]);
@@ -827,6 +862,13 @@ export async function handleMessage(msg, contact) {
       [AG_BTN, MENU_BTN]);
     await pause(from);
     return notifyOwner(from, contact?.profile?.name, "dejó una solicitud", text);
+  }
+  // Productos del catálogo: carrito («order») o pregunta sobre un producto («referred_product»).
+  const refId = msg.type === "order" ? msg.order?.product_items?.[0]?.product_retailer_id : msg.context?.referred_product?.product_retailer_id;
+  const accion = desdeCatalogo(refId);
+  if (accion) {
+    await notifyOwner(from, contact?.profile?.name, `preguntó por ${refId} desde el catálogo`);
+    return doAction(from, contact, accion);
   }
   if (msg.type !== "text") {
     // Audios, imágenes o documentos: se avisa a David, el bot no los interpreta.

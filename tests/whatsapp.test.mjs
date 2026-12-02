@@ -342,3 +342,22 @@ test("servicios: lista por necesidad y ficha con cita o duda", async () => {
   assert.match(sent[0].interactive.body.text, /wa\.me\/573225347242/);
   assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
 });
+
+test("catálogo: mensaje de catálogo cuando está conectado y respaldo web cuando no", async () => {
+  const m = await import("../api/whatsapp.mjs");
+  const on = m.catalogoMensaje(true);
+  assert.equal(on.type, "catalog_message");
+  assert.equal(on.action.parameters.thumbnail_product_retailer_id, "fps-comercial");
+  assert.ok(on.body.text.length <= 1024);
+  assert.equal(m.catalogoMensaje(false), null);
+});
+
+test("catálogo: cada producto del feed lleva a su ficha en el bot", async () => {
+  const m = await import("../api/whatsapp.mjs");
+  const fs = await import("node:fs");
+  const ids = fs.readFileSync(new URL("../catalogo/feed.csv", import.meta.url), "utf8").trim().split("\n").slice(1).map((l) => l.split(",")[0].replace(/"/g, ""));
+  assert.equal(ids.length, 32);
+  for (const id of ids) assert.ok(m.desdeCatalogo(id), id);
+  assert.equal(m.desdeCatalogo("c01"), "c0");
+  assert.equal(m.desdeCatalogo("p06"), "p5");
+});
