@@ -261,7 +261,10 @@ const RESPUESTAS = {
       "• LinkedIn: https://www.linkedin.com/in/david-alejandro-arteaga-taborda-59115a249/\n" +
       "• YouTube: https://www.youtube.com/@davidarteaga.c0\n" +
       "• TikTok: https://www.tiktok.com/@davidarteaga.c0\n" +
-      "• Web: " + SITE + "\n\n" +
+      "• Facebook: https://www.facebook.com/profile.php?id=100064332162647\n" +
+      "• Web: " + SITE + "\n" +
+      "• Portafolio: " + SITE + "/catalogo/\n\n" +
+      "Todo en un solo lugar: " + SITE + "/enlaces/\n\n" +
       "Ventas, productividad, gerencia e inteligencia artificial aplicada a las empresas.",
     buttons: [DX_BTN, MENU_BTN],
   },
