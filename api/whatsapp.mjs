@@ -19,6 +19,17 @@ import crypto from "node:crypto";
 
 const GRAPH = "https://graph.facebook.com/v23.0";
 const SITE = "https://www.davidarteaga.co";
+// Video corto de marca al entrar a cada bloque (cabecera de video de WhatsApp: MP4 H.264 + AAC, menos de 16 MB).
+// Para cambiar un video, reemplaza el archivo en media/ o apunta aquí a otro MP4.
+const VIDEOS = {
+  banca: "media/videos/credito-banco-agrario.mp4",
+  fabricas: "media/videos/asesoria-fabricas.mp4",
+  comercial: "media/bot/comercial.mp4",
+  productividad: "media/bot/productividad.mp4",
+};
+export const VIDEO = (n) => (VIDEOS[n] ? `${SITE}/${VIDEOS[n]}` : null);
+const cabecera = (n, conVideo) =>
+  conVideo && VIDEO(n) ? { type: "video", video: { link: VIDEO(n) } } : { type: "image", image: { link: IMG(n) } };
 const PAUSA_HORAS = 12; // tiempo que el bot calla en un chat cuando David responde personalmente
 
 // ---------- Contenido ----------
@@ -145,7 +156,7 @@ const grupoDe = (i) => BANCA_GRUPOS.findIndex(([, ns]) => ns.includes(BANCA[i][1
 function bancaMenu() {
   return {
     type: "button",
-    header: { type: "image", image: { link: IMG("banca") } },
+    header: cabecera("banca", true),
     body: { text: "*Banco Agrario de Colombia*\n\nTenemos líneas de crédito a la medida de tus necesidades, para tu negocio o para ti. Te cuento el monto, el plazo, la tasa, la garantía y los documentos de cada una.\n\n🕗 " + HORARIO_BANCO + "\n\n¿Para quién es el crédito?" },
     footer: { text: "Aplican términos y condiciones del banco" },
     action: { buttons: [
@@ -334,7 +345,7 @@ const comenzarYa = (k) =>
 function fabricasInicio() {
   return {
     type: "button",
-    header: { type: "image", image: { link: IMG("fabricas") } },
+    header: cabecera("fabricas", true),
     body: { text:
       "*Fábricas de Productividad*\n\n" +
       "Un programa para que tu empresa se organice, se modernice y gane más y mejor, con hasta 60 horas de acompañamiento experto y la meta de mejorar al menos un 8 %.\n\n" +
@@ -354,7 +365,7 @@ export function fabricasTema(k, n) {
   const volver = { id: "fabricas", title: "⬅️ Volver" };
   const ayuda = { id: `f${k}0`, title: "➡️ " + TEMAS[0] };
   const ya = { id: `f${k}4`, title: "📝 Regístrate" };
-  if (n === "i") return { text: `*${L.nombre}*\n\n${L.intro}\n\nAntes de empezar, revisa si tu empresa cumple los requisitos. El diagnóstico es totalmente gratis.`, buttons: [{ id: `f${k}r`, title: "✅ Requisitos" }, ayuda, volver], img: L.img };
+  if (n === "i") return { text: `*${L.nombre}*\n\n${L.intro}\n\nAntes de empezar, revisa si tu empresa cumple los requisitos. El diagnóstico es totalmente gratis.`, buttons: [{ id: `f${k}r`, title: "✅ Requisitos" }, ayuda, volver], img: L.img, video: true };
   if (n === "r") return { text: REQUISITOS_FPS, buttons: [ayuda, ya, volver], img: null };
   if (n === 4) return { text: comenzarYa(k), buttons: [{ id: `f${k}d`, title: "🩺 Pedir diagnóstico" }, dudaBtn("f"), { id: "fabricas", title: "⬅️ Fábricas" }], img: null };
   if (n === "d") return { text: diagnosticoGratis(k), buttons: [dudaBtn("f"), MENU_INICIO], img: null };
@@ -560,7 +571,7 @@ const sendText = (to, body) => wa({ to, type: "text", text: { body, preview_url:
 const sendInteractive = (to, interactive) => wa({ to, type: "interactive", interactive });
 const sendMenu = (to) => sendInteractive(to, inicio());
 
-async function sendButtons(to, text, buttons, img) {
+async function sendButtons(to, text, buttons, img, video = false) {
   // Un mensaje con botones acepta hasta 1.024 caracteres: si el texto es más largo, va aparte (sin imagen).
   if (text.length > 1024) {
     await sendText(to, text);
@@ -569,7 +580,7 @@ async function sendButtons(to, text, buttons, img) {
   }
   return sendInteractive(to, {
     type: "button",
-    ...(img ? { header: { type: "image", image: { link: IMG(img) } } } : {}),
+    ...(img ? { header: cabecera(img, video) } : {}),
     body: { text },
     action: { buttons: buttons.slice(0, 3).map((b) => ({ type: "reply", reply: { id: b.id, title: b.title.slice(0, 20) } })) },
   });
@@ -706,7 +717,7 @@ async function doAction(from, contact, id) {
   if (id === "fabricas") return sendInteractive(from, fabricasInicio());
   if (/^f[cp]([0-4]|i|r|d)$/.test(id)) {
     const t = fabricasTema(id[1], /\d/.test(id[2]) ? +id[2] : id[2]);
-    await sendButtons(from, t.text, t.buttons, t.img);
+    await sendButtons(from, t.text, t.buttons, t.img, t.video);
     if (id[2] === "4") await notifyOwner(from, fullName, `Fábricas: vio el registro (${LINEAS[id[1]].nombre})`);
     if (id[2] === "d") await notifyOwner(from, fullName, `Fábricas: SOLICITA DIAGNÓSTICO GRATIS (${LINEAS[id[1]].nombre})`);
     return;
