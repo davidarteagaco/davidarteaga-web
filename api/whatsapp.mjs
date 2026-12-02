@@ -52,7 +52,7 @@ const MENU = {
           { id: "comercial", title: "Gestión comercial", description: "7 servicios: clientes, embudo, mercados e indicadores" },
           { id: "productividad", title: "Productividad laboral", description: "6 servicios: roles, cargas, incentivos y desempeño" },
           { id: "dx", title: "Diagnóstico rápido", description: "7 preguntas sobre ventas y productividad" },
-          { id: "ag", title: "Agendar sesión", description: "Sábados presencial o videollamada de 2 horas" },
+          { id: "ag", title: "Agendar sesión", description: "Sábados presencial o videollamada de lunes a sábado" },
         ],
       },
       {
@@ -97,6 +97,10 @@ export const PRODUCTIVIDAD = [
 // Solo información comercial general (hoja técnica Pyme del Banco Agrario, vigente desde 04/08/2025);
 // sin códigos internos ni perfiles de riesgo. Todo sujeto a estudio y aprobación del banco.
 export const TASA_PYME = "Tasa según el perfil del cliente, desde IBR + 4,9 % E.A.";
+export const HORARIO_BANCO = "Atención en el banco: lunes a viernes, de 7:00 a. m. a 12:00 m. y de 2:00 p. m. a 5:00 p. m.";
+export const NOTA_BANCO = "_Aplican términos y condiciones del Banco Agrario de Colombia. Todo crédito está sujeto a estudio y aprobación del banco; tasas, montos y plazos se confirman según el perfil del cliente._";
+// Nota exigida por el manual de imagen de iNNpulsa (programa propio, aliado «operado por»).
+export const NOTA_FPS = "_Fábricas de Productividad y Sostenibilidad es un programa del Ministerio de Comercio, Industria y Turismo e iNNpulsa Colombia, operado en Antioquia por la Cámara de Comercio de Medellín para Antioquia._";
 export const BANCA = [
   ["Empresas", "Cupo de tesorería", "Liquidez de corto plazo para la operación, hasta 12 meses.",
     "Cupo para capital de trabajo de corto plazo.\n• Para: personas naturales y empresas de todos los sectores.\n• Monto: según capacidad de endeudamiento.\n• Plazo: hasta 12 meses.\n• Pagos: hasta semestrales. La renovación se pide antes del vencimiento."],
@@ -136,8 +140,8 @@ export const BANCA_GRUPOS = [
 function bancaMenu() {
   return {
     type: "button",
-    body: { text: "Productos del *Banco Agrario de Colombia*, con más de 16 años de experiencia en la banca colombiana para orientarte.\n\n¿Para quién es el crédito?" },
-    footer: { text: "Sujeto a estudio y aprobación del banco" },
+    body: { text: "Productos del *Banco Agrario de Colombia*, con más de 16 años de experiencia en la banca colombiana para orientarte.\n\n" + HORARIO_BANCO + "\n\n¿Para quién es el crédito?" },
+    footer: { text: "Aplican términos y condiciones del banco" },
     action: { buttons: BANCA_GRUPOS.map(([, t], g) => ({ type: "reply", reply: { id: `bg${g}`, title: t } })) },
   };
 }
@@ -150,7 +154,7 @@ function bancaGrupo(g) {
     body: { text: grupo === "Empresas"
       ? "Líneas de crédito del Banco Agrario para empresas, comerciantes y productores.\n\n" + TASA_PYME + "\n\n¿Cuál necesitas?"
       : "¿Cuál producto te interesa?" },
-    footer: { text: "Sujeto a estudio y aprobación del banco" },
+    footer: { text: "Aplican términos y condiciones del banco" },
     action: {
       button: "Ver productos",
       sections: [{
@@ -171,8 +175,9 @@ function bancaProducto(i) {
     "• Nombre completo y ciudad\n" +
     "• Si es para empresa o persona natural, y tu actividad\n" +
     "• Monto aproximado que necesitas\n\n" +
-    "David te responde personalmente con los requisitos y documentos.\n\n" +
-    "_Todo crédito está sujeto a estudio y aprobación del Banco Agrario. Las condiciones finales se confirman con el banco._"
+    "David te responde personalmente con los requisitos y documentos.\n" +
+    HORARIO_BANCO + "\n\n" +
+    NOTA_BANCO
   );
 }
 
@@ -184,13 +189,14 @@ const RESPUESTAS = {
   fabricas: {
     text:
       "*Fábricas de Productividad*\n\n" +
-      "Programa de iNNpulsa Colombia y las cámaras de comercio, con cobertura en los 32 departamentos.\n\n" +
+      "Asistencia técnica para empresas en los 32 departamentos.\n\n" +
       "• Hasta *60 horas* de asistencia técnica en tu empresa, con meta de mejorar al menos *8 %* un indicador.\n" +
-      "• Aporte máximo de tu empresa: micro $1.410.000 (10 %), pequeña $2.820.000 (20 %), mediana $4.230.000 (30 %). El resto lo cubren iNNpulsa y la Cámara.\n\n" +
-      "*Requisitos:* manufactura, agroindustria (sin agricultura) o servicios; 2 años de constituida y de operación; mínimo 4 personas vinculadas; matrícula al día; autodiagnóstico de 49,5 puntos o más; máximo 3 participaciones.\n\n" +
+      "• Aporte máximo de tu empresa: micro $1.410.000 (10 %), pequeña $2.820.000 (20 %), mediana $4.230.000 (30 %). El resto lo cubre el programa.\n\n" +
+      "*Requisitos:* manufactura, agroindustria (sin agricultura) o servicios; 2 años de operación; 4 personas o más; matrícula al día; autodiagnóstico de 49,5 o más; máximo 3 participaciones.\n\n" +
       "*Pasos:* te postulas en línea, la Cámara te asigna un gestor y tu empresa elige su extensionista. Yo atiendo *Gestión Comercial* y *Productividad Laboral*.\n\n" +
       "Más información: " + SITE + "/fabricas-de-productividad/\n" +
-      "_Condiciones según los Términos V19.1 (nov. 2026); pueden cambiar._",
+      "_Según los Términos V19.1 (nov. 2026); pueden cambiar._\n\n" +
+      NOTA_FPS,
     buttons: [DX_BTN, AG_BTN, MENU_BTN],
   },
   comercial: {
@@ -354,14 +360,14 @@ export const AGENDA = [
   ["Sábado Medellín", "Presencial, sábado entre 6 a. m. y 6 p. m. en Medellín"],
   ["Sábado Caucasia", "Presencial, sábado entre 6 a. m. y 6 p. m. en Caucasia"],
   ["Sábado otro municipio", "Presencial, sábado, en otro municipio de Antioquia"],
-  ["Videollamada 2 h", "Videollamada de 2 horas, cualquier día de la semana"],
+  ["Videollamada 2 h", "Videollamada de 2 horas, lunes a sábado hasta 8 p. m."],
 ];
 const FRANJAS = ["Mañana", "Tarde", "Me da igual"];
 
 function agendaMenu() {
   return {
     type: "list",
-    body: { text: "*Agendar sesión*\n\nAtiendo los sábados de 6 a. m. a 6 p. m. de forma presencial, y por videollamada de 2 horas cualquier día de la semana, para que tu operación no se detenga.\n\n¿Qué modalidad prefieres?" },
+    body: { text: "*Agendar sesión*\n\nAtiendo los sábados de 6 a. m. a 6 p. m. de forma presencial, y por videollamada de 2 horas de lunes a sábado, con cita hasta las 8 p. m., para que tu operación no se detenga.\n\n¿Qué modalidad prefieres?" },
     action: {
       button: "Elegir modalidad",
       sections: [{ title: "Modalidad", rows: AGENDA.map(([t, d], i) => ({ id: `ag${i}`, title: t, description: d })) }],

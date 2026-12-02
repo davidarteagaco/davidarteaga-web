@@ -187,11 +187,22 @@ test("banca: grupos, listas, fichas y aviso a David", async () => {
     sent.forEach(checkLimits);
     const body = sent.map((m) => m.text?.body || m.interactive?.body?.text).join("\n");
     assert.match(body, /sujeto a estudio y aprobación/);
+    assert.match(body, /Aplican términos y condiciones del Banco Agrario de Colombia/);
+    assert.match(body, /lunes a viernes, de 7:00 a. m. a 12:00 m. y de 2:00 p. m. a 5:00 p. m./);
     const [grupo, nombre] = bot.BANCA[i];
     if (grupo === "Empresas" && nombre !== "Crédito para vehículos") assert.match(body, /IBR \+ 4,9 % E\.A\./);
     else assert.doesNotMatch(body, /IBR/);
     assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
   }
+});
+
+test("fábricas: nota de iNNpulsa y la Cámara en un solo mensaje con botones", async () => {
+  reset();
+  await bot.handleMessage(tap("fabricas"), contact);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].interactive.type, "button");
+  assert.ok(sent[0].interactive.body.text.endsWith(bot.NOTA_FPS));
+  assert.match(bot.NOTA_FPS, /iNNpulsa Colombia, operado en Antioquia por la Cámara de Comercio de Medellín para Antioquia/);
 });
 
 test("enlaces del portafolio llegan al servicio o producto correcto", () => {
