@@ -23,17 +23,17 @@
     },
     {
       "source": "/whatsapp",
-      "destination": "https://wa.me/573225347242?text=Hola",
+      "destination": "https://wa.me/573042614507?text=Hola",
       "permanent": false
     },
     {
       "source": "/diagnostico",
-      "destination": "https://wa.me/573225347242?text=Quiero%20el%20diagn%C3%B3stico%20r%C3%A1pido",
+      "destination": "https://wa.me/573042614507?text=Quiero%20el%20diagn%C3%B3stico%20r%C3%A1pido",
       "permanent": false
     },
     {
       "source": "/agendar",
-      "destination": "https://wa.me/573225347242?text=Quiero%20agendar%20una%20sesi%C3%B3n",
+      "destination": "https://wa.me/573042614507?text=Quiero%20agendar%20una%20sesi%C3%B3n",
       "permanent": false
     }
   ],

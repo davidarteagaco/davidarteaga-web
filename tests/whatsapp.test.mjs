@@ -56,9 +56,9 @@ function checkLimits(m) {
 test("saludo muestra bienvenida y menú", async () => {
   reset();
   await bot.handleMessage(text("Hola buenas"), contact);
-  assert.equal(sent.length, 2);
-  assert.match(sent[0].text.body, /Hola, Ana/);
-  assert.equal(sent[1].interactive.type, "list");
+  assert.equal(sent.length, 1, "un solo mensaje: saludo y opciones juntos");
+  assert.equal(sent[0].interactive.type, "list");
+  assert.match(sent[0].interactive.body.text, /Hola, Ana/);
   sent.forEach(checkLimits);
 });
 
@@ -158,27 +158,51 @@ test("hablar con David entrega el enlace a su WhatsApp personal", async () => {
   assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
 });
 
-test("portafolio: 7 servicios comerciales, 6 de productividad y 10 de banca", () => {
+test("portafolio: 7 servicios comerciales, 6 de productividad y 17 de banca", () => {
   assert.equal(bot.COMERCIAL.length, 7);
   assert.equal(bot.PRODUCTIVIDAD.length, 6);
-  assert.equal(bot.BANCA.length, 10);
+  assert.equal(bot.BANCA.length, 17);
+  for (const [, n, d] of bot.BANCA) { assert.ok(n.length <= 24, n); assert.ok(d.length <= 72, d); }
 });
 
-test("banca: lista de productos, ficha sin tasas y aviso a David", async () => {
+test("banca: grupos, listas, fichas y aviso a David", async () => {
   reset();
   await bot.handleMessage(tap("banca"), contact);
-  assert.equal(sent[0].interactive.type, "list");
-  assert.equal(sent[0].interactive.action.sections.flatMap((s) => s.rows).length, 10);
+  assert.equal(sent[0].interactive.type, "button");
   sent.forEach(checkLimits);
-  for (let i = 0; i < 10; i++) {
+  let filas = 0;
+  for (let g = 0; g < bot.BANCA_GRUPOS.length; g++) {
+    reset();
+    await bot.handleMessage(tap("bg" + g), contact);
+    assert.equal(sent[0].interactive.type, "list");
+    sent.forEach(checkLimits);
+    const rows = sent[0].interactive.action.sections.flatMap((s) => s.rows);
+    assert.ok(rows.length <= 10);
+    filas += rows.length;
+  }
+  assert.equal(filas, bot.BANCA.length);
+  for (let i = 0; i < bot.BANCA.length; i++) {
     reset();
     await bot.handleMessage(tap("b" + i), contact);
     sent.forEach(checkLimits);
     const body = sent.map((m) => m.text?.body || m.interactive?.body?.text).join("\n");
     assert.match(body, /sujeto a estudio y aprobación/);
-    assert.doesNotMatch(body, /\d+\s*%|tasa de \d/i, "no debe dar tasas");
+    assert.match(body, /Aplican términos y condiciones del Banco Agrario de Colombia/);
+    assert.match(body, /lunes a viernes, de 7:00 a. m. a 12:00 m. y de 2:00 p. m. a 5:00 p. m./);
+    const [grupo, nombre] = bot.BANCA[i];
+    if (grupo === "Empresas" && nombre !== "Crédito para vehículos") assert.match(body, /IBR \+ 4,9 % E\.A\./);
+    else assert.doesNotMatch(body, /IBR/);
     assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
   }
+});
+
+test("fábricas: nota de iNNpulsa y la Cámara en un solo mensaje con botones", async () => {
+  reset();
+  await bot.handleMessage(tap("fabricas"), contact);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].interactive.type, "button");
+  assert.ok(sent[0].interactive.body.text.endsWith(bot.NOTA_FPS));
+  assert.match(bot.NOTA_FPS, /iNNpulsa Colombia, operado en Antioquia por la Cámara de Comercio de Medellín para Antioquia/);
 });
 
 test("enlaces del portafolio llegan al servicio o producto correcto", () => {
@@ -189,8 +213,10 @@ test("enlaces del portafolio llegan al servicio o producto correcto", () => {
   assert.equal(r("Crédito de libre destinación del Banco Agrario"), "b7");
   assert.equal(r("Vivienda No VIS del Banco Agrario"), "b4");
   assert.equal(r("Vivienda VIS del Banco Agrario"), "b3");
-  assert.equal(r("Embudo de ventas y ciclo comercial"), "comercial");
-  assert.equal(r("Análisis de cargas laborales"), "productividad");
+  assert.equal(r("Embudo de ventas y ciclo comercial"), "c3");
+  assert.equal(r("Análisis de cargas laborales"), "p1");
+  assert.equal(bot.route("Necesito capital de trabajo"), "b10");
+  assert.equal(bot.route("Crédito para mi pyme"), "bg0");
   assert.equal(bot.route("Necesito un crédito"), "banca");
 });
 
@@ -206,11 +232,61 @@ test("cliente sin número visible (solo BSUID): el bot responde con recipient", 
   const bsuid = "CO.13491208655302741918";
   const c = { profile: { name: "Luis", username: "luis.co" }, user_id: bsuid };
   await bot.handleMessage({ id: "m" + n++, from_user_id: bsuid, type: "text", text: { body: "Hola" } }, c);
-  assert.ok(sent.length >= 2, "debe enviar bienvenida y menú");
+  assert.ok(sent.length >= 1, "debe enviar el saludo con opciones");
   for (const m of sent) {
     assert.equal(m.to, undefined);
     assert.equal(m.recipient, bsuid);
     assert.equal(m.recipient_type, "individual");
   }
   assert.deepEqual(bot.destino({ to: "573111111111", type: "text" }), { to: "573111111111", type: "text" });
+});
+
+test("solicitud con datos: el bot avisa y entrega el enlace al WhatsApp de David", async () => {
+  reset();
+  await bot.handleMessage(text("Soy Ana Pérez de Medellín, persona natural comerciante, necesito 20 millones para capital de trabajo"), { ...contact, wa_id: "573111111199" });
+  const body = sent.map((m) => m.text?.body || m.interactive?.body?.text).join("\n");
+  assert.match(body, /wa\.me\/573225347242\?text=/);
+  assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
+  sent.forEach(checkLimits);
+});
+
+test("sin listas numeradas ni contadores en ningún mensaje", async () => {
+  const ids = ["menu", "banca", "bg0", "bg1", "fabricas", "fpsreq", "comercial", "productividad", "c0", "p5", "b10", "b3", "qb10", "qc0", "qf", "tools", "charlas", "redes", "david", "dx"];
+  for (const id of ids) {
+    reset();
+    await bot.handleMessage(tap(id), contact);
+    sent.forEach(checkLimits);
+    const body = sent.map((m) => [m.text?.body, m.interactive?.body?.text, ...(m.interactive?.action?.sections || []).map((s) => s.title)].join("\n")).join("\n");
+    assert.doesNotMatch(body, /(^|\n)\s*\*?\d+[.)]\*?\s/, id + ": lista numerada");
+    assert.doesNotMatch(body, /\b\d\/\d\b/, id + ": contador");
+  }
+});
+
+test("embudo Pyme: menú → lista → crédito con documentos y envío a David en un paso", async () => {
+  reset();
+  await bot.handleMessage(tap("bg0"), contact);
+  const rows = sent[0].interactive.action.sections[0].rows;
+  assert.equal(rows[0].title, "Capital de trabajo");
+  assert.equal(rows.length, 10);
+  reset();
+  await bot.handleMessage(tap(rows[0].id), contact);
+  const body = sent.map((m) => m.text?.body || m.interactive?.body?.text).join("\n");
+  for (const d of bot.DOCS_EMPRESA) assert.ok(body.includes(d), d);
+  assert.match(body, /wa\.me\/573225347242\?text=.*documentos/);
+  const botones = sent.filter((m) => m.interactive?.type === "button").at(-1).interactive.action.buttons.map((b) => b.reply.title);
+  assert.deepEqual(botones, ["Tengo una duda", "Ver otros créditos", "Ver opciones"]);
+});
+
+test("servicios: lista por necesidad y ficha con cita o duda", async () => {
+  reset();
+  await bot.handleMessage(tap("comercial"), contact);
+  assert.equal(sent[0].interactive.action.sections[0].rows.length, 7);
+  reset();
+  await bot.handleMessage(tap("c3"), contact);
+  const body = sent[0].interactive.body.text;
+  assert.match(body, /Embudo de ventas/);
+  reset();
+  await bot.handleMessage(tap("qc3"), contact);
+  assert.match(sent[0].interactive.body.text, /wa\.me\/573225347242/);
+  assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
 });

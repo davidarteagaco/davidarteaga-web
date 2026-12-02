@@ -22,192 +22,313 @@ const SITE = "https://www.davidarteaga.co";
 const PAUSA_HORAS = 12; // tiempo que el bot calla en un chat cuando David responde personalmente
 
 // ---------- Contenido ----------
-const BIENVENIDA =
-  "¡Bienvenido(a)! Gracias por comunicarte con *David Arteaga®*, gerente comercial bancario, consultor empresarial y docente universitario.\n\n" +
-  "Te puedo orientar en:\n" +
-  "*1.* Banca comercial: productos del Banco Agrario para empresas y personas.\n" +
-  "*2.* Asesoría empresarial: Fábricas de Productividad, gestión comercial y productividad laboral.\n" +
-  "*3.* Conferencias y espacios académicos.\n\n" +
-  "Será un gusto conocerte, entender tu necesidad y acompañarte con una solución.\n\n" +
-  "_Al continuar autorizas el tratamiento de tus datos para responderte, según " + SITE + "/politica-de-datos.html_";
+// Tono: cercano, frases cortas, sin listas numeradas. Embudo: información completa y documentos primero; David, si queda una duda.
+const POLITICA = "_Tus datos se usan solo para responderte: davidarteaga.co/politica-de-datos_";
 
-const MENU = {
-  type: "list",
-  header: { type: "text", text: "David Arteaga®" },
-  body: { text: "¿En qué te puedo ayudar?" },
-  footer: { text: "Vender más y producir mejor" },
-  action: {
-    button: "Ver opciones",
-    sections: [
-      {
-        title: "1. Banca comercial",
-        rows: [
-          { id: "banca", title: "Banco Agrario", description: "Créditos y productos para empresas y personas" },
-        ],
-      },
-      {
-        title: "2. Asesoría empresarial",
-        rows: [
-          { id: "fabricas", title: "Fábricas Productividad", description: "Programa con la Cámara de Comercio (hasta 60 h)" },
-          { id: "comercial", title: "Gestión comercial", description: "7 servicios: clientes, embudo, mercados e indicadores" },
-          { id: "productividad", title: "Productividad laboral", description: "6 servicios: roles, cargas, incentivos y desempeño" },
-          { id: "dx", title: "Diagnóstico rápido", description: "7 preguntas sobre ventas y productividad" },
-          { id: "ag", title: "Agendar sesión", description: "Sábados presencial o videollamada de 2 horas" },
-        ],
-      },
-      {
-        title: "3. Más",
-        rows: [
-          { id: "charlas", title: "Conferencias", description: "Empresas, gremios y espacios académicos" },
-          { id: "tools", title: "Herramientas gratis", description: "Calculadoras de ventas y productividad" },
-          { id: "redes", title: "Contenido y redes", description: "Instagram, LinkedIn, YouTube y la web" },
-          { id: "david", title: "Hablar con David", description: "Te responde personalmente" },
-        ],
-      },
-    ],
-  },
-};
+function menu(nombre = "", vuelta = false) {
+  return {
+    type: "list",
+    header: { type: "text", text: "David Arteaga®" },
+    body: {
+      text: vuelta ? "¿En qué más te ayudo? Elige una opción o escríbeme lo que necesitas." :
+        `Hola${nombre ? ", " + nombre : ""}. Soy el asistente de David Arteaga.\n\n` +
+        "Te ayudo con créditos del Banco Agrario, con Fábricas de Productividad y con asesoría para que tu empresa venda más y produzca mejor.\n\n" +
+        "Elige una opción o escríbeme lo que necesitas. Te doy la información completa y, si te queda una duda, te paso con David.\n\n" + POLITICA,
+    },
+    footer: { text: "Vender más y producir mejor" },
+    action: {
+      button: "Ver opciones",
+      sections: [
+        {
+          title: "Para tu empresa",
+          rows: [
+            { id: "comercial", title: "Vender más", description: "Clientes, embudo de ventas, fidelización e indicadores" },
+            { id: "productividad", title: "Producir mejor", description: "Roles, cargas de trabajo, incentivos y desempeño" },
+            { id: "fabricas", title: "Fábricas Productividad", description: "Hasta 60 horas de acompañamiento, con aporte desde $1.410.000" },
+            { id: "bg0", title: "Créditos Pyme", description: "Banco Agrario: capital de trabajo, inversión, cupos y más" },
+          ],
+        },
+        {
+          title: "Para ti",
+          rows: [
+            { id: "bg1", title: "Vivienda y personas", description: "Vivienda, tarjetas, libre inversión y libranza" },
+            { id: "charlas", title: "Conferencias", description: "Para empresas, gremios y universidades" },
+            { id: "tools", title: "Herramientas gratis", description: "Calcula tus ventas y tu productividad en minutos" },
+          ],
+        },
+        {
+          title: "Siguiente paso",
+          rows: [
+            { id: "dx", title: "Diagnóstico gratis", description: "Unas preguntas rápidas para saber por dónde empezar" },
+            { id: "ag", title: "Agendar una cita", description: "Sábados presencial o videollamada de lunes a sábado" },
+            { id: "david", title: "Hablar con David", description: "Te atiende personalmente en su WhatsApp" },
+          ],
+        },
+      ],
+    },
+  };
+}
+const MENU = menu("", true);
 
-const MENU_BTN = { id: "menu", title: "Volver al menú" };
-const DX_BTN = { id: "dx", title: "Diagnóstico rápido" };
-const AG_BTN = { id: "ag", title: "Agendar sesión" };
+const MENU_BTN = { id: "menu", title: "Ver opciones" };
+const DX_BTN = { id: "dx", title: "Diagnóstico gratis" };
+const AG_BTN = { id: "ag", title: "Agendar una cita" };
 const DAVID_BTN = { id: "david", title: "Hablar con David" };
 
 const T = (slug) => `${SITE}/finanzas/${slug}/`;
 
-// Portafolio (mismo orden que /catalogo/)
-export const COMERCIAL = [
-  "Cliente ideal y segmentación",
-  "Modelo comercial y propuesta de valor",
-  "Prospección y herramientas comerciales",
-  "Embudo de ventas y ciclo comercial",
-  "Fidelización, retención y venta cruzada",
-  "Expansión a nuevos mercados",
-  "Indicadores y tableros comerciales",
+// Portafolio de servicios (mismos nombres que /catalogo/, porque los enlaces de la web los traen escritos).
+// [nombre, título corto (≤24), necesidad (≤72), qué hacemos, lo que te queda]
+export const SERVICIOS_COMERCIAL = [
+  ["Cliente ideal y segmentación", "Cliente ideal", "¿Le vendes a todos y no sabes quién te deja ganancia?",
+    "Identificamos qué clientes hacen crecer tu empresa y a qué segmentos te conviene dirigirte.", "el perfil de tu cliente ideal y tus segmentos con criterios de rentabilidad"],
+  ["Modelo comercial y propuesta de valor", "Propuesta de valor", "¿Tus clientes no ven por qué comprarte a ti?",
+    "Ordenamos tu propuesta de valor, los canales para llegar al cliente y el proceso de venta.", "una propuesta de valor por segmento y un proceso comercial claro"],
+  ["Prospección y herramientas comerciales", "Prospección", "¿Te faltan clientes nuevos y no sabes dónde buscarlos?",
+    "Te dejamos un método para encontrar y contactar clientes nuevos, con herramientas que el equipo usa cada día.", "una estrategia de prospección, guiones y formatos de seguimiento"],
+  ["Embudo de ventas y ciclo comercial", "Embudo de ventas", "¿Cotizas mucho y cierras poco?",
+    "Medimos cuántos prospectos terminan comprando y en qué etapa se pierden las oportunidades.", "las etapas de tu embudo y tu tasa de conversión con línea base"],
+  ["Fidelización, retención y venta cruzada", "Fidelización", "¿Tus clientes compran una vez y no vuelven?",
+    "Diseñamos acciones para que tus clientes vuelvan, compren más seguido y conozcan más de tu portafolio.", "un plan de fidelización y una estrategia de venta cruzada"],
+  ["Expansión a nuevos mercados", "Nuevos mercados", "¿Quieres vender en otras ciudades o a otro tipo de cliente?",
+    "Te acompañamos a priorizar zonas o segmentos nuevos y a preparar la entrada.", "los mercados priorizados y un plan de entrada"],
+  ["Indicadores y tableros comerciales", "Indicadores de ventas", "¿Decides las ventas por intuición y no con datos?",
+    "Armamos un tablero sencillo para decidir cada semana con datos de ventas, clientes y conversión.", "las fichas de tus indicadores y un tablero de seguimiento"],
 ];
-export const PRODUCTIVIDAD = [
-  "Roles y estándares de desempeño",
-  "Análisis de cargas laborales",
-  "Polivalencia",
-  "Estructura organizacional y liderazgo",
-  "Compensación e incentivos",
-  "Monitoreo y evaluación del desempeño",
+export const SERVICIOS_PRODUCTIVIDAD = [
+  ["Roles y estándares de desempeño", "Roles y estándares", "¿No está claro qué le toca a cada quien ni cómo se mide?",
+    "Definimos responsabilidades y estándares por cargo, y entrenamos a las personas para cumplirlos.", "funciones y estándares por cargo, con entrenamiento aplicado"],
+  ["Análisis de cargas laborales", "Cargas de trabajo", "¿Unos trabajan de más y otros de menos?",
+    "Medimos cómo se reparte el trabajo y cuánto tiempo se va en tareas que no son del cargo.", "un mapa de cargas por cargo y la medición del tiempo que no aporta"],
+  ["Polivalencia", "Polivalencia", "¿Si alguien falta, la operación se detiene?",
+    "Preparamos a las personas para cubrir más de una función, para que la operación no dependa de una sola.", "una matriz de polivalencia y un plan de entrenamiento cruzado"],
+  ["Estructura organizacional y liderazgo", "Estructura y liderazgo", "¿No está claro quién decide y a quién se reporta?",
+    "Precisamos quién responde por qué y a quién reporta, con rutinas de liderazgo concretas.", "una estructura clara y rutinas de seguimiento para los líderes"],
+  ["Compensación e incentivos", "Incentivos", "¿Pagas bonos que no se notan en los resultados?",
+    "Diseñamos incentivos ligados a resultados medibles y acordes con la realidad de tu empresa.", "un esquema de incentivos con metas asociadas"],
+  ["Monitoreo y evaluación del desempeño", "Evaluación de desempeño", "¿No sabes cuánto rinde cada persona del equipo?",
+    "Hacemos seguimiento periódico con indicadores y retroalimentación a cada persona.", "la línea base de productividad laboral y una evaluación con retroalimentación"],
 ];
-// Banca: [grupo, nombre (máx. 24 caracteres para la lista), descripción]. Sin tasas: las confirma el banco.
-export const BANCA = [
-  ["Empresas", "Cupo de tesorería", "Liquidez de corto plazo para la operación de la empresa, con plazo de hasta 12 meses."],
-  ["Empresas", "Crédito para vehículos", "Financiación para la compra de vehículo de uso particular."],
-  ["Empresas", "Compra de cartera", "Traslado de obligaciones de otras entidades para organizarlas en un solo crédito."],
-  ["Vivienda", "Vivienda VIS", "Crédito hipotecario para vivienda de interés social."],
-  ["Vivienda", "Vivienda No VIS", "Crédito hipotecario para vivienda que no es de interés social."],
-  ["Vivienda", "Remodelación", "Financiación para mejorar o ampliar la vivienda."],
-  ["Personas", "Tarjetas de crédito", "Medio de pago para compras y gastos personales."],
-  ["Personas", "Libre destinación", "Crédito personal para el destino que elijas."],
-  ["Personas", "Libranza compra deudas", "Crédito con descuento por nómina para unificar obligaciones."],
-  ["Personas", "Libranza libre inversión", "Crédito con descuento por nómina para el proyecto que definas."],
-];
+export const COMERCIAL = SERVICIOS_COMERCIAL.map((s) => s[0]);
+export const PRODUCTIVIDAD = SERVICIOS_PRODUCTIVIDAD.map((s) => s[0]);
 
-function bancaMenu() {
-  const grupos = [...new Set(BANCA.map((b) => b[0]))];
+function serviciosLista(tipo) {
+  const com = tipo === "c";
+  const lista = com ? SERVICIOS_COMERCIAL : SERVICIOS_PRODUCTIVIDAD;
   return {
     type: "list",
-    header: { type: "text", text: "Banca comercial" },
-    body: { text: "Productos del *Banco Agrario de Colombia* para empresas y personas.\n\n¿Cuál te interesa?" },
-    footer: { text: "Sujeto a estudio y aprobación del banco" },
+    header: { type: "text", text: com ? "Vender más" : "Producir mejor" },
+    body: {
+      text: com
+        ? "Trabajamos sobre lo que mueve tus ventas. Primero medimos cómo estás y después ejecutamos, para que sepas qué funcionó.\n\n¿Cuál de estas situaciones se parece a la tuya?"
+        : "Tener a la gente ocupada no siempre significa ser productivo. La idea es producir mejor con el equipo que ya tienes.\n\n¿Cuál de estas situaciones se parece a la tuya?",
+    },
+    footer: { text: "Dentro de Fábricas o como asesoría particular" },
     action: {
-      button: "Ver productos",
-      sections: grupos.map((g) => ({
-        title: g,
-        rows: BANCA.map((b, i) => [b, i]).filter(([b]) => b[0] === g)
-          .map(([b, i]) => ({ id: `b${i}`, title: b[1], description: b[2].slice(0, 72) })),
-      })),
+      button: "Ver servicios",
+      sections: [{ title: com ? "Gestión comercial" : "Productividad laboral",
+        rows: lista.map(([, t, d], i) => ({ id: `${tipo}${i}`, title: t, description: d })) }],
+    },
+  };
+}
+
+function servicioDetalle(tipo, i) {
+  const [nombre, , necesidad, que, queda] = (tipo === "c" ? SERVICIOS_COMERCIAL : SERVICIOS_PRODUCTIVIDAD)[i];
+  return (
+    `*${nombre}*\n\n${necesidad}\n\n${que}\n\nTe queda: ${queda}.\n\n` +
+    "Se puede hacer dentro de Fábricas de Productividad, con buena parte del costo cubierto por el programa, o como asesoría particular. En los dos casos medimos antes y después.\n\n" +
+    "El siguiente paso es una cita de diagnóstico sin costo: sábados presencial o videollamada de lunes a sábado."
+  );
+}
+
+// Banca: [grupo, nombre (≤24), necesidad (≤72), detalle].
+// Información comercial general autorizada por David (hoja técnica Pyme del Banco Agrario, vigente desde 04/08/2025);
+// sin códigos internos ni perfiles de riesgo. Todo sujeto a estudio y aprobación del banco.
+export const TASA_PYME = "Tasa según el perfil del cliente, desde IBR + 4,9 % E.A.";
+export const HORARIO_BANCO = "Atención en el banco: lunes a viernes, de 7:00 a. m. a 12:00 m. y de 2:00 p. m. a 5:00 p. m.";
+export const NOTA_BANCO = "_Aplican términos y condiciones del Banco Agrario de Colombia. Todo crédito está sujeto a estudio y aprobación del banco; tasas, montos y plazos se confirman según el perfil del cliente._";
+// Nota exigida por el manual de imagen de iNNpulsa (programa propio, aliado «operado por»).
+export const NOTA_FPS = "_Fábricas de Productividad y Sostenibilidad es un programa del Ministerio de Comercio, Industria y Turismo e iNNpulsa Colombia, operado en Antioquia por la Cámara de Comercio de Medellín para Antioquia._";
+export const BANCA = [
+  ["Empresas", "Cupo de tesorería", "¿Necesitas liquidez rápida para la operación? Hasta 12 meses.",
+    "Cupo para capital de trabajo de corto plazo.\n• Para: personas naturales y empresas de todos los sectores.\n• Monto: según capacidad de endeudamiento.\n• Plazo: hasta 12 meses.\n• Pagos: hasta semestrales. La renovación se pide antes del vencimiento."],
+  ["Empresas", "Crédito para vehículos", "¿Quieres carro o moto? Nuevo o usado de hasta 5 años.",
+    "Financia carros nuevos (gasolina, híbridos o eléctricos), carros usados de hasta 5 años y motos nuevas. No aplica para servicio público ni comercial.\n• Para: personas naturales de 22 a 70 años; independientes con mínimo 24 meses en su actividad.\n• Ingreso mínimo: 1 SMMLV para moto y 2 SMMLV para carro.\n• Monto: desde 2 SMMLV; automóvil hasta 250 SMMLV, camioneta o campero hasta 400 SMMLV, moto hasta 80 SMMLV.\n• Plazo: carro nuevo 12 a 84 meses, carro usado 12 a 60 meses, moto 12 a 72 meses.\n• Financiación de hasta el 100 % del vehículo según el perfil.\n• Garantía: prenda sobre el vehículo. Pagos mensuales."],
+  ["Empresas", "Compra de cartera", "¿Pagas varias deudas en otros bancos? Únelas en una sola.",
+    "Compra obligaciones que tengas con bancos vigilados por la Superintendencia Financiera o cooperativas vigiladas por la Supersolidaria.\n• Para: personas naturales y empresas de todos los sectores.\n• Monto: hasta el 100 % de los saldos, según capacidad de endeudamiento.\n• Plazo y periodo de gracia: según tu flujo de caja.\n• Requisito clave: obligaciones al día y con buen comportamiento de pago."],
+  ["Vivienda", "Vivienda VIS", "¿Vas a comprar vivienda de interés social?", ""],
+  ["Vivienda", "Vivienda No VIS", "¿Vas a comprar vivienda que no es de interés social?", ""],
+  ["Vivienda", "Remodelación", "¿Quieres mejorar o ampliar tu casa?", ""],
+  ["Personas", "Tarjetas de crédito", "Para tus compras y gastos personales.", ""],
+  ["Personas", "Libre destinación", "Un crédito personal para lo que decidas.", ""],
+  ["Personas", "Libranza compra deudas", "Une tus deudas con descuento por nómina.", ""],
+  ["Personas", "Libranza libre inversión", "Crédito con descuento por nómina para tu proyecto.", ""],
+  ["Empresas", "Capital de trabajo", "¿Necesitas comprar inventario, insumos o materia prima?",
+    "Financia materia prima, insumos, inventarios y demás gastos de operación y funcionamiento.\n• Para: personas naturales y empresas de todos los sectores.\n• Monto: hasta el 100 % de la necesidad, según capacidad de endeudamiento.\n• Plazo: hasta 36 meses.\n• Pagos: mensuales, trimestrales o semestrales."],
+  ["Empresas", "Inversión", "¿Vas a comprar maquinaria, un local o adecuar tu negocio?",
+    "Financia maquinaria y vehículos nuevos o usados, bodegas, locales, adecuación de instalaciones y otras inversiones para producir, comercializar o crecer.\n• Para: personas naturales y empresas de todos los sectores.\n• Monto: según estudio de crédito y capacidad de endeudamiento.\n• Plazo y periodo de gracia: según tu flujo de caja.\n• Pagos: mensuales, trimestrales o semestrales."],
+  ["Empresas", "Crédito verde", "¿Tu proyecto cuida el medio ambiente? Tiene línea propia.",
+    "Financia proyectos de inversión que cuidan el medio ambiente o ayudan a mitigar y adaptarse al cambio climático (por ejemplo, reconversión o proyectos con certificación ambiental), según los criterios de crédito verde del banco.\n• Para: personas naturales y empresas de todos los sectores.\n• Monto: según estudio de crédito.\n• Plazo y periodo de gracia: según tu flujo de caja."],
+  ["Empresas", "Compra cartera agro", "¿Tienes deudas del campo en otras entidades? Hasta 144 meses.",
+    "Compra obligaciones que financiaron actividades agropecuarias en otros bancos o cooperativas.\n• Para: personas naturales y empresas.\n• Monto: hasta el 100 % de los saldos, según capacidad de endeudamiento.\n• Plazo: hasta 144 meses, ajustado a los ciclos de tu actividad.\n• Pagos: hasta semestrales, según tus cosechas o flujo de caja."],
+  ["Empresas", "Cupo virtual", "Un cupo rotativo para el día a día del negocio, hasta 24 meses.",
+    "Cupo de crédito para atender necesidades de capital de trabajo.\n• Para: personas naturales con establecimiento de comercio y empresas.\n• Monto: según capacidad de endeudamiento.\n• Plazo: hasta 24 meses.\n• Pagos: mensuales o trimestrales."],
+  ["Empresas", "Cupo de cesantías", "¿Se acerca el pago de cesantías de tus empleados?",
+    "Cupo destinado exclusivamente al pago de cesantías en cualquier fondo de Colombia.\n• Para: empresas con más de 2 años e ingresos superiores a $5.000 millones en el último balance.\n• Plazo: hasta 12 meses, con pagos mensuales.\n• Desembolsos en enero y febrero."],
+  ["Empresas", "Sobregiro", "Respaldo para pagar cheques por encima del saldo en la cuenta.",
+    "Cupo para pagar cheques por un valor superior al saldo de la cuenta corriente.\n• Para: personas naturales y empresas.\n• Monto: desde 2 SMMLV, según capacidad de pago.\n• Plazo de uso: hasta 30 días; vigencia del cupo hasta 1 año."],
+];
+
+// Grupos que se muestran como listas. Pyme va primero y en el orden en que más se consulta.
+export const BANCA_GRUPOS = [
+  ["Créditos Pyme", ["Capital de trabajo", "Inversión", "Cupo de tesorería", "Cupo virtual", "Compra de cartera", "Compra cartera agro", "Crédito verde", "Cupo de cesantías", "Sobregiro", "Crédito para vehículos"]],
+  ["Vivienda y personas", ["Vivienda VIS", "Vivienda No VIS", "Remodelación", "Libre destinación", "Libranza libre inversión", "Libranza compra deudas", "Tarjetas de crédito"]],
+];
+const bancaIdx = (nombre) => BANCA.findIndex((b) => b[1] === nombre);
+const grupoDe = (i) => BANCA_GRUPOS.findIndex(([, ns]) => ns.includes(BANCA[i][1]));
+
+function bancaMenu() {
+  return {
+    type: "button",
+    body: { text: "*Banco Agrario de Colombia*\n\nTe cuento las condiciones de cada crédito y qué documentos necesitas para empezar.\n\n" + HORARIO_BANCO + "\n\n¿Para qué es el crédito?" },
+    footer: { text: "Aplican términos y condiciones del banco" },
+    action: { buttons: [
+      { type: "reply", reply: { id: "bg0", title: "Para mi negocio" } },
+      { type: "reply", reply: { id: "bg1", title: "Vivienda o personal" } },
+      { type: "reply", reply: { id: "menu", title: "Ver opciones" } },
+    ] },
+  };
+}
+
+function bancaGrupo(g) {
+  const [titulo, nombres] = BANCA_GRUPOS[g];
+  return {
+    type: "list",
+    header: { type: "text", text: titulo },
+    body: { text: g === 0
+      ? "Créditos del Banco Agrario para negocios y empresas de todos los sectores, desde los que venden $50 millones al año.\n\n" + TASA_PYME + "\n\n¿Qué necesitas financiar?"
+      : "Créditos del Banco Agrario para tu casa y tus proyectos personales.\n\n¿Cuál te interesa?" },
+    footer: { text: "Aplican términos y condiciones del banco" },
+    action: {
+      button: "Ver créditos",
+      sections: [{ title: titulo, rows: nombres.map((n) => {
+        const i = bancaIdx(n);
+        return { id: `b${i}`, title: BANCA[i][1], description: BANCA[i][2] };
+      }) }],
     },
   };
 }
 
 function bancaProducto(i) {
-  const [grupo, nombre, desc] = BANCA[i];
+  const [grupo, nombre, desc, detalle] = BANCA[i];
+  const tasa = grupo === "Empresas" && nombre !== "Crédito para vehículos" ? "\n• " + TASA_PYME : "";
   return (
-    `*${nombre}* · ${grupo}\n\n${desc}\n\n` +
-    "Para orientarte bien, envíame en un solo mensaje:\n" +
-    "• Nombre completo y ciudad\n" +
-    "• Si es para empresa o persona natural, y tu actividad\n" +
-    "• Monto aproximado que necesitas\n\n" +
-    "David revisa tu caso y te responde personalmente con los requisitos vigentes.\n\n" +
-    "_Todo crédito está sujeto a estudio y aprobación del Banco Agrario. Tasas, plazos y requisitos se confirman directamente con el banco._"
+    `*${nombre}* · Banco Agrario\n\n${detalle || desc}${tasa}\n\n` +
+    bancaDocumentos(i) + "\n\n" +
+    HORARIO_BANCO + "\n\n" + NOTA_BANCO
   );
+}
+
+// Documentos para crédito de empresas: lista dada por David (2026-12-02).
+export const DOCS_EMPRESA = [
+  "Declaración de renta 2025 y 2024",
+  "Estados financieros a diciembre de 2025 y 2024, y a septiembre de 2026",
+  "Declaraciones de IVA de 2026 y de 2025",
+  "Certificado de Cámara de Comercio",
+  "Composición accionaria",
+  "Declaración de renta 2025 y 2024 de los socios, con sus anexos (los socios firman como deudores solidarios)",
+];
+
+function bancaDocumentos(i) {
+  const [grupo, nombre] = BANCA[i];
+  const empresa = grupo === "Empresas" && nombre !== "Crédito para vehículos";
+  const link = davidLink(`Hola David, vengo del asistente. Te envío los documentos para ${nombre}.`);
+  const lista = empresa
+    ? "Para empresas, el banco pide:\n" + DOCS_EMPRESA.map((d) => "• " + d).join("\n") + "\n\n" +
+      "Si eres persona natural con negocio, envía tu declaración de renta, los soportes de tus ingresos y el registro de Cámara de Comercio; David te confirma si falta algo.\n\n"
+    : "Para empezar, ten listos:\n• Foto de tu documento de identidad, por ambos lados\n• Soportes de tus ingresos\n• El monto que necesitas y para qué\n\nDavid revisa tu caso y te confirma si el banco pide algo más.\n\n";
+  return "*Documentos para iniciar el estudio*\n" + lista +
+    (link ? "Cuando los tengas, envíaselos a David por WhatsApp aquí (el mensaje ya va escrito):\n" + link : "Envíalos por este chat y David los revisa.");
 }
 
 const davidLink = (msg) => process.env.DAVID_WA
   ? "https://wa.me/" + process.env.DAVID_WA + "?text=" + encodeURIComponent(msg)
   : "";
 
+// «Tengo una duda»: después de leer la información, el cliente pasa a David con el tema ya escrito.
+function dudaTexto(tema) {
+  const link = davidLink(`Hola David, vengo del asistente. Tengo una duda sobre ${tema}.`);
+  return link
+    ? `Claro. Escríbele a David y él te resuelve la duda sobre ${tema} personalmente (el mensaje ya va escrito):\n\n${link}\n\nSi quieres seguir viendo opciones, escribe *menú*.`
+    : `Claro. Le avisé a David y te responde personalmente por este chat sobre ${tema}.`;
+}
+const temaDuda = (id) => {
+  const k = id.slice(1);
+  if (k === "f") return "Fábricas de Productividad";
+  if (/^b\d{1,2}$/.test(k) && BANCA[+k.slice(1)]) return BANCA[+k.slice(1)][1] + " del Banco Agrario";
+  if (/^c\d$/.test(k) && SERVICIOS_COMERCIAL[+k[1]]) return SERVICIOS_COMERCIAL[+k[1]][0];
+  if (/^p\d$/.test(k) && SERVICIOS_PRODUCTIVIDAD[+k[1]]) return SERVICIOS_PRODUCTIVIDAD[+k[1]][0];
+  return null;
+};
+const dudaBtn = (k) => ({ id: "q" + k, title: "Tengo una duda" });
+
 const RESPUESTAS = {
   fabricas: {
     text:
-      "*Fábricas de Productividad y Sostenibilidad*\n\n" +
-      "Es un programa de iNNpulsa Colombia con las cámaras de comercio. En Antioquia lo opera la Cámara de Comercio de Medellín para Antioquia.\n\n" +
-      "• Hasta *60 horas* de consultoría en tu empresa.\n" +
-      "• Meta: mejorar al menos *8 %* un indicador clave.\n" +
-      "• Tu empresa aporta solo una parte (contrapartida máxima por 60 h): micro 10 % ($1.410.000), pequeña 20 % ($2.820.000), mediana 30 % ($4.230.000).\n\n" +
-      "Requisitos básicos: manufactura, agroindustria o servicios; mínimo 2 años de constituida y 4 personas vinculadas; matrícula mercantil activa.\n\n" +
-      "Soy extensionista habilitado en *Gestión Comercial* y *Productividad Laboral*. Más información: " + SITE + "/fabricas-de-productividad/\n\n" +
-      "_Las condiciones las define el programa y pueden cambiar; te confirmo las vigentes antes de inscribirte. La elección del extensionista es libre y la hace tu empresa._",
-    buttons: [DX_BTN, AG_BTN, MENU_BTN],
+      "*Fábricas de Productividad*\n\n" +
+      "Es un programa para que tu empresa venda más o produzca mejor con acompañamiento experto: hasta *60 horas* de trabajo dentro de la empresa, con la meta de mejorar al menos un 8 % un indicador.\n\n" +
+      "La empresa pone solo una parte: $1.410.000 si es micro, $2.820.000 si es pequeña y $4.230.000 si es mediana. El resto lo cubre el programa.\n\n" +
+      "David acompaña las líneas de *Gestión Comercial* y *Productividad Laboral*.\n\n" +
+      NOTA_FPS,
+    buttons: [{ id: "fpsreq", title: "¿Mi empresa aplica?" }, dudaBtn("f"), MENU_BTN],
   },
-  comercial: {
+  fpsreq: {
     text:
-      "*Gestión comercial*\n\n" +
-      "Siete servicios sobre lo que mueve tus ingresos:\n" +
-      COMERCIAL.map((x, i) => `${i + 1}. ${x}`).join("\n") + "\n\n" +
-      "Primero medimos la línea base y después ejecutamos. Así sabes qué funcionó.\n\n" +
-      "Portafolio completo: " + SITE + "/catalogo/#comercial\n" +
-      "Prueba gratis: " + T("tasa-conversion-clientes"),
-    buttons: [DX_BTN, AG_BTN, MENU_BTN],
-  },
-  productividad: {
-    text:
-      "*Productividad laboral*\n\n" +
-      "Tener a la gente ocupada no significa ser productivo. Seis servicios:\n" +
-      PRODUCTIVIDAD.map((x, i) => `${i + 1}. ${x}`).join("\n") + "\n\n" +
-      "El objetivo es producir mejor con los recursos que ya tienes.\n\n" +
-      "Portafolio completo: " + SITE + "/catalogo/#productividad\n" +
-      "Prueba gratis: " + T("productividad-laboral-pl"),
-    buttons: [DX_BTN, AG_BTN, MENU_BTN],
+      "*¿Tu empresa aplica?*\n\n" +
+      "Revisa que cumpla esto:\n" +
+      "• Es de manufactura, agroindustria (no agricultura) o servicios\n" +
+      "• Tiene 2 años o más de constituida y operando\n" +
+      "• Tiene 4 personas o más vinculadas\n" +
+      "• La matrícula mercantil está al día\n" +
+      "• No ha participado 3 veces en el programa\n\n" +
+      "*Cómo entrar:* la empresa se inscribe en línea y hace un autodiagnóstico (debe sacar 49,5 o más). La Cámara de Comercio le asigna un gestor y la empresa elige su extensionista de la Base Nacional.\n\n" +
+      "Inscripción: https://www.innpulsacolombia.com/portfolio/fabricas-de-productividad/\n" +
+      "Más detalle: " + SITE + "/fabricas-de-productividad/\n\n" +
+      "_Según los Términos V19.1 (nov. 2026); pueden cambiar._",
+    buttons: [DX_BTN, dudaBtn("f"), MENU_BTN],
   },
   tools: {
     text:
       "*Herramientas gratuitas*\n" +
-      "Se calculan en tu navegador; no piden registro.\n\n" +
-      "*Gestión comercial*\n" +
+      "Funcionan en tu navegador y no piden registro.\n\n" +
+      "*Para tus ventas*\n" +
       "• Ventas y cumplimiento: " + T("ventas") + "\n" +
       "• Tasa de conversión: " + T("tasa-conversion-clientes") + "\n" +
       "• Ticket promedio de compra: " + T("ticket-promedio-compra") + "\n" +
       "• Clientes activos: " + T("clientes-activos") + "\n" +
       "• Clientes rentables: " + T("clientes-rentables") + "\n" +
-      "• Valor vitalicio del cliente: " + T("valor-vitalicio-cliente") + "\n\n" +
-      "*Productividad laboral*\n" +
-      "• Productividad laboral (PL): " + T("productividad-laboral-pl") + "\n" +
-      "• Costo de actividades que no aportan (CANAC): " + T("canac-costo-actividades") + "\n" +
-      "• PANAC: " + T("panac") + "\n\n" +
-      "Todas: " + SITE + "/finanzas/\n\n" +
-      "Si quieres, te ayudo a interpretar el resultado.",
-    buttons: [DAVID_BTN, AG_BTN, MENU_BTN],
+      "• Valor de un cliente en el tiempo: " + T("valor-vitalicio-cliente") + "\n\n" +
+      "*Para tu equipo*\n" +
+      "• Productividad laboral: " + T("productividad-laboral-pl") + "\n" +
+      "• Costo de las tareas que no aportan: " + T("canac-costo-actividades") + "\n" +
+      "• Proporción de tareas que no aportan: " + T("panac") + "\n\n" +
+      "Todas: " + SITE + "/finanzas/",
+    buttons: [DX_BTN, AG_BTN, MENU_BTN],
   },
   resultado: {
     text:
       "Con gusto revisamos tu resultado.\n\n" +
-      "Envíame en un mensaje el valor que obtuviste, el período que mediste y qué decisión quieres tomar con él. David lo revisa y te responde por este chat.\n\n" +
-      "_Una calculadora da una referencia; para decidir hay que validar la fuente de los datos y el período._",
+      "Escríbeme en un mensaje el valor que te dio, el periodo que mediste y qué decisión quieres tomar. David lo revisa y te responde.\n\n" +
+      "_Una calculadora da una referencia; para decidir hay que validar los datos y el periodo._",
     buttons: [AG_BTN, MENU_BTN],
     notify: "quiere revisar el resultado de una herramienta",
   },
   charlas: {
     text:
       "*Conferencias y talleres*\n\n" +
-      "Temas: estrategia comercial, productividad laboral, liderazgo, indicadores de gestión e inteligencia artificial aplicada a las empresas.\n\n" +
-      "Cuéntame en un mensaje: entidad, tema, fecha tentativa, ciudad y número de asistentes, y David te envía la propuesta.",
-    buttons: [DAVID_BTN, MENU_BTN],
+      "Temas: estrategia comercial, productividad laboral, liderazgo, indicadores de gestión e inteligencia artificial para empresas.\n\n" +
+      "Escríbeme en un mensaje la entidad, el tema, la fecha tentativa, la ciudad y cuántas personas asisten, y David te envía la propuesta.",
+    buttons: [MENU_BTN],
   },
   redes: {
     text:
@@ -217,18 +338,18 @@ const RESPUESTAS = {
       "• LinkedIn: https://www.linkedin.com/in/david-alejandro-arteaga-taborda-59115a249/\n" +
       "• YouTube: https://www.youtube.com/@davidarteaga.c0\n" +
       "• TikTok: https://www.tiktok.com/@davidarteaga.c0\n" +
-      "• Web: " + SITE + "\n\n" +
-      "Ventas, productividad, gerencia e inteligencia artificial aplicada a las empresas.",
+      "• Facebook: https://www.facebook.com/profile.php?id=100064332162647\n" +
+      "• Portafolio: " + SITE + "/catalogo/\n\n" +
+      "Todo en un solo lugar: " + SITE + "/enlaces/",
     buttons: [DX_BTN, MENU_BTN],
   },
   david: {
     // Si DAVID_WA está configurado (número personal de David), la conversación humana pasa a ese chat.
     text: process.env.DAVID_WA
-      ? "Con gusto. David atiende personalmente en su WhatsApp:\n\n" +
-        "https://wa.me/" + process.env.DAVID_WA + "?text=" + encodeURIComponent("Hola David, vengo del asistente y quiero conversar contigo.") +
-        "\n\nYa le avisé que vas a escribirle. Si prefieres volver a las opciones automáticas, escribe *menú*."
-      : "Listo. Le avisé a David y te responderá personalmente por este chat.\n\n" +
-        "Mientras tanto, cuéntame en un mensaje cómo te puedo ayudar para que llegue con todo el contexto. Si quieres volver a las opciones automáticas, escribe *menú*.",
+      ? "Claro. David te atiende personalmente en su WhatsApp (el mensaje ya va escrito):\n\n" +
+        "https://wa.me/" + process.env.DAVID_WA + "?text=" + encodeURIComponent("Hola David, vengo del asistente y tengo una consulta.") +
+        "\n\nSi quieres seguir viendo opciones, escribe *menú*."
+      : "Listo. Le avisé a David y te responde personalmente por este chat.\n\nCuéntame en un mensaje qué necesitas para que llegue con todo el contexto.",
     buttons: [MENU_BTN],
     notify: "pidió hablar con David",
     pause: true,
@@ -238,19 +359,19 @@ const RESPUESTAS = {
 // ---------- Diagnóstico rápido (sin base de datos: las respuestas viajan en el id del botón) ----------
 // Cada pregunta: opciones con [título, puntos de brecha]. 0 = práctica instalada, 2 = brecha.
 export const DX = [
-  { key: "sector", q: "1/7 · ¿A qué se dedica tu empresa?",
+  { key: "sector", q: "¿A qué se dedica tu empresa?",
     opts: [["Manufactura", 0], ["Agroindustria", 0], ["Servicios", 0], ["Comercio", 0], ["Otra actividad", 0]] },
-  { key: "tamano", q: "2/7 · ¿Cuántas personas trabajan en la empresa (con cualquier tipo de contrato)?",
+  { key: "tamano", q: "¿Cuántas personas trabajan en la empresa (con cualquier tipo de contrato)?",
     opts: [["1 a 3", 0], ["4 a 10", 0], ["11 a 50", 0], ["51 a 200", 0], ["Más de 200", 0]] },
-  { key: "v1", area: "ventas", q: "3/7 · ¿Revisas cada mes las ventas por cliente o por producto?",
+  { key: "v1", area: "ventas", q: "¿Revisas cada mes las ventas por cliente o por producto?",
     opts: [["Sí, con datos", 0], ["A veces", 1], ["No", 2]] },
-  { key: "v2", area: "ventas", q: "4/7 · ¿Sabes cuántas cotizaciones o contactos terminan en venta?",
+  { key: "v2", area: "ventas", q: "¿Sabes cuántas cotizaciones o contactos terminan en venta?",
     opts: [["Sí, lo mido", 0], ["Aproximado", 1], ["No", 2]] },
-  { key: "p1", area: "productividad", q: "5/7 · ¿Mides cuánto produce o vende cada trabajador?",
+  { key: "p1", area: "productividad", q: "¿Mides cuánto produce o vende cada trabajador?",
     opts: [["Sí, cada mes", 0], ["Parcialmente", 1], ["No", 2]] },
-  { key: "p2", area: "productividad", q: "6/7 · ¿Los procesos clave están definidos y el equipo tiene metas medibles?",
+  { key: "p2", area: "productividad", q: "¿Los procesos clave están definidos y el equipo tiene metas medibles?",
     opts: [["Sí", 0], ["En parte", 1], ["No", 2]] },
-  { key: "reto", q: "7/7 · ¿Cuál es el reto que más te preocupa hoy?",
+  { key: "reto", q: "¿Cuál es el reto que más te preocupa hoy?",
     opts: [["Vender más", 0], ["Mejorar el margen", 0], ["Recuperar cartera", 0], ["Equipo rinde poco", 0], ["Procesos lentos", 0], ["Decidir con datos", 0]] },
 ];
 
@@ -316,14 +437,14 @@ export const AGENDA = [
   ["Sábado Medellín", "Presencial, sábado entre 6 a. m. y 6 p. m. en Medellín"],
   ["Sábado Caucasia", "Presencial, sábado entre 6 a. m. y 6 p. m. en Caucasia"],
   ["Sábado otro municipio", "Presencial, sábado, en otro municipio de Antioquia"],
-  ["Videollamada 2 h", "Videollamada de 2 horas, cualquier día de la semana"],
+  ["Videollamada 2 h", "Videollamada de 2 horas, lunes a sábado hasta 8 p. m."],
 ];
 const FRANJAS = ["Mañana", "Tarde", "Me da igual"];
 
 function agendaMenu() {
   return {
     type: "list",
-    body: { text: "*Agendar sesión*\n\nAtiendo los sábados de 6 a. m. a 6 p. m. de forma presencial, y por videollamada de 2 horas cualquier día de la semana, para que tu operación no se detenga.\n\n¿Qué modalidad prefieres?" },
+    body: { text: "*Agendar sesión*\n\nAtiendo los sábados de 6 a. m. a 6 p. m. de forma presencial, y por videollamada de 2 horas de lunes a sábado, con cita hasta las 8 p. m., para que tu operación no se detenga.\n\n¿Qué modalidad prefieres?" },
     action: {
       button: "Elegir modalidad",
       sections: [{ title: "Modalidad", rows: AGENDA.map(([t, d], i) => ({ id: `ag${i}`, title: t, description: d })) }],
@@ -464,12 +585,14 @@ function rutaPortafolio(text) {
   const banca = BANCA.findIndex(([, n]) => t.startsWith(sinNombre(n)) || t.includes(sinNombre(n)));
   if (/banco agrario/.test(t) && banca >= 0) return `b${banca}`;
   if (/banco agrario/.test(t)) {
-    if (/obligaciones/.test(t)) return "b8";
-    if (/libranza/.test(t)) return "b9";
+    if (/obligaciones/.test(t)) return `b${BANCA.findIndex((b) => b[1] === "Libranza compra deudas")}`;
+    if (/libranza/.test(t)) return `b${BANCA.findIndex((b) => b[1] === "Libranza libre inversión")}`;
     return "banca";
   }
-  if (COMERCIAL.some((n) => t.startsWith(norm(n)))) return "comercial";
-  if (PRODUCTIVIDAD.some((n) => t.startsWith(norm(n)))) return "productividad";
+  const c = COMERCIAL.findIndex((n) => t.startsWith(norm(n)));
+  if (c >= 0) return `c${c}`;
+  const pr = PRODUCTIVIDAD.findIndex((n) => t.startsWith(norm(n)));
+  if (pr >= 0) return `p${pr}`;
   return null;
 }
 
@@ -479,6 +602,10 @@ export function route(text) {
   if (p) return p;
   if (text.length < 80) {
     if (/^(men[uú]|inicio)$/i.test(text)) return "menu";
+    const t = norm(text);
+    const b = BANCA.findIndex(([, n]) => n.length > 8 && t.includes(norm(n)));
+    if (b >= 0) return `b${b}`;
+    if (/\bpyme|empresa.*credito|credito.*empresa/.test(t)) return "bg0";
     for (const [re, id] of RUTAS) if (re.test(text)) return id;
   }
   if (SALUDOS.test(text) && text.length < 40) return "saludo";
@@ -509,9 +636,27 @@ async function doAction(from, contact, id) {
   }
 
   if (id === "banca") return sendInteractive(from, bancaMenu());
-  if (/^b\d$/.test(id) && BANCA[+id[1]]) {
-    await sendButtons(from, bancaProducto(+id[1]), [DAVID_BTN, MENU_BTN]);
-    return notifyOwner(from, fullName, `consulta de banca: ${BANCA[+id[1]][1]}`);
+  if (/^bg\d$/.test(id) && BANCA_GRUPOS[+id[2]]) return sendInteractive(from, bancaGrupo(+id[2]));
+  if (/^b\d{1,2}$/.test(id) && BANCA[+id.slice(1)]) {
+    const i = +id.slice(1);
+    const g = grupoDe(i);
+    await sendButtons(from, bancaProducto(i),
+      [dudaBtn(`b${i}`), { id: `bg${g < 0 ? 0 : g}`, title: "Ver otros créditos" }, MENU_BTN]);
+    return notifyOwner(from, fullName, `consulta de banca: ${BANCA[i][1]}`);
+  }
+
+  if (id === "comercial") return sendInteractive(from, serviciosLista("c"));
+  if (id === "productividad") return sendInteractive(from, serviciosLista("p"));
+  if (/^[cp]\d$/.test(id) && (id[0] === "c" ? SERVICIOS_COMERCIAL : SERVICIOS_PRODUCTIVIDAD)[+id[1]]) {
+    await sendButtons(from, servicioDetalle(id[0], +id[1]), [AG_BTN, dudaBtn(id), MENU_BTN]);
+    return notifyOwner(from, fullName, `consulta de servicio: ${temaDuda("q" + id)}`);
+  }
+
+  if (/^q/.test(id) && temaDuda(id)) {
+    const tema = temaDuda(id);
+    await sendButtons(from, dudaTexto(tema), [MENU_BTN]);
+    await pause(from);
+    return notifyOwner(from, fullName, `tiene una duda sobre ${tema}`);
   }
 
   if (id === "ag") return sendInteractive(from, agendaMenu());
@@ -560,12 +705,15 @@ export async function handleMessage(msg, contact) {
   }
 
   if (ruta === "saludo") {
-    await sendText(from, `Hola${name ? ", " + name : ""}. ` + BIENVENIDA);
-    return sendMenu(from);
+    return sendInteractive(from, menu(name));
   }
   if (ruta === "solicitud") {
+    // Flujo pedido por David: primero el bot, después él en su WhatsApp (DAVID_WA) con el contexto prellenado.
+    const link = davidLink("Hola David, vengo del asistente. " + text.slice(0, 300));
     await sendButtons(from,
-      "Gracias. Recibí tu mensaje y David te responderá personalmente en este chat lo antes posible.",
+      link
+        ? "Gracias, recibí tus datos y ya le avisé a David. Para seguir con él, escríbele aquí (el mensaje ya va escrito):\n\n" + link
+        : "Gracias. Recibí tu mensaje y David te responderá personalmente en este chat lo antes posible.",
       [AG_BTN, MENU_BTN]);
     await pause(from);
     return notifyOwner(from, contact?.profile?.name, "dejó una solicitud", text);
@@ -575,7 +723,7 @@ export async function handleMessage(msg, contact) {
     const link = davidLink("Hola David, te envío un archivo que mandé al asistente.");
     await sendButtons(from,
       link
-        ? "Recibí tu mensaje. Los audios, fotos y documentos los revisa David personalmente; envíaselos a su WhatsApp:\n\n" + link
+        ? "Recibido. Los documentos, fotos y audios los revisa David personalmente. Envíaselos a su WhatsApp aquí:\n\n" + link
         : "Recibí tu archivo. David lo revisa personalmente y te responde por este chat.",
       [MENU_BTN]);
     await pause(from);
