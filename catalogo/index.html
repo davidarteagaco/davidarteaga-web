@@ -60,6 +60,8 @@ p{margin:0}
 .art img{display:block;width:100%;height:100%;object-fit:cover}
 .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(5,8,15,.55));pointer-events:none}
 @media (max-width:720px){.art{aspect-ratio:4/3}.art img{object-position:50% 30%}}
+.art.vid{aspect-ratio:9/16;max-width:420px;align-self:start}.art.vid::after{display:none}.art.vid video{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:720px){.art.vid{aspect-ratio:9/16;max-width:360px;margin:0 auto}}
 .num{font:500 12.5px var(--f-mono);letter-spacing:.14em;color:var(--blue2);text-transform:uppercase}
 .item h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:12px 0 8px}
 .move{font:400 italic clamp(20px,2vw,24px)/1.4 var(--f-display);color:#c9d6f5;margin-bottom:16px;padding-left:16px;border-left:1px solid #3a5bb0}
@@ -136,7 +138,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <section class="pieces wrap" aria-label="Portafolio">
 
  <article class="item" id="fabricas">
-  <div class="art"><img src="/media/catalogo/king.webp" width="800" height="1000" loading="lazy" alt="Pieza de ajedrez: el rey"></div>
+  <div class="art vid"><video data-auto src="/media/videos/asesoria-fabricas.mp4" poster="/media/videos/asesoria-fabricas.jpg" controls muted loop playsinline preload="none" width="1080" height="1920" aria-label="Video: asesoría y Fábricas de Productividad en 20 segundos"></video></div>
   <div>
    <span class="num">I · El rey · Programa</span>
    <h2>Fábricas de Productividad y Sostenibilidad</h2>
@@ -194,7 +196,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
  </article>
 
  <article class="item" id="banca">
-  <div class="art"><img src="/media/catalogo/bishop.webp" width="800" height="1000" loading="lazy" alt="Pieza de ajedrez: el alfil"></div>
+  <div class="art vid"><video data-auto src="/media/videos/credito-banco-agrario.mp4" poster="/media/videos/credito-banco-agrario.jpg" controls muted loop playsinline preload="none" width="1080" height="1920" aria-label="Video: créditos Banco Agrario en 20 segundos"></video></div>
   <div>
    <span class="num">IV · El alfil · 10 productos</span>
    <h2>Banca empresarial y personal</h2>
@@ -239,5 +241,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 </section>
 </main>
 <footer><div class="wrap"><span>David Arteaga® · Vender más y producir mejor. Método, estrategia y ejecución.</span><span><a href="/whatsapp">Asistente de WhatsApp</a> · <a href="/enlaces/">Redes y enlaces</a> · <a href="https://www.instagram.com/davidarteaga.co" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/in/david-alejandro-arteaga-taborda-59115a249/" rel="noopener">LinkedIn</a> · <a href="/politica-de-datos">Política de datos</a></span></div></footer>
+<script src="/movimiento.js" data-reveal=".hero .wrap > *, article.item, main > section.wrap" defer></script>
 </body>
 </html>
