@@ -249,7 +249,7 @@ run();
 // Puente al bot de WhatsApp: la persona llega con el nombre de la herramienta y el bot le pide el resultado.
 const cta=$('.cta'),h1=$('h1');
 if(cta&&h1){const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';
-  a.href='https://wa.me/573225347242?text='+encodeURIComponent('Quiero revisar mi resultado de '+h1.textContent.trim());
+  a.href='https://wa.me/573042614507?text='+encodeURIComponent('Quiero revisar mi resultado de '+h1.textContent.trim());
   a.textContent='Revisar mi resultado por WhatsApp';const g=document.createElement('div');g.style.cssText='display:flex;gap:10px;flex-wrap:wrap';
   const p=cta.querySelector(':scope>a.btn');g.append(a);if(p){p.before(g);g.append(p)}else cta.append(g)}
 })();
