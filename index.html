@@ -1053,6 +1053,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
 
 </style>
 <script type="importmap">{"imports":{"three":"/vendor/three-0.160.0.module.min.js"}}</script>
+<style>.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;gap:28px;margin-top:36px}.vgrid figure{margin:0}.vgrid video{width:100%;aspect-ratio:9/16;border-radius:18px;border:1px solid rgba(255,255,255,.12);display:block;box-shadow:0 30px 60px -28px rgba(0,0,0,.9)}.vgrid figcaption{margin-top:10px;font-size:14px;opacity:.8;text-align:center}@media (max-width:640px){.vgrid{grid-template-columns:minmax(0,300px)}}</style>
 </head>
 <body class="in-intro">
 
@@ -1155,6 +1156,16 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
   </section>
 
 
+  <section class="sec" id="videos" aria-labelledby="t-vid">
+   <div class="wrap">
+    <div class="room-label" data-r><i></i>En 20 segundos</div>
+    <h2 class="h-xl" id="t-vid" data-r>Dos caminos para crecer: asesoría para tu empresa y crédito para tus proyectos.</h2>
+    <div class="vgrid" data-r style="--d:2">
+     <figure><video data-auto src="/media/videos/asesoria-fabricas.mp4" poster="/media/videos/asesoria-fabricas.jpg" controls muted loop playsinline preload="none" width="1080" height="1920" aria-label="Video: asesoría y Fábricas de Productividad"></video><figcaption>Asesoría y Fábricas de Productividad · <a href="/fabricas-de-productividad/">Conocer el programa</a></figcaption></figure>
+     <figure><video data-auto src="/media/videos/credito-banco-agrario.mp4" poster="/media/videos/credito-banco-agrario.jpg" controls muted loop playsinline preload="none" width="1080" height="1920" aria-label="Video: créditos Banco Agrario"></video><figcaption>Créditos Banco Agrario · <a href="/catalogo/#banca">Ver las líneas</a></figcaption></figure>
+    </div>
+   </div>
+  </section>
   <section class="sec" id="reconocimiento" aria-labelledby="t-rec">
    <div class="wrap">
     <div class="sec-head">
@@ -2520,5 +2531,6 @@ function start(){
   });
 }
 </script>
+<script src="/movimiento.js" defer></script>
 </body>
 </html>

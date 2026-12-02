@@ -95,8 +95,8 @@ footer a{color:var(--blue2)}
 
 <h2>En 20 segundos</h2>
 <div class="vids">
- <figure><video src="/media/videos/credito-banco-agrario.mp4" poster="/media/videos/credito-banco-agrario.jpg" controls playsinline preload="none" width="1080" height="1920"></video><figcaption>Créditos Banco Agrario</figcaption></figure>
- <figure><video src="/media/videos/asesoria-fabricas.mp4" poster="/media/videos/asesoria-fabricas.jpg" controls playsinline preload="none" width="1080" height="1920"></video><figcaption>Asesoría y Fábricas</figcaption></figure>
+ <figure><video data-auto muted loop src="/media/videos/credito-banco-agrario.mp4" poster="/media/videos/credito-banco-agrario.jpg" controls playsinline preload="none" width="1080" height="1920"></video><figcaption>Créditos Banco Agrario</figcaption></figure>
+ <figure><video data-auto muted loop src="/media/videos/asesoria-fabricas.mp4" poster="/media/videos/asesoria-fabricas.jpg" controls playsinline preload="none" width="1080" height="1920"></video><figcaption>Asesoría y Fábricas</figcaption></figure>
 </div>
 <h2>Contenido</h2>
 <ul class="social">
@@ -125,5 +125,6 @@ footer a{color:var(--blue2)}
 (function(){try{var s=new URLSearchParams(location.search).get("utm_source");if(!s)return;s=s.replace(/[^a-z0-9_-]/gi,"").slice(0,20);
 var a=document.querySelector('[data-src="asistente"]');if(a)a.href="https://wa.me/573042614507?text="+encodeURIComponent("Hola, vengo de "+s);}catch(e){}})();
 </script>
+<script src="/movimiento.js" data-reveal=".list li, .vids figure, .hours" defer></script>
 </body>
 </html>
