@@ -150,6 +150,37 @@ export const BANCA_GRUPOS = [
   ["Pymes", ["Capital de trabajo", "Inversión", "Cupo de tesorería", "Cupo virtual", "Compra de cartera", "Compra cartera agro", "Crédito verde", "Cupo de cesantías", "Sobregiro"]],
   ["Personas naturales", ["Vivienda VIS", "Vivienda No VIS", "Remodelación", "Crédito para vehículos", "Libre destinación", "Libranza libre inversión", "Libranza compra deudas", "Tarjetas de crédito"]],
 ];
+// Docencia: asignaturas certificadas por el ITM (Facultad de Ciencias Económicas y Administrativas), ofrecidas como conferencia o taller.
+// [nombre, enfoque, descripción]. Mismo texto de la sección Docencia de la web.
+export const DOCENCIA = [
+  ["Conferencias y talleres", "Que tu equipo aplique lo que aprende", "Conferencias y talleres prácticos en ventas, productividad, liderazgo, indicadores e inteligencia artificial aplicada, para empresas, gremios y universidades."],
+  ["Matemáticas Financieras", "Decidir un crédito con números", "Comparar tasas, plazos y cuotas para saber cuánto te cuesta de verdad el dinero y qué financiación le conviene a tu empresa."],
+  ["Administración Financiera", "Flujo de caja y capital de trabajo", "Anticipar cuándo entra y sale el dinero, cuánto necesitas para operar y cómo evitar quedarte sin liquidez aunque vendas bien."],
+  ["Costos y Presupuestos", "Saber qué producto sí deja margen", "Costear por producto o servicio, fijar precios con criterio y construir un presupuesto comercial que se pueda cumplir."],
+  ["Riesgo de Crédito y Operacional", "Vender a crédito con control", "Definir a quién darle plazo, con qué cupo y cómo cobrar, y detectar las fallas de proceso que te cuestan dinero cada mes."],
+  ["Gerencia de Proyectos", "Planes que sí se ejecutan", "Convertir una idea de mejora en un plan con alcance, cronograma, responsables y entregables, y evaluar si una inversión vale la pena."],
+  ["Valoración de Empresas", "Cuánto vale tu negocio", "Entender qué decisiones aumentan el valor de tu empresa y preparar los números antes de buscar socios, crédito o inversión."],
+];
+
+// Los tres paquetes del catálogo, en este orden en la web, el bot y Meta.
+export const PAQUETES = [
+  { id: "consultoria", titulo: "Consultoría empresarial", boton: "💼 Consultoría" },
+  { id: "gerencia", titulo: "Gerencia bancaria", boton: "🏦 Gerencia bancaria" },
+  { id: "docencia", titulo: "Docencia", boton: "🎓 Docencia" },
+];
+const slugCat = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+// Secciones de cada paquete con los ids de producto del catálogo de Meta (catalogo/feed.csv).
+export function seccionesPaquete(id) {
+  if (id === "consultoria") return [
+    { title: "Fábricas de Productividad", ids: ["fps-comercial", "fps-productividad"] },
+    { title: "Gestión Comercial", ids: SERVICIOS_COMERCIAL.map((_, i) => `c0${i + 1}`) },
+    { title: "Productividad Laboral", ids: SERVICIOS_PRODUCTIVIDAD.map((_, i) => `p0${i + 1}`) },
+  ];
+  if (id === "gerencia") return BANCA_GRUPOS.map(([g, ns]) => ({ title: g, ids: ns.map((n) => `b-${slugCat(n)}`) }));
+  if (id === "docencia") return [{ title: "Docencia ITM", ids: DOCENCIA.map(([n]) => `doc-${slugCat(n)}`) }];
+  return [];
+}
+
 const bancaIdx = (nombre) => BANCA.findIndex((b) => b[1] === nombre);
 const grupoDe = (i) => BANCA_GRUPOS.findIndex(([, ns]) => ns.includes(BANCA[i][1]));
 
@@ -574,34 +605,51 @@ const sendMenu = (to) => sendInteractive(to, inicio());
 
 // Catálogo de Meta conectado al número del bot (WHATSAPP_CATALOG=1 cuando ya está conectado en WhatsApp Manager).
 // Sin catálogo conectado, envía el portafolio de la web.
+export const CATALOG_ID = () => process.env.WHATSAPP_CATALOG_ID || "899984173175409";
 export function catalogoMensaje(conectado = !!process.env.WHATSAPP_CATALOG) {
-  if (conectado) return {
-    type: "catalog_message",
-    body: { text: "🛍️ *Catálogo David Arteaga®*\n\nAquí tienes todos los productos y servicios: créditos del Banco Agrario, Fábricas de Productividad y asesoría en ventas y productividad.\n\nToca uno para ver el detalle y escríbeme si te interesa." },
-    footer: { text: "Aplican términos y condiciones" },
-    action: { name: "catalog_message", parameters: { thumbnail_product_retailer_id: "fps-comercial" } },
+  return {
+    type: "button",
+    header: { type: "image", image: { link: IMG("bienvenida") } },
+    body: { text: "🛍️ *Catálogo David Arteaga®*\n\nTres paquetes, para que encuentres rápido lo que necesitas:\n\n💼 *Consultoría empresarial:* Fábricas de Productividad, Gestión Comercial y Productividad Laboral.\n🏦 *Gerencia bancaria:* créditos del Banco Agrario para tu empresa o para ti.\n🎓 *Docencia:* conferencias y talleres de la Facultad de Ciencias Económicas y Administrativas del ITM.\n\n¿Cuál quieres ver?" + (conectado ? "" : "\n\nTambién en: " + SITE + "/catalogo/") },
+    action: { buttons: PAQUETES.map((p) => ({ type: "reply", reply: { id: `cat-${p.id}`, title: p.boton } })) },
   };
-  return null;
+}
+// Lista de productos de un paquete (mensaje de varios productos de Meta, hasta 30 productos en 10 secciones).
+export function paqueteMensaje(id, conectado = !!process.env.WHATSAPP_CATALOG) {
+  const p = PAQUETES.find((x) => x.id === id);
+  if (!p || !conectado) return null;
+  return {
+    type: "product_list",
+    header: { type: "text", text: p.titulo },
+    body: { text: id === "gerencia" ? "Créditos del Banco Agrario de Colombia. Toca uno para ver el detalle y escríbeme si te interesa." : "Toca uno para ver el detalle y escríbeme si te interesa." },
+    footer: { text: id === "gerencia" ? "Aplican términos y condiciones" : id === "consultoria" ? "David Arteaga® · Consultor" : "David Arteaga® · Docente ITM" },
+    action: { catalog_id: CATALOG_ID(), sections: seccionesPaquete(id).map((s) => ({ title: s.title.slice(0, 24), product_items: s.ids.map((r) => ({ product_retailer_id: r })) })) },
+  };
 }
 // Convierte el id de un producto del catálogo (catalogo/feed.csv) en la acción del bot.
 export function desdeCatalogo(rid) {
   if (!rid) return null;
   if (rid === "fps-comercial") return "fci";
   if (rid === "fps-productividad") return "fpi";
+  if (/^doc-/.test(rid)) return "charlas";
   let m = /^([cp])0(\d)$/.exec(rid);
   if (m) return `${m[1]}${+m[2] - 1}`;
   m = /^b-(.+)$/.exec(rid);
   if (m) {
-    const slug = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-    const i = BANCA.findIndex(([, n]) => slug(n) === m[1]);
+    const i = BANCA.findIndex(([, n]) => slugCat(n) === m[1]);
     if (i >= 0) return `b${i}`;
   }
   return null;
 }
 async function sendCatalogo(to) {
-  const m = catalogoMensaje();
+  return sendInteractive(to, catalogoMensaje());
+}
+const PAQUETE_WEB = { consultoria: "consultoria", gerencia: "gerencia", docencia: "docencia" };
+async function sendPaquete(to, id) {
+  const m = paqueteMensaje(id);
   if (m) return sendInteractive(to, m);
-  return sendButtons(to, "🛍️ *Catálogo David Arteaga®*\n\nMira todos los productos y servicios aquí:\n" + SITE + "/catalogo/", [{ id: "banca", title: "🏦 Banco Agrario" }, { id: "fabricas", title: "🏭 Fábricas" }, MENU_INICIO]);
+  const sig = { consultoria: { id: "fabricas", title: "🏭 Fábricas" }, gerencia: { id: "banca", title: "🏦 Banco Agrario" }, docencia: { id: "charlas", title: "🎤 Conferencias" } }[id];
+  return sendButtons(to, "Mira el paquete completo aquí:\n" + SITE + "/catalogo/#" + PAQUETE_WEB[id], [sig, MENU_INICIO]);
 }
 
 async function sendButtons(to, text, buttons, img, video = false) {
@@ -749,6 +797,7 @@ async function doAction(from, contact, id) {
   if (id === "menu") return sendInteractive(from, inicio());
   if (id === "mas") return sendInteractive(from, MAS);
   if (id === "catalogo") return sendCatalogo(from);
+  if (/^cat-(consultoria|gerencia|docencia)$/.test(id)) return sendPaquete(from, id.slice(4));
   if (id === "fabricas") return sendInteractive(from, fabricasInicio());
   if (/^f[cp]([0-4]|i|r|d)$/.test(id)) {
     const t = fabricasTema(id[1], /\d/.test(id[2]) ? +id[2] : id[2]);

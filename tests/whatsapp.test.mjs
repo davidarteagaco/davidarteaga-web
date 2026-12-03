@@ -343,21 +343,31 @@ test("servicios: lista por necesidad y ficha con cita o duda", async () => {
   assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
 });
 
-test("catálogo: mensaje de catálogo cuando está conectado y respaldo web cuando no", async () => {
+test("catálogo: tres paquetes y lista de productos por paquete", async () => {
   const m = await import("../api/whatsapp.mjs");
-  const on = m.catalogoMensaje(true);
-  assert.equal(on.type, "catalog_message");
-  assert.equal(on.action.parameters.thumbnail_product_retailer_id, "fps-comercial");
-  assert.ok(on.body.text.length <= 1024);
-  assert.equal(m.catalogoMensaje(false), null);
+  const menu = m.catalogoMensaje(true);
+  assert.equal(menu.type, "button");
+  assert.ok(menu.body.text.length <= 1024);
+  assert.deepEqual(menu.action.buttons.map((b) => b.reply.id), ["cat-consultoria", "cat-gerencia", "cat-docencia"]);
+  for (const b of menu.action.buttons) assert.ok(b.reply.title.length <= 20, b.reply.title);
+  for (const p of m.PAQUETES) {
+    const l = m.paqueteMensaje(p.id, true);
+    assert.equal(l.type, "product_list");
+    const n = l.action.sections.reduce((t, s) => t + s.product_items.length, 0);
+    assert.ok(n > 0 && n <= 30 && l.action.sections.length <= 10, p.id);
+    for (const s of l.action.sections) assert.ok(s.title.length <= 24, s.title);
+  }
+  assert.equal(m.paqueteMensaje("consultoria", false), null);
 });
 
 test("catálogo: cada producto del feed lleva a su ficha en el bot", async () => {
   const m = await import("../api/whatsapp.mjs");
   const fs = await import("node:fs");
   const ids = fs.readFileSync(new URL("../catalogo/feed.csv", import.meta.url), "utf8").trim().split("\n").slice(1).map((l) => l.split(",")[0].replace(/"/g, ""));
-  assert.equal(ids.length, 32);
+  assert.equal(ids.length, 39);
   for (const id of ids) assert.ok(m.desdeCatalogo(id), id);
+  const enPaquetes = m.PAQUETES.flatMap((p) => m.seccionesPaquete(p.id).flatMap((s) => s.ids));
+  assert.deepEqual([...enPaquetes].sort(), [...ids].sort(), "cada producto está en un paquete");
   assert.equal(m.desdeCatalogo("c01"), "c0");
   assert.equal(m.desdeCatalogo("p06"), "p5");
 });
