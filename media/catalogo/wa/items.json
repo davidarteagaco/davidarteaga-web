@@ -1,0 +1,162 @@
+[
+ {
+  "id": "fps-comercial",
+  "linea": "fabricas",
+  "nombre": "Fábricas de Productividad"
+ },
+ {
+  "id": "fps-productividad",
+  "linea": "fabricas",
+  "nombre": "Fábricas de Productividad"
+ },
+ {
+  "id": "c01",
+  "linea": "comercial",
+  "nombre": "Cliente ideal y segmentación"
+ },
+ {
+  "id": "c02",
+  "linea": "comercial",
+  "nombre": "Modelo comercial y propuesta de valor"
+ },
+ {
+  "id": "c03",
+  "linea": "comercial",
+  "nombre": "Prospección y herramientas comerciales"
+ },
+ {
+  "id": "c04",
+  "linea": "comercial",
+  "nombre": "Embudo de ventas y ciclo comercial"
+ },
+ {
+  "id": "c05",
+  "linea": "comercial",
+  "nombre": "Fidelización, retención y venta cruzada"
+ },
+ {
+  "id": "c06",
+  "linea": "comercial",
+  "nombre": "Expansión a nuevos mercados"
+ },
+ {
+  "id": "c07",
+  "linea": "comercial",
+  "nombre": "Indicadores y tableros comerciales"
+ },
+ {
+  "id": "p01",
+  "linea": "productividad",
+  "nombre": "Roles y estándares de desempeño"
+ },
+ {
+  "id": "p02",
+  "linea": "productividad",
+  "nombre": "Análisis de cargas laborales"
+ },
+ {
+  "id": "p03",
+  "linea": "productividad",
+  "nombre": "Polivalencia"
+ },
+ {
+  "id": "p04",
+  "linea": "productividad",
+  "nombre": "Estructura organizacional y liderazgo"
+ },
+ {
+  "id": "p05",
+  "linea": "productividad",
+  "nombre": "Compensación e incentivos"
+ },
+ {
+  "id": "p06",
+  "linea": "productividad",
+  "nombre": "Monitoreo y evaluación del desempeño"
+ },
+ {
+  "id": "b-cupo-de-tesoreria",
+  "linea": "banca",
+  "nombre": "Cupo de tesorería"
+ },
+ {
+  "id": "b-credito-para-vehiculos",
+  "linea": "banca",
+  "nombre": "Crédito para vehículos"
+ },
+ {
+  "id": "b-compra-de-cartera",
+  "linea": "banca",
+  "nombre": "Compra de cartera"
+ },
+ {
+  "id": "b-vivienda-vis",
+  "linea": "banca",
+  "nombre": "Vivienda VIS"
+ },
+ {
+  "id": "b-vivienda-no-vis",
+  "linea": "banca",
+  "nombre": "Vivienda No VIS"
+ },
+ {
+  "id": "b-remodelacion",
+  "linea": "banca",
+  "nombre": "Remodelación"
+ },
+ {
+  "id": "b-tarjetas-de-credito",
+  "linea": "banca",
+  "nombre": "Tarjetas de crédito"
+ },
+ {
+  "id": "b-libre-destinacion",
+  "linea": "banca",
+  "nombre": "Libre destinación"
+ },
+ {
+  "id": "b-libranza-compra-deudas",
+  "linea": "banca",
+  "nombre": "Libranza compra deudas"
+ },
+ {
+  "id": "b-libranza-libre-inversion",
+  "linea": "banca",
+  "nombre": "Libranza libre inversión"
+ },
+ {
+  "id": "b-capital-de-trabajo",
+  "linea": "banca",
+  "nombre": "Capital de trabajo"
+ },
+ {
+  "id": "b-inversion",
+  "linea": "banca",
+  "nombre": "Inversión"
+ },
+ {
+  "id": "b-credito-verde",
+  "linea": "banca",
+  "nombre": "Crédito verde"
+ },
+ {
+  "id": "b-compra-cartera-agro",
+  "linea": "banca",
+  "nombre": "Compra cartera agro"
+ },
+ {
+  "id": "b-cupo-virtual",
+  "linea": "banca",
+  "nombre": "Cupo virtual"
+ },
+ {
+  "id": "b-cupo-de-cesantias",
+  "linea": "banca",
+  "nombre": "Cupo de cesantías"
+ },
+ {
+  "id": "b-sobregiro",
+  "linea": "banca",
+  "nombre": "Sobregiro"
+ }
+]
