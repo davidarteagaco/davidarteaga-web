@@ -12,7 +12,7 @@ const cap = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
 const rows = [];
 const add = (id, title, description, price, link, img) =>
   rows.push({ id, title: cap(title, 150), description: cap(description, 5000), availability: "in stock", condition: "new",
-    price, link, image_link: `${SITE}/media/bot/${img}.jpg`, brand: "David Arteaga®" });
+    price, link, image_link: `${SITE}/media/catalogo/wa/${img}.jpg`, brand: "David Arteaga®" });
 
 add("fps-comercial", "Fábricas de Productividad · Ventas basadas en datos",
   "Hasta 60 horas de acompañamiento en Gestión Comercial, con meta de mejorar al menos un 8 %. Diagnóstico gratis. Aporte de la empresa: micro $1.410.000, pequeña $2.820.000, mediana $4.230.000. " + NOTA_FPS,
