@@ -11,6 +11,7 @@ LINEAS = {
  'fabricas': ('FÁBRICAS DE PRODUCTIVIDAD', 'Hasta 60 horas de acompañamiento', ['knight', 'king']),
  'comercial': ('GESTIÓN COMERCIAL', 'Vender más', ['queen', 'knight', 'bishop', 'king', 'rook', 'pawn', 'queen']),
  'productividad': ('PRODUCTIVIDAD LABORAL', 'Producir mejor', ['rook', 'pawn', 'king', 'bishop', 'knight', 'queen']),
+ 'docencia': ('DOCENCIA · CIENCIAS ECONÓMICAS Y ADMINISTRATIVAS', 'Aprender para decidir', ['king', 'queen', 'bishop', 'knight', 'rook', 'pawn', 'queen']),
  'banca': ('BANCO AGRARIO DE COLOMBIA', 'Aplican términos y condiciones', ['bishop', 'king', 'rook', 'queen', 'pawn', 'knight']),
 }
 FPS = {'fps-comercial': 'Ventas basadas en datos', 'fps-productividad': 'Productividad que genera resultados'}

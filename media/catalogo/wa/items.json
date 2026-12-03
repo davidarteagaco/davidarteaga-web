@@ -75,19 +75,49 @@
   "nombre": "Monitoreo y evaluación del desempeño"
  },
  {
+  "id": "b-capital-de-trabajo",
+  "linea": "banca",
+  "nombre": "Capital de trabajo"
+ },
+ {
+  "id": "b-inversion",
+  "linea": "banca",
+  "nombre": "Inversión"
+ },
+ {
   "id": "b-cupo-de-tesoreria",
   "linea": "banca",
   "nombre": "Cupo de tesorería"
  },
  {
-  "id": "b-credito-para-vehiculos",
+  "id": "b-cupo-virtual",
   "linea": "banca",
-  "nombre": "Crédito para vehículos"
+  "nombre": "Cupo virtual"
  },
  {
   "id": "b-compra-de-cartera",
   "linea": "banca",
   "nombre": "Compra de cartera"
+ },
+ {
+  "id": "b-compra-cartera-agro",
+  "linea": "banca",
+  "nombre": "Compra cartera agro"
+ },
+ {
+  "id": "b-credito-verde",
+  "linea": "banca",
+  "nombre": "Crédito verde"
+ },
+ {
+  "id": "b-cupo-de-cesantias",
+  "linea": "banca",
+  "nombre": "Cupo de cesantías"
+ },
+ {
+  "id": "b-sobregiro",
+  "linea": "banca",
+  "nombre": "Sobregiro"
  },
  {
   "id": "b-vivienda-vis",
@@ -105,9 +135,9 @@
   "nombre": "Remodelación"
  },
  {
-  "id": "b-tarjetas-de-credito",
+  "id": "b-credito-para-vehiculos",
   "linea": "banca",
-  "nombre": "Tarjetas de crédito"
+  "nombre": "Crédito para vehículos"
  },
  {
   "id": "b-libre-destinacion",
@@ -115,48 +145,53 @@
   "nombre": "Libre destinación"
  },
  {
-  "id": "b-libranza-compra-deudas",
-  "linea": "banca",
-  "nombre": "Libranza compra deudas"
- },
- {
   "id": "b-libranza-libre-inversion",
   "linea": "banca",
   "nombre": "Libranza libre inversión"
  },
  {
-  "id": "b-capital-de-trabajo",
+  "id": "b-libranza-compra-deudas",
   "linea": "banca",
-  "nombre": "Capital de trabajo"
+  "nombre": "Libranza compra deudas"
  },
  {
-  "id": "b-inversion",
+  "id": "b-tarjetas-de-credito",
   "linea": "banca",
-  "nombre": "Inversión"
+  "nombre": "Tarjetas de crédito"
  },
  {
-  "id": "b-credito-verde",
-  "linea": "banca",
-  "nombre": "Crédito verde"
+  "id": "doc-conferencias-y-talleres",
+  "linea": "docencia",
+  "nombre": "Conferencias y talleres"
  },
  {
-  "id": "b-compra-cartera-agro",
-  "linea": "banca",
-  "nombre": "Compra cartera agro"
+  "id": "doc-matematicas-financieras",
+  "linea": "docencia",
+  "nombre": "Matemáticas Financieras"
  },
  {
-  "id": "b-cupo-virtual",
-  "linea": "banca",
-  "nombre": "Cupo virtual"
+  "id": "doc-administracion-financiera",
+  "linea": "docencia",
+  "nombre": "Administración Financiera"
  },
  {
-  "id": "b-cupo-de-cesantias",
-  "linea": "banca",
-  "nombre": "Cupo de cesantías"
+  "id": "doc-costos-y-presupuestos",
+  "linea": "docencia",
+  "nombre": "Costos y Presupuestos"
  },
  {
-  "id": "b-sobregiro",
-  "linea": "banca",
-  "nombre": "Sobregiro"
+  "id": "doc-riesgo-de-credito-y-operacional",
+  "linea": "docencia",
+  "nombre": "Riesgo de Crédito y Operacional"
+ },
+ {
+  "id": "doc-gerencia-de-proyectos",
+  "linea": "docencia",
+  "nombre": "Gerencia de Proyectos"
+ },
+ {
+  "id": "doc-valoracion-de-empresas",
+  "linea": "docencia",
+  "nombre": "Valoración de Empresas"
  }
 ]

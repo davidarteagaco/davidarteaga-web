@@ -52,6 +52,8 @@ p{margin:0}
 .intro{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;color:var(--muted);font:400 13.5px/1.6 var(--f-mono)}
 .intro .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 
+.paq{padding:56px 0 6px;border-bottom:1px solid var(--line);scroll-margin-top:90px}.paq:first-child{padding-top:8px}.paq h2{font:400 clamp(30px,4vw,46px)/1.1 var(--f-display);margin:10px 0 6px}.paq p{color:var(--muted);max-width:60ch;margin:0 0 18px}
+.doc-list{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.doc-list li{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}.doc-list b{display:block;font:500 16px var(--f-display);color:var(--ink)}.doc-list span{color:var(--blue2);font-size:13px}.doc-list p{color:var(--muted);font-size:14px;margin:6px 0 0}
 .pieces{padding:56px 0 24px}
 .item{display:grid;grid-template-columns:320px minmax(0,1fr);gap:44px;padding:44px 0;border-bottom:1px solid var(--line);align-items:start}
 .item:last-child{border-bottom:0}
@@ -120,7 +122,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <body>
 
 <header class="top"><div class="wrap"><a class="brand" href="/"><span class="mono">DA</span><span><b>David Arteaga®</b><small>Vender más y producir mejor</small></span></a>
-<nav style="display:flex;gap:8px"><a class="btn" href="#comercial">Comercial</a><a class="btn" href="#productividad">Productividad</a><a class="btn" href="#banca">Banca</a><a class="btn primary" href="/whatsapp">WhatsApp</a></nav></div></header>
+<nav style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#consultoria">Consultoría</a><a class="btn" href="#gerencia">Gerencia bancaria</a><a class="btn" href="#docencia">Docencia</a><a class="btn primary" href="/whatsapp">WhatsApp</a></nav></div></header>
 
 <main>
 <section class="hero"><div class="wrap">
@@ -136,6 +138,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <div class="intro"><div class="wrap"><span>Ingeniero Administrador · Especialista en Alta Gerencia · MBA</span><span>16 años en banca · Docente ITM · Extensionista FPS</span></div></div>
 
 <section class="pieces wrap" aria-label="Portafolio">
+
+ <header class="paq" id="consultoria"><span class="kicker">Paquete 1</span><h2>Consultoría empresarial</h2><p>Extensionismo en Fábricas de Productividad y asesoría particular en Gestión Comercial y Productividad Laboral, para vender más y producir mejor.</p></header>
 
  <article class="item" id="fabricas">
   <div class="art vid"><video data-auto src="/media/videos/asesoria-fabricas.mp4" poster="/media/videos/asesoria-fabricas.jpg" controls muted loop playsinline preload="none" width="1080" height="1920" aria-label="Video: asesoría y Fábricas de Productividad en 20 segundos"></video></div>
@@ -195,6 +199,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   </ol>
  </article>
 
+ <header class="paq" id="gerencia"><span class="kicker">Paquete 2</span><h2>Gerencia bancaria</h2><p>Más de 16 años en el sector financiero. Te oriento en el crédito adecuado del Banco Agrario de Colombia, para tu empresa o para ti.</p></header>
+
  <article class="item" id="banca">
   <div class="art vid"><video data-auto src="/media/videos/credito-banco-agrario.mp4" poster="/media/videos/credito-banco-agrario.jpg" controls muted loop playsinline preload="none" width="1080" height="1920" aria-label="Video: créditos Banco Agrario en 20 segundos"></video></div>
   <div>
@@ -209,21 +215,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   </div>
  </article>
 
- <article class="item compact" id="conferencias">
+ <header class="paq" id="docencia"><span class="kicker">Paquete 3</span><h2>Docencia</h2><p>Docente de cátedra de la Facultad de Ciencias Económicas y Administrativas del ITM desde 2023, con aproximadamente 2.000 horas certificadas. Cada asignatura se puede llevar a tu empresa, gremio o universidad como conferencia o taller.</p></header>
+
+ <article class="item" id="conferencias">
   <div class="art"><img src="/media/catalogo/knight.webp" width="800" height="1000" loading="lazy" alt="Pieza de ajedrez: el caballo"></div>
   <div>
-   <span class="num">V · El caballo</span>
+   <span class="num">Docencia · Conferencias y talleres</span>
    <h2>Conferencias y talleres</h2>
    <p class="move">¿Quieres que tu equipo aplique lo que aprende, no solo que lo escuche?</p>
-   <p class="desc">Conferencias y talleres prácticos en ventas, productividad, liderazgo, indicadores e IA aplicada, para empresas, gremios y universidades.</p>
-   <div class="go"><a class="btn" href="https://wa.me/573042614507?text=Hola%20David%2C%20quiero%20una%20propuesta%20de%20conferencia%20o%20taller" target="_blank" rel="noopener">Solicitar propuesta</a></div>
+   <p class="desc">Conferencias y talleres prácticos en ventas, productividad, liderazgo, indicadores e IA aplicada, para empresas, gremios y universidades. Temas que dicto en el ITM:</p>
+   <ul class="doc-list"><li><b>Matemáticas Financieras</b><span>Decidir un crédito con números</span><p>Comparar tasas, plazos y cuotas para saber cuánto te cuesta de verdad el dinero y qué financiación le conviene a tu empresa.</p></li><li><b>Administración Financiera</b><span>Flujo de caja y capital de trabajo</span><p>Anticipar cuándo entra y sale el dinero, cuánto necesitas para operar y cómo evitar quedarte sin liquidez aunque vendas bien.</p></li><li><b>Costos y Presupuestos</b><span>Saber qué producto sí deja margen</span><p>Costear por producto o servicio, fijar precios con criterio y construir un presupuesto comercial que se pueda cumplir.</p></li><li><b>Riesgo de Crédito y Operacional</b><span>Vender a crédito con control</span><p>Definir a quién darle plazo, con qué cupo y cómo cobrar, y detectar las fallas de proceso que te cuestan dinero cada mes.</p></li><li><b>Gerencia de Proyectos</b><span>Planes que sí se ejecutan</span><p>Convertir una idea de mejora en un plan con alcance, cronograma, responsables y entregables, y evaluar si una inversión vale la pena.</p></li><li><b>Valoración de Empresas</b><span>Cuánto vale tu negocio</span><p>Entender qué decisiones aumentan el valor de tu empresa y preparar los números antes de buscar socios, crédito o inversión.</p></li></ul>
+   <p class="fine">Fuente: certificación laboral de la Dirección de Talento Humano del ITM, expedida el 20 de noviembre de 2026.</p>
+   <div class="go"><a class="btn primary" href="https://wa.me/573042614507?text=Hola%20David%2C%20quiero%20una%20propuesta%20de%20conferencia%20o%20taller" target="_blank" rel="noopener">Solicitar propuesta</a></div>
   </div>
  </article>
 
  <article class="item compact" id="inicio">
   <div class="art"><img src="/media/catalogo/pawn.webp" width="800" height="1000" loading="lazy" alt="Pieza de ajedrez: el peón"></div>
   <div>
-   <span class="num">VI · El peón</span>
+   <span class="num">V · El peón</span>
    <h2>Asesoría inicial sin costo</h2>
    <p class="move">¿No sabes por dónde empezar?</p>
    <p class="desc">Treinta minutos con tus cifras: revisamos cómo vendes y cómo trabaja tu equipo, y te digo qué haría primero. Sábados presencial en Antioquia o videollamada de lunes a sábado hasta las 8 p. m., desde cualquier ciudad de Colombia.</p>
