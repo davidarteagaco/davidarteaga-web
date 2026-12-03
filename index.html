@@ -790,6 +790,22 @@ body.on-dark .dock{background:rgba(10,16,32,.78);border-color:rgba(255,255,255,.
 .cases2 h3{font-size:20px;margin-top:4px}
 .cases2 .note{margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
 
+/* Reseñas de empresas asesoradas: solo textos reales y autorizados */
+.reviews{margin-top:clamp(48px,6vw,80px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--line)}
+.reviews-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:24px}
+.reviews-head .lead{max-width:46ch}
+.reviews-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.reviews-grid{grid-template-columns:minmax(0,1fr)}}
+.review{display:flex;flex-direction:column;gap:18px;margin:0}
+.review .mark{font:700 54px/.6 var(--f-display);color:var(--blue);height:24px}
+.review blockquote{margin:0;font:500 clamp(17px,1.5vw,19px)/1.55 var(--f-body);color:var(--ink)}
+.review blockquote p{margin:0 0 .7em}.review blockquote p:last-child{margin:0}
+.review figcaption{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.review figcaption img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;filter:grayscale(.15)}
+.review figcaption b{display:block;font-size:15px}
+.review figcaption span{display:block;font-size:13.5px;color:var(--muted)}
+.review .row{gap:8px}
+
 /* Dado sólido: caras blancas y negras, azul solo como acento */
 .dice .df{border-radius:3%;border:0;backface-visibility:visible;
   background:linear-gradient(150deg,#ffffff 0%,#f1f3f7 55%,#dfe4ec 100%);color:#0a1020;
@@ -1402,6 +1418,33 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
       </ul>
       <dl class="val"><div><dt>Actividad</dt><dd>Corresponsal bancario de Bancolombia: depósitos, retiros, pagos y recaudos</dd></div><div><dt>Ubicación</dt><dd>Calle 20 # 10-51, Caucasia, Antioquia</dd></div><div><dt>Verifica</dt><dd><a href="https://cempi.co/" target="_blank" rel="noopener">cempi.co</a></dd></div></dl><p class="note">Las oportunidades identificadas y negociadas no se presentan aquí como resultados. El aprendizaje: en un negocio de transacciones, crecer exige cuidar la caja tanto como al cliente.</p></article>
     </div>
+    <!-- RESEÑAS. Regla: solo se publica el texto literal que escriba la empresa, con su autorización firmada
+         (nombre, cargo, empresa y foto). Para publicar: quitar "hidden" de la sección y copiar una
+         <figure class="review"> por empresa con el texto exacto recibido. No se corrigen palabras sin aprobación. -->
+    <section class="reviews" id="resenas" aria-labelledby="t-resenas" hidden>
+     <div class="reviews-head">
+      <div>
+       <div class="room-label" data-r><i></i>Reseñas</div>
+       <h2 class="h-l split" id="t-resenas">Lo que dicen las empresas que acompañé.</h2>
+      </div>
+      <div class="stack" style="gap:12px;align-items:flex-start">
+       <p class="lead" data-r style="--d:2">Escritas por cada empresa con sus palabras y publicadas con su autorización.</p>
+       <!-- Reemplazar ENLACE_GOOGLE por el enlace público de opiniones del Perfil de Negocio verificado -->
+       <a class="btn" data-r style="--d:3" href="ENLACE_GOOGLE" target="_blank" rel="noopener">Ver todas las reseñas en Google <span class="arr">→</span></a>
+      </div>
+     </div>
+     <div class="reviews-grid">
+      <!-- Plantilla (copiar por cada reseña recibida):
+      <figure class="card review" data-r style="--d:1">
+       <div class="row"><span class="tag">Gestión Comercial</span><span class="tag">AÑO</span></div>
+       <span class="mark" aria-hidden="true">“</span>
+       <blockquote><p>TEXTO LITERAL DE LA EMPRESA</p></blockquote>
+       <figcaption><img src="/media/FOTO.webp" alt="" width="52" height="52" loading="lazy"><div><b>NOMBRE DEL FIRMANTE</b><span>CARGO · RAZÓN SOCIAL</span></div></figcaption>
+      </figure>
+      -->
+     </div>
+     <p class="note" style="margin-top:14px">Cada reseña conserva la autorización escrita de la empresa. Los resultados mencionados por las empresas corresponden a su propia percepción; los resultados medidos se presentan arriba con su metodología.</p>
+    </section>
     <div class="next-face"><span><span class="face-num">Siguiente sala · 3 de 6</span><br><b>Producir mejor</b></span><button class="btn primary" data-go="3">Girar el cubo <span class="arr">→</span></button></div>
    </div>
   </section>
