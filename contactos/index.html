@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contactos por origen | David Arteaga®</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05080f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#05080f;--card:#0b1220;--card2:#0e1830;--ink:#eef3ff;--muted:#97a4c0;--line:#1b2540;--blue:#2f7bff;--blue2:#7fa6ff;
+--f-display:"Playfair Display",Georgia,serif;--f-ui:"Inter","Segoe UI",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:300 15px/1.55 var(--f-ui);
+ background-image:radial-gradient(70% 40% at 50% 0%,rgba(47,123,255,.14),transparent 70%)}
+main{width:min(1100px,100% - 32px);margin-inline:auto;padding:36px 0 48px}
+.k{font:500 11px/1.4 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--blue2);margin:0}
+h1{font:500 clamp(26px,4vw,36px)/1.15 var(--f-display);margin:8px 0 6px}
+.sub{color:var(--muted);margin:0;max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 12px}
+button{cursor:pointer;font-weight:500}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+button:hover,select:hover{border-color:var(--blue2)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--card2),var(--card));padding:18px}
+.card h2{font:500 13px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.big{font:500 40px/1 var(--f-display);margin:0}
+.big small{font:400 13px var(--f-ui);color:var(--muted);margin-left:6px}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
+.row b{color:var(--ink);font-weight:500}
+.split{margin-top:10px;font-size:13px;color:var(--muted)}
+.split div{display:flex;justify-content:space-between;padding:3px 0}
+.split b{color:var(--ink);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 12px}
+.chip{border-radius:999px;min-height:34px;font-size:13px;font-weight:400}
+.chip[aria-pressed=true]{border-color:var(--blue);background:#123170}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:720px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--card)}
+tr:last-child td{border-bottom:0}
+td a{color:var(--blue2)}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;white-space:nowrap}
+.tag.w{border-color:#1f6f45;color:#8fe0b3}.tag.p{border-color:#2f5fbf;color:#a9c4ff}.tag.r{border-color:#7a4bb8;color:#d2b6ff}
+.msg{border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--muted);margin-top:18px}
+.msg b{color:var(--ink);font-weight:500}
+.note{color:var(--muted);font-size:12.5px;margin-top:14px}
+@media (max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+ <p class="k">Panel privado</p>
+ <h1>De dónde llegan tus contactos</h1>
+ <p class="sub">WhatsApp directo, página web o redes sociales. Los contactos salen del asistente del 304; las visitas y los clics, de la página web.</p>
+
+ <form class="bar" id="login">
+  <input id="clave" type="password" placeholder="Clave del panel" autocomplete="current-password" aria-label="Clave del panel">
+  <select id="dias" aria-label="Periodo"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option><option value="365">Último año</option></select>
+  <button class="pri" type="submit">Ver</button>
+  <button type="button" id="csv" hidden>Descargar CSV</button>
+ </form>
+
+ <div id="estado" class="msg" hidden></div>
+
+ <section id="datos" hidden>
+  <div class="cards">
+   <div class="card"><h2>WhatsApp directo</h2><p class="big" id="n-w">0<small>contactos</small></p>
+    <div class="row"><span>Escribieron sin pasar por la web ni por un enlace de redes</span></div></div>
+   <div class="card"><h2>Página web</h2><p class="big" id="n-p">0<small>contactos</small></p>
+    <div class="row"><span>Visitas sin red identificada</span><b id="v-p">0</b></div>
+    <div class="row"><span>Clics a WhatsApp</span><b id="c-p">0</b></div></div>
+   <div class="card"><h2>Redes sociales</h2><p class="big" id="n-r">0<small>contactos</small></p>
+    <div class="row"><span>Visitas a la web desde redes</span><b id="v-r">0</b></div>
+    <div class="row"><span>Clics a WhatsApp</span><b id="c-r">0</b></div>
+    <div class="split" id="redes"></div></div>
+  </div>
+
+  <div class="chips" role="group" aria-label="Filtrar por origen">
+   <button class="chip" data-f="" aria-pressed="true">Todos</button>
+   <button class="chip" data-f="w" aria-pressed="false">WhatsApp directo</button>
+   <button class="chip" data-f="p" aria-pressed="false">Página web</button>
+   <button class="chip" data-f="r" aria-pressed="false">Redes sociales</button>
+  </div>
+  <div class="tbl"><table>
+   <thead><tr><th>Primer contacto</th><th>Nombre</th><th>WhatsApp</th><th>Origen</th><th>Último interés</th><th>Mensajes</th></tr></thead>
+   <tbody id="filas"></tbody>
+  </table></div>
+  <p class="note">El origen se toma del primer mensaje. «Por la página web» significa que la persona llegó desde esa red, navegó la web y escribió desde un botón de la web. Las personas que escriben directo al 322 no pasan por el asistente y no aparecen aquí.</p>
+ </section>
+</main>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var REDES=['Instagram','Facebook','LinkedIn','TikTok','YouTube','Google','Redes sociales','Meta'];
+  var CLAVES={instagram:'Instagram',facebook:'Facebook',linkedin:'LinkedIn',tiktok:'TikTok',youtube:'YouTube',google:'Google'};
+  var datos=null,filtro='';
+  function grupo(o){o=o||'';if(/^WhatsApp/.test(o))return 'w';if(/^P[aá]gina web/.test(o))return 'p';return REDES.some(function(r){return o.indexOf(r)===0})?'r':'p'}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function fecha(iso){if(!iso)return '';var d=new Date(iso);return d.toLocaleDateString('es-CO',{day:'2-digit',month:'short',timeZone:'America/Bogota'})+' '+d.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit',timeZone:'America/Bogota'})}
+  function estado(html){var e=$('#estado');e.hidden=!html;e.innerHTML=html||''}
+  try{$('#clave').value=localStorage.getItem('da_panel')||''}catch(e){}
+
+  function enPeriodo(c){var desde=Date.now()-(+$('#dias').value)*864e5;return new Date(c.primera||c.ultima||0).getTime()>=desde}
+
+  function pintar(){
+    var cs=datos.contactos.filter(enPeriodo),n={w:0,p:0,r:0},porRed={};
+    cs.forEach(function(c){var g=grupo(c.origen);n[g]++;if(g==='r'){var r=c.origen.split(' (')[0];porRed[r]=(porRed[r]||0)+1}});
+    ['w','p','r'].forEach(function(g){var el=$('#n-'+g);el.firstChild.nodeValue=n[g];el.lastChild.textContent=n[g]===1?'contacto':'contactos'});
+    var v={p:0,r:0},cl={p:0,r:0},visRed={};
+    Object.keys(datos.visitas).forEach(function(f){var d=datos.visitas[f];Object.keys(d).forEach(function(k){
+      var p=k.split(':'),s=p[0],e=p[1],g=CLAVES[s]?'r':'p';
+      if(e==='visita'){v[g]+=d[k];if(g==='r')visRed[CLAVES[s]]=(visRed[CLAVES[s]]||0)+d[k]}else cl[g]+=d[k]})});
+    $('#v-p').textContent=v.p;$('#c-p').textContent=cl.p;$('#v-r').textContent=v.r;$('#c-r').textContent=cl.r;
+    var nombres=Object.keys(Object.assign({},porRed,visRed)).sort();
+    $('#redes').innerHTML=nombres.length?nombres.map(function(r){return '<div><span>'+esc(r)+'</span><b>'+(porRed[r]||0)+(porRed[r]===1?' contacto · ':' contactos · ')+(visRed[r]||0)+(visRed[r]===1?' visita':' visitas')+'</b></div>'}).join(''):'';
+    var filas=cs.filter(function(c){return !filtro||grupo(c.origen)===filtro});
+    $('#filas').innerHTML=filas.length?filas.map(function(c){
+      var g=grupo(c.origen),num=/^\d+$/.test(c.wa_id)?'<a href="https://wa.me/'+esc(c.wa_id)+'" target="_blank" rel="noopener">+'+esc(c.wa_id)+'</a>':'Sin número visible';
+      return '<tr><td>'+fecha(c.primera)+'</td><td>'+esc(c.nombre||'Sin nombre')+'</td><td>'+num+'</td><td><span class="tag '+g+'">'+esc(c.origen)+'</span>'+(c.detalle?'<br><small style="color:var(--muted)">'+esc(c.detalle)+'</small>':'')+'</td><td>'+esc(c.motivo||'Solo saludó')+'</td><td>'+(c.mensajes||1)+'</td></tr>'}).join('')
+      :'<tr><td colspan="6" style="color:var(--muted)">Todavía no hay contactos en este periodo.</td></tr>';
+    $('#datos').hidden=false;$('#csv').hidden=false;
+  }
+
+  function cargar(ev){
+    if(ev)ev.preventDefault();
+    var clave=$('#clave').value.trim();if(!clave)return estado('Escribe la clave del panel.');
+    estado('Cargando…');
+    fetch('/api/origen?dias='+$('#dias').value,{headers:{'x-clave':clave},cache:'no-store'}).then(function(r){return r.json().then(function(j){return{ok:r.ok,status:r.status,j:j}})})
+    .then(function(x){
+      if(x.status===401)return estado('La clave no coincide.');
+      if(x.j.error==='sin_clave')return estado('<b>Falta crear la clave.</b> En Vercel → Settings → Environment Variables agrega <b>PANEL_CLAVE</b> con una clave que solo tú conozcas y vuelve a desplegar.');
+      if(x.j.error==='sin_registro')return estado('<b>Falta conectar el registro.</b> En Vercel → Storage → Marketplace conecta <b>Upstash Redis</b> (plan gratis) al proyecto davidarteaga-web y vuelve a desplegar. Desde ese momento se empiezan a guardar contactos y visitas.');
+      if(!x.ok)return estado('No se pudo cargar el panel. Intenta de nuevo en un momento.');
+      try{localStorage.setItem('da_panel',clave)}catch(e){}
+      datos=x.j;estado('');pintar();
+    }).catch(function(){estado('No se pudo conectar. Revisa tu conexión.')});
+  }
+  $('#login').addEventListener('submit',cargar);
+  $('#dias').addEventListener('change',function(){if(datos)cargar()});
+  document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){
+    filtro=b.dataset.f;document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});if(datos)pintar()})});
+  $('#csv').addEventListener('click',function(){
+    var cs=datos.contactos.filter(enPeriodo),q=function(t){return '"'+String(t==null?'':t).replace(/"/g,'""')+'"'};
+    var txt='﻿Primer contacto;Último mensaje;Nombre;WhatsApp;Origen;Detalle;Último interés;Mensajes\n'+cs.map(function(c){return [fecha(c.primera),fecha(c.ultima),c.nombre,c.wa_id,c.origen,c.detalle,c.motivo,c.mensajes].map(q).join(';')}).join('\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download='contactos-por-origen.csv';a.click()});
+  if($('#clave').value)cargar();
+})();
+</script>
+</body>
+</html>

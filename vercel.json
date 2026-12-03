@@ -35,6 +35,31 @@
       "source": "/agendar",
       "destination": "https://wa.me/573042614507?text=Quiero%20agendar%20una%20sesi%C3%B3n",
       "permanent": false
+    },
+    {
+      "source": "/ig",
+      "destination": "/enlaces/?utm_source=instagram",
+      "permanent": false
+    },
+    {
+      "source": "/fb",
+      "destination": "/enlaces/?utm_source=facebook",
+      "permanent": false
+    },
+    {
+      "source": "/in",
+      "destination": "/enlaces/?utm_source=linkedin",
+      "permanent": false
+    },
+    {
+      "source": "/tt",
+      "destination": "/enlaces/?utm_source=tiktok",
+      "permanent": false
+    },
+    {
+      "source": "/yt",
+      "destination": "/enlaces/?utm_source=youtube",
+      "permanent": false
     }
   ],
   "headers": [
@@ -84,6 +109,19 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/contactos/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
         }
       ]
     }

@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /contactos/
+Disallow: /api/
 
 Sitemap: https://www.davidarteaga.co/sitemap.xml
