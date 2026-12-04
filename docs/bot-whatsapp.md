@@ -77,3 +77,12 @@ Palabras que también activan flujos: diagnóstico, agendar/cita/sábado, herram
 - Sin Redis, el bot no puede pausarse cuando David conversa personalmente; responde a saludos y mensajes largos aunque David esté en la conversación.
 - El bot no interpreta audios ni imágenes: los deriva a David.
 - Instagram: el bot no responde mensajes directos de Instagram. Instagram lleva tráfico al bot con los enlaces de la tabla y con el botón de WhatsApp del perfil profesional.
+
+## Origen de cada contacto
+
+- **WhatsApp directo**: la persona escribió al 304 sin pasar por la web ni por un enlace de redes.
+- **Página web**: `origen.js` (cargado en todas las páginas) agrega al final del mensaje prellenado «Vengo de la página web.». El formulario, las herramientas y el portafolio también se reconocen por su texto.
+- **Redes**: los enlaces de las biografías usan `davidarteaga.co/ig`, `/fb`, `/in`, `/tt` y `/yt` (llevan a /enlaces/ con `utm_source`). La web recuerda la red 30 días y el mensaje dice «Vengo de Instagram, por la página web.». Los anuncios de clic a WhatsApp de Meta se reconocen por su `referral`.
+- El bot quita esa línea antes de responder, guarda el contacto en Redis (`wa:contactos`), agrega «Origen: …» a cada aviso a David y al paso al 322 («Llegué por: …»).
+- **Panel**: `davidarteaga.co/contactos/` (privado, sin indexar). Requiere `PANEL_CLAVE` y Redis de Upstash en Vercel. Muestra contactos por origen, visitas y clics a WhatsApp por red (`/api/origen`, solo conteos diarios, sin datos personales) y descarga en CSV.
+- Quien escribe directo al 322 no pasa por el asistente: ese origen solo se puede marcar a mano con etiquetas de WhatsApp Business.

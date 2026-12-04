@@ -2235,7 +2235,11 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
     if(!ok)return;
     const msg=`Hola David, quiero solicitar la asesoría gratuita.\n\nNombre: ${v('f-nombre')}\nEmpresa: ${v('f-empresa')}\nMunicipio: ${v('f-municipio')}\nTamaño: ${v('f-tamano')}\nQuiero mejorar: ${v('f-interes')}\nHorario: ${v('f-horario')}\nContacto: ${v('f-contacto')}\nMe conoció por: ${v('f-origen')}`;
     e.target.hidden=true;$('#form-ok').hidden=false;sfx('chime');
-    window.open('https://wa.me/573042614507?text='+encodeURIComponent(msg),'_blank','noopener')});
+    const D=window.DAorigen,url='https://wa.me/573042614507?text='+encodeURIComponent(msg);
+    if(D)D.contar('whatsapp');
+    window.open(D?D.etiquetar(url):url,'_blank','noopener')});
+  // «¿Cómo me conociste?» queda elegido según la red de la que llegó la visita.
+  addEventListener('load',()=>{const D=window.DAorigen,sel=$('#f-origen');if(!D||!sel)return;const o=[...sel.options].find(x=>x.text===D.nombre);if(o)sel.value=o.value});
 
   /* ================= Arranque ================= */
   const h=location.hash.slice(1);
@@ -2538,5 +2542,6 @@ function start(){
 }
 </script>
 <script src="/movimiento.js" defer></script>
+<script src="/origen.js" defer></script>
 </body>
 </html>

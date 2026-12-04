@@ -371,3 +371,36 @@ test("catálogo: cada producto del feed lleva a su ficha en el bot", async () =>
   assert.equal(m.desdeCatalogo("c01"), "c0");
   assert.equal(m.desdeCatalogo("p06"), "p5");
 });
+
+test("origen: lee la línea que agregan la web y las redes, y la quita antes de responder", () => {
+  const o = (t, msg = {}) => bot.leerOrigen(msg, t);
+  assert.deepEqual(o("Hola\n\nVengo de Instagram, por la página web."), { origen: "Instagram (por la página web)", limpio: "Hola" });
+  assert.deepEqual(o("Hola. Vengo de LinkedIn."), { origen: "LinkedIn", limpio: "Hola" });
+  assert.equal(o("Quiero agendar una sesión\n\nVengo de la página web.").limpio, "Quiero agendar una sesión");
+  assert.equal(o("Quiero agendar una sesión\n\nVengo de la página web.").origen, "Página web");
+  assert.equal(o("Hola, vengo de tus redes").origen, "Redes sociales");
+  assert.equal(o("Quiero revisar mi resultado de Ticket Promedio").origen, "Página web (herramientas)");
+  assert.equal(o("Hola David, quiero información sobre Polivalencia").origen, "Página web (portafolio)");
+  assert.equal(o("Nombre: Ana\nMe conoció por: Cámara de Comercio").origen, "Página web (formulario)");
+  assert.equal(o("Hola", { referral: { source_url: "https://www.instagram.com/p/x", source_type: "ad" } }).origen, "Instagram (anuncio)");
+  assert.equal(o("hola buenas").origen, null);
+  assert.equal(bot.route(o("Hola\n\nVengo de Instagram, por la página web.").limpio), "saludo");
+});
+
+test("origen: el aviso a David y el registro dicen de dónde llegó el contacto", async () => {
+  reset();
+  const otro = { profile: { name: "Luis" }, wa_id: "573122222222" };
+  const m = (body) => ({ id: "m" + n++, from: "573122222222", type: "text", text: { body } });
+  await bot.handleMessage(m("Quiero agendar una sesión\n\nVengo de Facebook, por la página web."), otro);
+  assert.equal(sent.at(-1).type, "interactive", "abre la agenda, no trata el mensaje como solicitud");
+  await bot.handleMessage({ id: "m" + n++, from: "573122222222", type: "interactive", interactive: { button_reply: { id: "ag1f0" } } }, otro);
+  assert.equal(leads.at(-1).origen, "Facebook (por la página web)");
+  const aviso = sent.find((x) => x.to === process.env.OWNER_WHATSAPP);
+  assert.match(aviso.text.body, /Origen: Facebook \(por la página web\)/);
+
+  reset();
+  await bot.handleMessage({ id: "m" + n++, from: "573133333333", type: "text", text: { body: "Buenas tardes, quisiera que me ayudaran con un tema de mi empresa familiar" } }, { profile: { name: "Sara" }, wa_id: "573133333333" });
+  assert.equal(leads.at(-1).origen, bot.ORIGEN_DIRECTO);
+  assert.match(sent.find((x) => x.to === process.env.OWNER_WHATSAPP).text.body, /Origen: WhatsApp directo/);
+  assert.match(JSON.stringify(sent.find((x) => x.to === "573133333333")), /Llegu%C3%A9%20por%3A%20WhatsApp%20directo/, "el paso al 322 lleva el origen");
+});

@@ -88,7 +88,7 @@ footer a{color:var(--blue2)}
  <li><a class="link" href="/finanzas/">
   <span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4"/></svg></span>
   <span class="t"><b>Herramientas gratuitas</b><span>Calcula tu conversión, ticket promedio y productividad laboral.</span></span><span class="arr">›</span></a></li>
- <li><a class="link" href="https://wa.me/573225347242?text=Hola%20David%2C%20vengo%20de%20tus%20redes" rel="noopener">
+ <li><a class="link" href="https://wa.me/573225347242?text=Hola%20David." rel="noopener">
   <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
   <span class="t"><b>Hablar directamente con David</b><span>WhatsApp 322 534 7242.</span></span><span class="arr">›</span></a></li>
 </ul>
@@ -120,11 +120,7 @@ footer a{color:var(--blue2)}
  <p>© 2026 David Arteaga® · <a href="/politica-de-datos">Política de datos</a></p>
 </footer>
 </main>
-<script>
-// Conserva el origen (utm_source) al pasar al asistente, para saber de qué red llegó cada contacto.
-(function(){try{var s=new URLSearchParams(location.search).get("utm_source");if(!s)return;s=s.replace(/[^a-z0-9_-]/gi,"").slice(0,20);
-var a=document.querySelector('[data-src="asistente"]');if(a)a.href="https://wa.me/573042614507?text="+encodeURIComponent("Hola, vengo de "+s);}catch(e){}})();
-</script>
 <script src="/movimiento.js" data-reveal=".list li, .vids figure, .hours" defer></script>
+<script src="/origen.js" defer></script>
 </body>
 </html>

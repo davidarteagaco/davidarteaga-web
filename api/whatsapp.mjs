@@ -11,6 +11,7 @@
 //   OWNER_TEMPLATE          (opcional) plantilla aprobada para el aviso (un parámetro de texto en el cuerpo)
 //   CALENDAR_URL            (opcional) enlace de agenda (Google Calendar, Calendly, Cal.com)
 //   LEADS_WEBHOOK_URL       (opcional) recibe cada contacto en JSON (p. ej. Google Apps Script → Hoja de cálculo)
+//   PANEL_CLAVE             Clave para ver el panel de contactos en davidarteaga.co/contactos/
 //   KV_REST_API_URL + KV_REST_API_TOKEN (o UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN)
 //                           (opcional) Redis de Upstash desde el Marketplace de Vercel: guarda contactos,
 //                           evita respuestas duplicadas y pausa el bot cuando David conversa personalmente.
@@ -256,13 +257,14 @@ function bancaDocumentos(i) {
     "🕗 " + HORARIO_BANCO;
 }
 
-const davidLink = (msg) => process.env.DAVID_WA
-  ? "https://wa.me/" + process.env.DAVID_WA + "?text=" + encodeURIComponent(msg)
+// Al pasar el cliente al WhatsApp de David, el mensaje lleva el origen para que David sepa de dónde llegó.
+const davidLink = (msg, from) => process.env.DAVID_WA
+  ? "https://wa.me/" + process.env.DAVID_WA + "?text=" + encodeURIComponent(msg + (from && ORIGEN.get(from) ? ` (Llegué por: ${ORIGEN.get(from)})` : ""))
   : "";
 
 // «Tengo una duda»: después de leer la información, el cliente pasa a David con el tema ya escrito.
-function dudaTexto(tema) {
-  const link = davidLink(`Hola David, vengo del asistente. Tengo una duda sobre ${tema}.`);
+function dudaTexto(tema, from) {
+  const link = davidLink(`Hola David, vengo del asistente. Tengo una duda sobre ${tema}.`, from);
   return link
     ? `Claro. Escríbele a David y él te resuelve la duda sobre ${tema} personalmente (el mensaje ya va escrito):\n\n${link}\n\nSi quieres seguir viendo opciones, escribe *menú*.`
     : `Claro. Le avisé a David y te responde personalmente por este chat sobre ${tema}.`;
@@ -692,9 +694,70 @@ const isPaused = async (wa_id) => (await kv("GET", `wa:pause:${wa_id}`)) === "1"
 // Meta puede reenviar el mismo evento: se procesa una sola vez si hay Redis.
 const firstTime = async (msgId) => (await kv("SET", `wa:seen:${msgId}`, "1", "NX", "EX", "172800")) !== null;
 
+// ---------- Origen de cada contacto ----------
+// Los enlaces de la web y de las redes agregan al mensaje prellenado una línea como
+// «Vengo de Instagram, por la página web.» (ver /origen.js). El bot la lee, la quita antes de
+// interpretar el mensaje y guarda el origen del contacto. Sin esa línea, el contacto llegó
+// directo por WhatsApp. Los anuncios de Meta (clic a WhatsApp) traen su propio «referral».
+const REDES = { instagram: "Instagram", facebook: "Facebook", linkedin: "LinkedIn", tiktok: "TikTok", youtube: "YouTube", google: "Google" };
+export const ORIGEN_DIRECTO = "WhatsApp directo";
+const ORIGEN = new Map(); // origen conocido en esta ejecución (respaldo cuando no hay Redis)
+const RE_TAG = /\s*\(?\s*(?:vengo|llegu[eé]) (?:de|por) (la p[aá]gina web|tu p[aá]gina|tus redes|instagram|facebook|linkedin|tiktok|youtube|google)(?:,? (?:por|desde) (?:la|tu) p[aá]gina web)?\.?\s*\)?\s*$/i;
+const sinTildes = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+export function leerOrigen(msg = {}, text = "") {
+  const ref = msg.referral;
+  if (ref) {
+    const u = sinTildes(ref.source_url || "");
+    const red = /instagram/.test(u) ? "Instagram" : /facebook|fb\.me/.test(u) ? "Facebook" : "Meta";
+    const tipo = ref.source_type === "ad" ? "anuncio" : "publicación";
+    return { origen: `${red} (${tipo})`, limpio: text, detalle: (ref.headline || ref.body || "").slice(0, 120) };
+  }
+  const m = text.match(RE_TAG);
+  if (m) {
+    const k = sinTildes(m[1]);
+    const red = REDES[k] || (/redes/.test(k) ? "Redes sociales" : null);
+    const viaWeb = /p[aá]gina web/i.test(m[0].slice(m[0].indexOf(m[1]) + m[1].length));
+    const origen = red ? (viaWeb ? `${red} (por la página web)` : red) : "Página web";
+    return { origen, limpio: text.slice(0, m.index).replace(/[\s,.;:]+$/, "") };
+  }
+  // Mensajes que solo se escriben desde la web, aunque no traigan la línea de origen.
+  const f = text.match(/me conoci[oó] por:\s*(.+)$/im);
+  if (f) return { origen: "Página web (formulario)", limpio: text, detalle: "Dijo que lo conoció por: " + f[1].trim() };
+  if (/^quiero revisar mi resultado de /i.test(text)) return { origen: "Página web (herramientas)", limpio: text };
+  if (/^hola david, quiero (informaci[oó]n sobre|inscribir mi empresa|una propuesta de conferencia)/i.test(text)) return { origen: "Página web (portafolio)", limpio: text };
+  return { origen: null, limpio: text };
+}
+
+// Registra el contacto la primera vez y conserva su origen. Si llegó sin origen y después
+// escribe desde un enlace etiquetado, se corrige el origen.
+async function registrarContacto(from, nombre, leido) {
+  const clave = "wa:contactos";
+  const previo = await kv("HGET", clave, from);
+  let c = null;
+  try { c = previo ? JSON.parse(previo) : null; } catch { c = null; }
+  const ahora = new Date().toISOString();
+  if (!c) c = { wa_id: from, nombre: nombre || "", origen: leido.origen || ORIGEN.get(from) || ORIGEN_DIRECTO, primera: ahora, mensajes: 0 };
+  else if (leido.origen && c.origen === ORIGEN_DIRECTO) c.origen = leido.origen;
+  if (leido.detalle && !c.detalle) c.detalle = leido.detalle;
+  if (nombre && !c.nombre) c.nombre = nombre;
+  c.ultima = ahora;
+  c.mensajes = (c.mensajes || 0) + 1;
+  ORIGEN.set(from, c.origen);
+  await kv("HSET", clave, from, JSON.stringify(c));
+  return c;
+}
+
 async function saveLead(lead) {
-  const row = { fecha: new Date().toISOString(), canal: "whatsapp", ...lead };
+  const row = { fecha: new Date().toISOString(), canal: "whatsapp", origen: ORIGEN.get(lead.wa_id) || ORIGEN_DIRECTO, ...lead };
   await kv("LPUSH", "wa:leads", JSON.stringify(row));
+  await kv("LTRIM", "wa:leads", "0", "1999");
+  if (lead.motivo) {
+    const c = await kv("HGET", "wa:contactos", lead.wa_id);
+    if (c) {
+      try { await kv("HSET", "wa:contactos", lead.wa_id, JSON.stringify({ ...JSON.parse(c), motivo: lead.motivo })); } catch {}
+    }
+  }
   const hook = process.env.LEADS_WEBHOOK_URL;
   if (hook) {
     try {
@@ -709,7 +772,8 @@ async function notifyOwner(from, name, motivo, texto = "") {
   await saveLead({ wa_id: from, nombre: name || "", motivo, texto: texto.slice(0, 1000) });
   const owner = process.env.OWNER_WHATSAPP;
   if (!owner || owner === from) return;
-  const resumen = `${name || "Sin nombre"} (${/^\d+$/.test(from) ? "+" + from : "usuario de WhatsApp sin número visible"}) · ${motivo}${texto ? " · " + texto.slice(0, 300) : ""}`.replace(/\s*\n+\s*/g, " · ");
+  const origen = ORIGEN.get(from) || ORIGEN_DIRECTO;
+  const resumen = `${name || "Sin nombre"} (${/^\d+$/.test(from) ? "+" + from : "usuario de WhatsApp sin número visible"}) · Origen: ${origen} · ${motivo}${texto ? " · " + texto.slice(0, 300) : ""}`.replace(/\s*\n+\s*/g, " · ");
   if (process.env.OWNER_TEMPLATE) {
     return wa({
       to: owner,
@@ -848,7 +912,7 @@ async function doAction(from, contact, id) {
 
   if (/^q/.test(id) && temaDuda(id)) {
     const tema = temaDuda(id);
-    await sendButtons(from, dudaTexto(tema), [MENU_BTN]);
+    await sendButtons(from, dudaTexto(tema, from), [MENU_BTN]);
     await pause(from);
     return notifyOwner(from, fullName, `tiene una duda sobre ${tema}`);
   }
@@ -868,6 +932,14 @@ async function doAction(from, contact, id) {
     return notifyOwner(from, fullName, `quiere agendar: ${modalidad}, franja ${franja}`);
   }
 
+  if (id === "david" && process.env.DAVID_WA) {
+    await sendButtons(from,
+      "Claro. David te atiende personalmente en su WhatsApp (el mensaje ya va escrito):\n\n" +
+      davidLink("Hola David, vengo del asistente y tengo una consulta.", from) +
+      "\n\nSi quieres seguir viendo opciones, escribe *menú*.", [MENU_BTN]);
+    await pause(from);
+    return notifyOwner(from, fullName, "pidió hablar con David");
+  }
   const r = RESPUESTAS[id];
   if (!r) return sendMenu(from);
   await sendButtons(from, r.text, r.buttons, r.img);
@@ -883,13 +955,18 @@ export async function handleMessage(msg, contact) {
   if (!(await firstTime(msg.id))) return;
   wa({ status: "read", message_id: msg.id }).catch(() => {});
 
+  const leido = leerOrigen(msg, (msg.text?.body || "").trim());
+  if (leido.origen) ORIGEN.set(from, leido.origen);
+  await registrarContacto(from, contact?.profile?.name || "", leido);
+
   if (msg.type === "interactive") {
     const id = msg.interactive?.list_reply?.id || msg.interactive?.button_reply?.id || "menu";
     if (id === "menu") await unpause(from);
     return doAction(from, contact, id);
   }
 
-  const text = (msg.text?.body || "").trim();
+  // Sin la línea de origen, «Hola. Vengo de Instagram» se interpreta como un saludo.
+  const text = leido.limpio || (leido.origen ? "Hola" : "");
   const ruta = route(text);
 
   // Si David está conversando personalmente con este contacto, el bot calla salvo que pidan el menú.
@@ -903,7 +980,7 @@ export async function handleMessage(msg, contact) {
   }
   if (ruta === "solicitud") {
     // Flujo pedido por David: primero el bot, después él en su WhatsApp (DAVID_WA) con el contexto prellenado.
-    const link = davidLink("Hola David, vengo del asistente. " + text.slice(0, 300));
+    const link = davidLink("Hola David, vengo del asistente. " + text.slice(0, 300), from);
     await sendButtons(from,
       link
         ? "Gracias, recibí tus datos y ya le avisé a David. Para seguir con él, escríbele aquí (el mensaje ya va escrito):\n\n" + link
@@ -921,7 +998,7 @@ export async function handleMessage(msg, contact) {
   }
   if (msg.type !== "text") {
     // Audios, imágenes o documentos: se avisa a David, el bot no los interpreta.
-    const link = davidLink("Hola David, te envío un archivo que mandé al asistente.");
+    const link = davidLink("Hola David, te envío un archivo que mandé al asistente.", from);
     await sendButtons(from,
       link
         ? "Recibido. Los documentos, fotos y audios los revisa David personalmente. Envíaselos a su WhatsApp aquí:\n\n" + link
