@@ -57,3 +57,9 @@ const cols = Object.keys(rows[0]);
 const esc = (v) => `"${String(v).replace(/"/g, '""')}"`;
 writeFileSync(new URL("../catalogo/feed.csv", import.meta.url), [cols.join(","), ...rows.map((r) => cols.map((k) => esc(r[k])).join(","))].join("\n") + "\n");
 console.log(`${rows.length} productos en catalogo/feed.csv`);
+
+// Catálogo del 322 (app WhatsApp Business): la app no muestra productos en $0,
+// así que los servicios sin tarifa publicada llevan un valor simbólico de $7.
+const rows322 = rows.map((r) => (r.price === "0 COP" ? { ...r, price: "7 COP" } : r));
+writeFileSync(new URL("../catalogo/feed-322.csv", import.meta.url), [cols.join(","), ...rows322.map((r) => cols.map((k) => esc(r[k])).join(","))].join("\n") + "\n");
+console.log(`${rows322.length} productos en catalogo/feed-322.csv`);
