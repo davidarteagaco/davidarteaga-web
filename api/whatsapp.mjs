@@ -112,7 +112,7 @@ function servicioDetalle(tipo, i) {
   return (
     `*${nombre}*\n\n${necesidad}\n\n${que}\n\n✅ Te queda: ${queda}.\n\n` +
     "Se puede hacer dentro de Fábricas de Productividad, con buena parte del costo cubierto por el programa, o como asesoría particular. En los dos casos medimos antes y después.\n\n" +
-    "📅 El siguiente paso es una cita de diagnóstico sin costo: sábados presencial o videollamada de lunes a sábado."
+    "📅 El siguiente paso es una cita de diagnóstico sin costo: sábados presencial o videollamada de lunes a viernes de 6 a 8 p. m."
   );
 }
 
@@ -311,7 +311,7 @@ const MAS = {
         { id: "comercial", title: "📈 Vender más", description: "Clientes, embudo de ventas, fidelización e indicadores" },
         { id: "productividad", title: "⚙️ Producir mejor", description: "Roles, cargas de trabajo, incentivos y desempeño" },
         { id: "dx", title: "📊 Test rápido", description: "Siete preguntas para saber por dónde empezar en tu empresa" },
-        { id: "ag", title: "📅 Agendar una cita", description: "Sábados presencial o videollamada de lunes a sábado" },
+        { id: "ag", title: "📅 Agendar una cita", description: "Sábados presencial o videollamada L-V 6-8 p. m." },
       ] },
       { title: "Más", rows: [
         { id: "catalogo", title: "🛍️ Catálogo", description: "Todos los productos y servicios en un solo lugar" },
@@ -559,17 +559,17 @@ export function dxResult(answers) {
 
 // ---------- Agenda ----------
 export const AGENDA = [
-  ["Sábado Medellín", "Presencial, sábado entre 6 a. m. y 6 p. m. en Medellín"],
-  ["Sábado Caucasia", "Presencial, sábado entre 6 a. m. y 6 p. m. en Caucasia"],
+  ["Sábado Medellín", "Presencial, sábado entre 7 a. m. y 5 p. m. en Medellín"],
+  ["Sábado Caucasia", "Presencial, sábado entre 7 a. m. y 5 p. m. en Caucasia"],
   ["Sábado otro municipio", "Presencial, sábado, en otro municipio de Antioquia"],
-  ["Videollamada 2 h", "Videollamada de 2 horas, lunes a sábado hasta 8 p. m."],
+  ["Videollamada 2 h", "Videollamada de 2 horas, lunes a viernes de 6 a 8 p. m."],
 ];
 const FRANJAS = ["Mañana", "Tarde", "Me da igual"];
 
 function agendaMenu() {
   return {
     type: "list",
-    body: { text: "*Agendar sesión*\n\nAtiendo los sábados de 6 a. m. a 6 p. m. de forma presencial, y por videollamada de 2 horas de lunes a sábado, con cita hasta las 8 p. m., para que tu operación no se detenga.\n\n¿Qué modalidad prefieres?" },
+    body: { text: "*Agendar sesión*\n\nAtiendo los sábados de 7 a. m. a 5 p. m. de forma presencial, y por videollamada de 2 horas de lunes a viernes, de 6 a 8 p. m., para que tu operación no se detenga.\n\n¿Qué modalidad prefieres?" },
     action: {
       button: "Elegir modalidad",
       sections: [{ title: "Modalidad", rows: AGENDA.map(([t, d], i) => ({ id: `ag${i}`, title: t, description: d })) }],
