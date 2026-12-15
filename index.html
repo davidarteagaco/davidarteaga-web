@@ -1920,9 +1920,12 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
     g.gain.setValueAtTime(.0001,c);g.gain.linearRampToValueAtTime(.2,c+.03);g.gain.setValueAtTime(.2,c+dur-.04);g.gain.exponentialRampToValueAtTime(.0001,c+dur);
     s.connect(lp);lp.connect(am);am.connect(g);g.connect(out);s.start(c);s.stop(c+dur+.05);lfo.start(c);lfo.stop(c+dur+.05);
     const fin=c+dur;golpe(fin,320,1.2,.35,.09);parcial(fin,85,.3,.16,'sine');golpe(fin,1800,4,.12,.04);
-    // 4. monedas que tintinean dentro del cajón
-    const n=fuerte?7:5;for(let i=0;i<n;i++){const tm=fin+.01+Math.random()*.22,fq=3200+Math.random()*2600,pk=(.05+Math.random()*.05)*v;
-      parcial(tm,fq,pk,.07+Math.random()*.08);parcial(tm,fq*1.47,pk*.6,.05);parcial(tm,fq*2.09,pk*.35,.035);golpe(tm,6500,6,pk*1.2,.012)}}
+    // 4. monedas: caen en cascada, rebotan y tintinean dentro del cajón
+    const moneda=(tm,fq,pk)=>{parcial(tm,fq,pk,.09+Math.random()*.1);parcial(tm,fq*1.47,pk*.7,.07);parcial(tm,fq*2.09,pk*.45,.05);parcial(tm,fq*2.76,pk*.25,.035);golpe(tm,7000,5,pk*1.4,.01)};
+    const n=fuerte?14:10;for(let i=0;i<n;i++){const tm=fin+.005+Math.pow(Math.random(),1.6)*.45,fq=2600+Math.random()*3400,pk=(.06+Math.random()*.07)*v*(1-(tm-fin)*.9);
+      moneda(tm,fq,pk);if(Math.random()<.6)moneda(tm+.04+Math.random()*.05,fq*(1+Math.random()*.03),pk*.45)}
+    // rodar de una moneda que se asienta
+    const r0=fin+.35;for(let k=0;k<6;k++)moneda(r0+k*.05*(1-k*.1),4200-k*60,.035*v*(1-k*.13))}
   // cada clic suena a caja registradora
   addEventListener('click',e=>{if(e.target.closest('a,button,summary,[role="tab"],[data-go],.orb-btn,label,input[type="checkbox"]'))sfx('tick')},true);
   window.DA.sfx=sfx;
