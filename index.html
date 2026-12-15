@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>David Arteaga · Consultor en ventas y productividad en Medellín y Antioquia</title>
-<meta name="description" content="Consultor y extensionista de Fábricas de Productividad y Sostenibilidad en Gestión Comercial y Productividad Laboral para pymes de Medellín, Caucasia y Antioquia. Atención de lunes a viernes de 12 m. a 2 p. m. y de 6 a 8 p. m., y sábados de 7 a. m. a 6 p. m. Asesoría gratuita.">
+<title>David Arteaga · Extensionista de Fábricas de Productividad · Consultor en ventas y productividad en Colombia</title>
+<meta name="description" content="Consultor y extensionista de Fábricas de Productividad y Sostenibilidad en Gestión Comercial y Productividad Laboral para pymes de todo Colombia, con atención presencial en Medellín y Antioquia. Diagnóstico gratuito. Atención de lunes a viernes de 12 m. a 2 p. m. y de 6 a 8 p. m., y sábados de 7 a. m. a 6 p. m.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.davidarteaga.co/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="David Arteaga®">
 <meta property="og:title" content="David Arteaga · Vender más y producir mejor">
-<meta property="og:description" content="Consultor y extensionista en Gestión Comercial y Productividad Laboral para pymes de Medellín, Caucasia y Antioquia. Más de 30.000 horas en banca, 300 horas de consultoría con la Cámara de Comercio y 2.000 horas de docencia en el ITM.">
+<meta property="og:description" content="Consultor y extensionista en Gestión Comercial y Productividad Laboral para pymes de todo Colombia. Más de 30.000 horas en banca, 300 horas de consultoría con la Cámara de Comercio y 2.000 horas de docencia en el ITM.">
 <meta property="og:url" content="https://www.davidarteaga.co/">
 <meta property="og:image" content="https://www.davidarteaga.co/og.png">
 <meta property="og:image:width" content="1200">
@@ -1139,11 +1139,49 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
 .orb.orb-pieza .pieza-3d{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.55))}
 .orb.orb-pieza b{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font:600 12px/1 var(--f-mono);letter-spacing:.2em;color:#8fb0ff;background:rgba(5,8,15,.7);padding:6px 10px;border-radius:999px;border:1px solid rgba(143,176,255,.25)}
 .orb-btn:hover .orb.orb-pieza,.orb-btn:focus-visible .orb.orb-pieza{transform:translateY(-6px)}
+
+/* ===== Ronda 2: inicio con tablero interactivo ===== */
+.intro[hidden]{display:none!important}
+.tablero-velo{transition:opacity .6s}
+body.tablero-juego .tablero-velo{opacity:.35}
+.hero-tablero{min-height:100svh;display:flex;align-items:center;padding-top:96px!important;padding-bottom:120px!important;position:relative}
+.hero-tablero::before{display:none}
+.hero-tablero>.wrap{width:100%}
+.hero-copy{max-width:540px;display:flex;flex-direction:column;gap:20px;padding:28px;border-radius:22px;
+  background:linear-gradient(160deg,rgba(10,16,34,.72),rgba(4,7,16,.55));border:1px solid rgba(160,190,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hero-copy .eyebrow{color:#8fb0ff}
+.hero-copy .h-hero{font-size:clamp(34px,4.4vw,60px);line-height:1.05;margin:0}
+.hero-copy .oferta{font-size:clamp(16px,1.4vw,18.5px);line-height:1.55;color:#d3dcf2;margin:0}
+.hero-copy .oferta b{color:#fff}
+.hero-pista{font-size:13.5px;color:#9fb2dc;margin:0;display:flex;gap:8px;align-items:center}
+.hero-pista span{font-size:18px;color:#8fb0ff}
+.tablero-aviso{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);z-index:40;margin:0;
+  padding:12px 18px;border-radius:999px;background:rgba(8,14,30,.88);border:1px solid rgba(120,160,255,.35);color:#fff;font-weight:600;font-size:14.5px;
+  opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;white-space:nowrap}
+.tablero-aviso.ver{opacity:1;transform:translate(-50%,0)}
+body.sobre-pieza{cursor:pointer}
+@media (max-width:820px){
+  .hero-tablero{align-items:flex-start;padding-top:78px!important;min-height:100svh}
+  .hero-copy{padding:18px;gap:12px;background:linear-gradient(180deg,rgba(4,7,16,.86),rgba(4,7,16,.62))}
+  .hero-copy .h-hero{font-size:clamp(26px,7.4vw,32px)}
+  .hero-copy .eyebrow{display:none}
+  .hero-copy .oferta{font-size:15px}
+  .hero-pista{font-size:12.5px}
+  .hero-copy .row{flex-wrap:wrap;gap:10px}.hero-copy .row .btn{flex:1 1 auto;justify-content:center}
+  .tablero-aviso{white-space:normal;text-align:center;width:max-content;max-width:88vw}
+}
+.vgrid.vgrid-1{grid-template-columns:minmax(0,380px);justify-content:center}
+.bne .pasos{margin:12px 0 16px;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+.bne .pasos li{line-height:1.5}.bne .row{flex-wrap:wrap;gap:10px;margin-bottom:10px}
+/* carrusel de piezas */
+.cs-track.auto{scroll-snap-type:none;scrollbar-width:none}
+.caso-link{display:inline-block;margin:14px 0 4px;color:#8fb0ff;font-weight:600;text-decoration:none}.caso-link:hover{text-decoration:underline}
+.cs-track.auto::-webkit-scrollbar{display:none}
 </style>
 <script type="importmap">{"imports":{"three":"/vendor/three-0.160.0.module.min.js"}}</script>
 <style>.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;gap:28px;margin-top:36px}.vgrid figure{margin:0}.vgrid video{width:100%;height:auto;max-height:78vh;aspect-ratio:9/16;object-fit:cover;background:#05080f;border-radius:18px;border:1px solid rgba(255,255,255,.12);display:block;box-shadow:0 30px 60px -28px rgba(0,0,0,.9)}.vgrid figcaption{margin-top:10px;font-size:14px;opacity:.8;text-align:center}@media (max-width:640px){.vgrid{grid-template-columns:minmax(0,300px)}}</style>
 </head>
-<body class="in-intro">
+<body>
 
 <header class="bar" id="bar">
   <a class="brand" href="#inicio" aria-label="David Arteaga, ir a la bienvenida">
@@ -1153,12 +1191,12 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
   <div class="where" aria-live="polite"><span id="where-n">1 / 6</span><b id="where-t">Bienvenida</b></div>
   <div class="bar-actions">
     <button class="btn ghost sm snd" id="snd" aria-pressed="true" title="Activar o desactivar el sonido" aria-label="Sonido"><svg class="snd-i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="snd-l">Sonido: sí</span></button>
-    <a class="btn primary sm" href="#asesoria">Asesoría gratuita</a>
+    <a class="btn primary sm" href="/api/ir?m=diagnostico&amp;o=barra" target="_blank" rel="noopener" data-wa="barra">Diagnóstico gratuito</a>
   </div>
 </header>
 
 <!-- ============ ENTRADA A LA CASA ============ -->
-<section class="intro" id="intro" aria-label="Entrada a la oficina">
+<section class="intro" id="intro" aria-label="Entrada a la oficina" hidden>
   <div class="stage" id="stage">
     <div class="poster" id="poster" aria-hidden="true">
       <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
@@ -1215,88 +1253,72 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
 <article class="face" id="f1" data-face="1" data-title="Bienvenida" aria-label="Cara 1: Bienvenida">
  <div class="shade"></div>
  <div class="face-pad">
-  <section class="sec" aria-labelledby="t-inicio">
-   <div class="spot" aria-hidden="true"></div>
+  <section class="sec hero-tablero" aria-labelledby="t-inicio">
    <div class="wrap">
-    <div class="room-label" data-r><i></i>Cara 1 · Bienvenida</div>
-    <div class="hero">
-     <div class="stack" style="gap:24px">
-      <p class="eyebrow" data-r style="--d:1">Extensionista en Gestión Comercial y Productividad Laboral</p>
-      <h1 class="h-hero split" id="t-inicio">Si quieres vender más con lo que ya tienes, yo te enseño.</h1>
-      <p class="lead" data-r style="--d:3">Soy David Arteaga. Llevo más de 16 años en la banca viendo por dentro cómo funcionan las empresas: lo que les deja dinero y lo que se lo come sin que nadie lo note. Hoy me siento con empresarios como tú a revisar los números y a armar un plan que tu gente sí pueda cumplir.</p>
-      <div class="row" data-r style="--d:4">
-       <a class="btn primary" href="#asesoria" data-mag>Quiero mi asesoría gratuita <span class="arr">→</span></a>
-       <button class="btn" data-next data-mag>Recorrer la casa <span class="arr">→</span></button>
-      </div>
-      <div class="horario" data-r style="--d:5"><span class="h-k">Atención para empresas de Fábricas de Productividad</span><ul><li><b>Lunes a viernes</b><span>12:00 m. a 2:00 p. m.</span><small>Horario de receso bancario</small></li><li><b>Lunes a viernes</b><span>6:00 a 8:00 p. m.</span><small>Videollamada o presencial</small></li><li><b>Sábados</b><span>7:00 a. m. a 6:00 p. m.</span><small>Presencial en tu empresa</small></li></ul><p>Para que tu empresa no pierda el conocimiento especializado y tu operación no se detenga.</p></div>
+    <div class="hero-copy">
+     <p class="eyebrow">Extensionista de Fábricas de Productividad · Gestión Comercial y Productividad Laboral</p>
+     <h1 class="h-hero" id="t-inicio">Si quieres vender más con lo que ya tienes, yo te enseño.</h1>
+     <p class="oferta">Hasta <b>60 horas de consultoría</b> en tu empresa con el programa Fábricas de Productividad. Una microempresa aporta como máximo <b>$1.410.000</b>, el 10&nbsp;%.</p>
+     <div class="row">
+      <a class="btn primary btn-wa" href="/api/ir?m=diagnostico&amp;o=inicio" target="_blank" rel="noopener" data-wa="inicio" data-mag>Diagnóstico gratuito para tu empresa <span class="arr">→</span></a>
+      <a class="btn" href="#califica">¿Mi empresa califica?</a>
      </div>
-     <div class="portrait has-photo" id="portrait" data-r="scale" style="--d:2">
-      <picture><source srcset="/media/david-escritorio.webp" type="image/webp"><img src="/media/david-escritorio.jpg" alt="David Arteaga sonriendo en su escritorio, listo para revisar los números de una empresa" width="900" height="1599" fetchpriority="high"></picture>
-      <span class="chip"><i></i>Atención presencial los sábados</span>
-     </div>
+     <p class="hero-pista"><span aria-hidden="true">♞</span> Mueve una pieza blanca en el tablero: toca la pieza y luego la casilla.</p>
     </div>
-    <div class="stats">
+   </div>
+   <p class="tablero-aviso" id="tablero-aviso" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="sec dark" id="resultados" aria-labelledby="t-res">
+   <div class="wrap">
+    <div class="sec-head">
+     <div>
+      <div class="room-label" data-r><i></i>Trayectoria verificable</div>
+      <h2 class="h-xl split" id="t-res">Resultados con nombre, año e indicador.</h2>
+     </div>
+     <p class="lead" data-r style="--d:2">Lo que gana una empresa cuando mide y ejecuta. Más de tres años como extensionista del programa Fábricas de Productividad con la Cámara de Comercio. Cada resultado se mide contra una línea base, con la metodología del programa y fuentes de la propia empresa.</p>
+    </div>
+    <div class="grid g3 kpis">
+     <div class="card" data-r style="--d:1"><b data-count="5">5</b><span>intervenciones documentadas con la Cámara de Comercio en Gestión Comercial y Productividad Laboral</span></div>
+     <div class="card" data-r style="--d:2"><b data-count="32" data-prefix="+" data-suffix="%">+32%</b><span>en ventas mensuales en Vimar Vidrios, el mayor crecimiento medido contra línea base (ciclo 7)</span></div>
+     <div class="card" data-r style="--d:3"><b data-count="3" data-prefix="+" data-suffix=" años">+3 años</b><span>en Fábricas de Productividad con la Cámara de Comercio</span></div>
+    </div>
+    <div class="cases3 cases-lineas">
+     <article class="card" data-r style="--d:1"><div class="duo"><figure class="ph-card case-ph "><picture><source srcset="/media/puntomovil-local.webp" type="image/webp"><img src="/media/puntomovil-local.jpg" alt="Fachada del local 059 de Punto Móvil en el Centro Comercial Monterrey" width="600" height="800" loading="lazy"></picture></figure><figure class="ph-card case-ph "><picture><source srcset="/media/puntomovil-equipo.webp" type="image/webp"><img src="/media/puntomovil-equipo.jpg" alt="David Arteaga con el equipo de Punto Móvil durante la asesoría" width="1000" height="750" loading="lazy"></picture></figure></div><span class="tag">Ciclo 5 · 2024</span><h3>Punto Móvil Monterrey S.A.S.</h3><div class="lineas"><div class="linea"><span class="ln-t">Productividad Laboral</span><p>Productos o servicios entregados al cliente final: de <b>82</b> a <b>101</b>.</p></div></div><dl class="val"><div><dt>Actividad</dt><dd>Comercialización de celulares, accesorios y equipos de tecnología</dd></div><div><dt>Ubicación</dt><dd>Local 059, Centro Comercial Monterrey, Medellín</dd></div><div><dt>Verifica</dt><dd><a href="https://www.puntomovilcol.com" target="_blank" rel="noopener">puntomovilcol.com</a></dd></div></dl><a class="caso-link" href="/casos/punto-movil/">Ver el caso completo →</a></article>
+     <article class="card" data-r style="--d:2"><figure class="ph-card case-ph "><picture><source srcset="/media/unoauno-equipo.webp" type="image/webp"><img src="/media/unoauno-equipo.jpg" alt="David Arteaga con el equipo de Uno a Uno Mobiliario" width="600" height="800" loading="lazy"></picture></figure><span class="tag">Ciclo 7 · cierre 2026</span><h3>Uno a Uno Mobiliario S.A.S.</h3><div class="lineas"><div class="linea"><span class="ln-t">Gestión Comercial</span><p>Ventas <b>+30,67 %</b> (enero y febrero de 2026 frente al mismo período de 2025), con cotizador de proyectos y calculadora de costos y precios.</p></div></div><dl class="val"><div><dt>Actividad</dt><dd>Diseño y fabricación de mobiliario de madera personalizado</dd></div><div><dt>Verifica</dt><dd><a href="https://www.instagram.com/unoaunomobiliario" target="_blank" rel="noopener">@unoaunomobiliario</a></dd></div></dl><a class="caso-link" href="/casos/uno-a-uno-mobiliario/">Ver el caso completo →</a></article>
+     <article class="card" data-r style="--d:3"><figure class="ph-card case-ph "><picture><source srcset="/media/vimar-capacitacion.webp" type="image/webp"><img src="/media/vimar-capacitacion.jpg" alt="Sesión de trabajo con el equipo de Vimar Vidrios en sus instalaciones" width="900" height="1144" loading="lazy"></picture></figure><span class="tag">Ciclos 7 y 8 · 2026</span><h3>Vimar Vidrios Medellín S.A.S.</h3><div class="lineas"><div class="linea"><span class="ln-t">Gestión Comercial</span><p>Ventas <b>+31,94 %</b> (abril frente a febrero de 2026) y venta cruzada de 16,61 % a <b>52,94 %</b>.</p></div><div class="linea"><span class="ln-t">Productividad Laboral</span><p>Registros de venta por asesora: de 264,5 a <b>333</b> al mes (<b>+25,9 %</b>).</p></div></div><dl class="val"><div><dt>Actividad</dt><dd>Comercialización, transformación e instalación de vidrios</dd></div><div><dt>Ubicación</dt><dd>Calle 30 # 54A-43, Zona Industrial de Belén, Medellín</dd></div><div><dt>Verifica</dt><dd><a href="https://vidriosvimar.com.co/" target="_blank" rel="noopener">vidriosvimar.com.co</a></dd></div></dl><a class="caso-link" href="/casos/vimar-vidrios/">Ver el caso completo →</a></article>
+     <article class="card" data-r style="--d:4"><div class="duo"><figure class="ph-card case-ph "><picture><source srcset="/media/cempi-equipo.webp" type="image/webp"><img src="/media/cempi-equipo.jpg" alt="David Arteaga con el equipo de CEMPI en Caucasia" width="1000" height="750" loading="lazy"></picture></figure><figure class="ph-card case-ph "><picture><source srcset="/media/cempi-reunion.webp" type="image/webp"><img src="/media/cempi-reunion.jpg" alt="Reunión de trabajo con el equipo de CEMPI frente a los indicadores" width="1000" height="750" loading="lazy"></picture></figure></div><span class="tag">Ciclo 8 · 2026</span><h3>CEMPI · Centro Empresarial Informático S.A.S.</h3><div class="lineas"><div class="linea"><span class="ln-t">Gestión Comercial</span><p>Estrategia comercial para un corresponsal bancario: segmentación de depositantes, retirantes y clientes mixtos, prospección de nuevos flujos y cuidado del cupo operativo. Resultados en medición.</p></div></div><dl class="val"><div><dt>Actividad</dt><dd>Corresponsal bancario de Bancolombia: depósitos, retiros, pagos y recaudos</dd></div><div><dt>Ubicación</dt><dd>Calle 20 # 10-51, Caucasia, Antioquia</dd></div><div><dt>Verifica</dt><dd><a href="https://cempi.co/" target="_blank" rel="noopener">cempi.co</a></dd></div></dl></article>
+    </div>
+    <p class="note" style="margin-top:14px;color:var(--on-night-muted)">Resultados tomados de las actas de cierre aprobadas en el programa, medidos contra línea base con la metodología de Fábricas de Productividad. Casos publicados con autorización de cada empresa.</p>
+   </div>
+   <div class="logos" aria-label="Empresas e instituciones que han trabajado conmigo" data-r>
+    <div class="logos-track" id="logos-track"></div>
+   </div>
+  </section>
+
+
+  <section class="sec" id="trayectoria" aria-labelledby="t-tray">
+   <div class="wrap">
+    <h2 class="h-l" id="t-tray" data-r>Experiencia que se puede contar.</h2>
+    <div class="stats" style="margin-top:28px">
      <div data-r style="--d:1"><b data-count="30000" data-prefix="+">+30.000</b><span>horas asesorando con productos financieros</span></div>
      <div data-r style="--d:2"><b data-count="2000" data-prefix="+">+2.000</b><span>horas formando contadores públicos e ingenieros en la universidad</span></div>
      <div data-r style="--d:3"><b data-count="500" data-prefix="+">+500</b><span>casos de gestión bancaria acompañados</span></div>
      <div data-r style="--d:4"><b data-count="300" data-prefix="+">+300</b><span>horas asesorando empresas en Fábricas de Productividad</span></div>
     </div>
+    <div class="horario" data-r style="--d:5;margin-top:36px"><span class="h-k">Atención para empresas de Fábricas de Productividad</span><ul><li><b>Lunes a viernes</b><span>12:00 m. a 2:00 p. m.</span><small>Horario de receso bancario</small></li><li><b>Lunes a viernes</b><span>6:00 a 8:00 p. m.</span><small>Videollamada o presencial</small></li><li><b>Sábados</b><span>7:00 a. m. a 6:00 p. m.</span><small>Presencial en tu empresa</small></li></ul><p>Para que tu empresa no pierda el conocimiento especializado y tu operación no se detenga.</p></div>
    </div>
   </section>
-
 
   <section class="sec" id="videos" aria-labelledby="t-vid">
    <div class="wrap">
-    <div class="room-label" data-r><i></i>En 20 segundos</div>
-    <h2 class="h-xl" id="t-vid" data-r>Dos caminos para crecer: asesoría para tu empresa y crédito para tus proyectos.</h2>
-    <div class="vgrid" data-r style="--d:2">
+    <div class="room-label" data-r><i></i>Video</div>
+    <h2 class="h-xl" id="t-vid" data-r>En 20 segundos: cómo trabajo con tu empresa.</h2>
+    <div class="vgrid vgrid-1" data-r style="--d:2">
      <figure><video data-auto src="/media/videos/asesoria-fabricas.mp4" poster="/media/videos/asesoria-fabricas.jpg" controls muted autoplay loop playsinline preload="metadata" width="1080" height="1920" aria-label="Video: asesoría y Fábricas de Productividad"></video><figcaption>Asesoría y Fábricas de Productividad · <a href="/fabricas-de-productividad/">Conocer el programa</a></figcaption></figure>
-     <figure><video data-auto src="/media/videos/credito-banco-agrario.mp4" poster="/media/videos/credito-banco-agrario.jpg" controls muted autoplay loop playsinline preload="metadata" width="1080" height="1920" aria-label="Video: créditos Banco Agrario"></video><figcaption>Créditos Banco Agrario · <a href="/catalogo/#banca">Ver las líneas</a></figcaption></figure>
     </div>
    </div>
   </section>
-  <section class="sec" id="reconocimiento" aria-labelledby="t-rec">
-   <div class="wrap">
-    <div class="sec-head">
-     <div class="stack">
-      <div class="room-label" data-r><i></i>Credenciales que puedes verificar</div>
-      <h2 class="h-xl split" id="t-rec">Tres lugares donde ya confían en mi trabajo.</h2>
-     </div>
-     <p class="lead" data-r style="--d:2">No tienes que creerme por lo que dice esta página. Toca cada pieza y mira dónde puedes comprobarlo.</p>
-    </div>
-    <div class="orbs" id="orbs">
-     <button class="orb-btn" data-orb="0" data-r style="--d:1" aria-controls="cred-panel"><span class="orb o-white"><span class="tex"></span><span class="shine"></span><b>FPS</b></span><span class="orb-l"><i>01</i>Extensionista nacional</span></button>
-     <button class="orb-btn" data-orb="1" data-r style="--d:2" aria-controls="cred-panel"><span class="orb o-black"><span class="tex"></span><span class="shine"></span><b>Banca</b></span><span class="orb-l"><i>02</i>Gerente bancario</span></button>
-     <button class="orb-btn" data-orb="2" data-r style="--d:3" aria-controls="cred-panel"><span class="orb o-blue"><span class="tex"></span><span class="shine"></span><b>ITM</b></span><span class="orb-l"><i>03</i>Docente universitario</span></button>
-    </div>
-    <div class="cred-panel" id="cred-panel" hidden aria-live="polite">
-     <article class="cred" data-cred="0" hidden>
-      <span class="tag">Fábricas de Productividad y Sostenibilidad</span>
-      <h3>Extensionista en la Base Nacional de Extensionistas</h3>
-      <p>Hago parte de la Base Nacional de Extensionistas del programa Fábricas de Productividad y Sostenibilidad, en las líneas de Gestión Comercial y Productividad Laboral. Llevo más de tres años acompañando empresas con la Cámara de Comercio de Medellín para Antioquia.</p>
-      <p class="muted">Cómo verificarlo: entra a la consulta pública y busca mi nombre, <b>David Alejandro Arteaga Taborda</b>.</p>
-      <div class="row"><a class="btn primary" href="https://colombiaproductiva.my.site.com/fabricasdeproductividad/s/consulta-publica-extensionistas" target="_blank" rel="noopener">Consultar la Base Nacional <span class="arr">↗</span></a><button class="btn orb-back">Ver las otras credenciales</button></div>
-     </article>
-     <article class="cred" data-cred="1" hidden>
-      <span class="tag">Banco Agrario de Colombia</span>
-      <h3>Gerente bancario</h3>
-      <p>Llevo más de 16 años en el sector financiero, en Banco Agrario, Itaú y AV Villas. Desde febrero de 2013 estoy en el Banco Agrario de Colombia, donde cumplo funciones de gerencia bancaria. He acompañado más de 500 casos de gestión bancaria: sé leer una empresa desde sus números, su flujo de caja y su capacidad de pago.</p>
-      <p class="muted">Esa mirada de banquero es la que llevo a cada intervención: vender más solo vale la pena si la empresa también cobra, ahorra y crece con orden.</p>
-      <figure class="cred-vid"><video src="/media/video-credito.mp4" poster="/media/video-credito.jpg" controls playsinline preload="none" width="540" height="960"></video><figcaption>Reel: la experiencia se cuenta en las historias que ayudas a construir.</figcaption></figure>
-      <div class="row"><button class="btn primary" data-open-annex>Ver productos del Banco Agrario</button><button class="btn orb-back">Ver las otras credenciales</button></div>
-     </article>
-     <article class="cred" data-cred="2" hidden>
-      <span class="tag">Instituto Tecnológico Metropolitano · ITM</span>
-      <h3>Docente de la Facultad de Ciencias Económicas y Administrativas</h3>
-      <p>Desde 2023 soy docente de cátedra en el ITM, en la Facultad de Ciencias Económicas y Administrativas. Entre 2023 y 2026 el ITM me certifica aproximadamente 2.000 horas de docencia en 35 cursos, a lo largo de ocho semestres, en estas asignaturas:</p>
-      <ul class="subj"><li>Matemáticas Financieras <small>1.088 h</small></li><li>Riesgo de Crédito y Operacional <small>320 h</small></li><li>Costos y Presupuestos <small>256 h</small></li><li>Gerencia de Proyectos <small>192 h</small></li><li>Valoración de Empresas <small>64 h</small></li><li>Administración Financiera <small>64 h</small></li></ul>
-      <p class="muted">Enseñar me obliga a explicar simple lo que en una empresa suele ser complejo. Por eso mis indicadores se entienden, y tu equipo los puede usar sin depender de mí.</p>
-      <div class="row"><button class="btn orb-back">Ver las otras credenciales</button></div>
-     </article>
-    </div>
-   </div>
-  </section>
-
   <section class="sec alt" aria-labelledby="t-preg">
    <div class="wrap">
     <div class="sec-head">
@@ -1311,106 +1333,9 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
    </div>
   </section>
 
-  <section class="sec dark" id="resultados" aria-labelledby="t-res">
-   <div class="wrap">
-    <div class="sec-head">
-     <div>
-      <div class="room-label" data-r><i></i>Trayectoria verificable</div>
-      <h2 class="h-xl split" id="t-res">Resultados con nombre, año e indicador.</h2>
-     </div>
-     <p class="lead" data-r style="--d:2">Más de tres años como extensionista del programa Fábricas de Productividad con la Cámara de Comercio. Cada resultado se mide contra una línea base, con la metodología del programa y fuentes de la propia empresa.</p>
-    </div>
-    <div class="grid g3 kpis">
-     <div class="card" data-r style="--d:1"><b data-count="5">5</b><span>intervenciones documentadas con la Cámara de Comercio en Gestión Comercial y Productividad Laboral</span></div>
-     <div class="card" data-r style="--d:2"><b data-count="32" data-prefix="+" data-suffix="%">+32%</b><span>en ventas mensuales en Vimar Vidrios, el mayor crecimiento medido contra línea base (ciclo 7)</span></div>
-     <div class="card" data-r style="--d:3"><b data-count="3" data-prefix="+" data-suffix=" años">+3 años</b><span>en Fábricas de Productividad con la Cámara de Comercio</span></div>
-    </div>
-    <div class="cases3 cases-lineas">
-     <article class="card" data-r style="--d:1"><div class="duo"><figure class="ph-card case-ph "><picture><source srcset="/media/puntomovil-local.webp" type="image/webp"><img src="/media/puntomovil-local.jpg" alt="Fachada del local 059 de Punto Móvil en el Centro Comercial Monterrey" width="600" height="800" loading="lazy"></picture></figure><figure class="ph-card case-ph "><picture><source srcset="/media/puntomovil-equipo.webp" type="image/webp"><img src="/media/puntomovil-equipo.jpg" alt="David Arteaga con el equipo de Punto Móvil durante la asesoría" width="1000" height="750" loading="lazy"></picture></figure></div><span class="tag">Ciclo 5 · 2024</span><h3>Punto Móvil Monterrey S.A.S.</h3><div class="lineas"><div class="linea"><span class="ln-t">Productividad Laboral</span><p>Productos o servicios entregados al cliente final: de <b>82</b> a <b>101</b>.</p></div></div><dl class="val"><div><dt>Actividad</dt><dd>Comercialización de celulares, accesorios y equipos de tecnología</dd></div><div><dt>Ubicación</dt><dd>Local 059, Centro Comercial Monterrey, Medellín</dd></div><div><dt>Verifica</dt><dd><a href="https://www.puntomovilcol.com" target="_blank" rel="noopener">puntomovilcol.com</a></dd></div></dl></article>
-     <article class="card" data-r style="--d:2"><figure class="ph-card case-ph "><picture><source srcset="/media/unoauno-equipo.webp" type="image/webp"><img src="/media/unoauno-equipo.jpg" alt="David Arteaga con el equipo de Uno a Uno Mobiliario" width="600" height="800" loading="lazy"></picture></figure><span class="tag">Ciclo 7 · cierre 2026</span><h3>Uno a Uno Mobiliario S.A.S.</h3><div class="lineas"><div class="linea"><span class="ln-t">Gestión Comercial</span><p>Ventas <b>+30,67 %</b> (enero y febrero de 2026 frente al mismo período de 2025), con cotizador de proyectos y calculadora de costos y precios.</p></div></div><dl class="val"><div><dt>Actividad</dt><dd>Diseño y fabricación de mobiliario de madera personalizado</dd></div><div><dt>Verifica</dt><dd><a href="https://www.instagram.com/unoaunomobiliario" target="_blank" rel="noopener">@unoaunomobiliario</a></dd></div></dl></article>
-     <article class="card" data-r style="--d:3"><figure class="ph-card case-ph "><picture><source srcset="/media/vimar-capacitacion.webp" type="image/webp"><img src="/media/vimar-capacitacion.jpg" alt="Sesión de trabajo con el equipo de Vimar Vidrios en sus instalaciones" width="900" height="1144" loading="lazy"></picture></figure><span class="tag">Ciclos 7 y 8 · 2026</span><h3>Vimar Vidrios Medellín S.A.S.</h3><div class="lineas"><div class="linea"><span class="ln-t">Gestión Comercial</span><p>Ventas <b>+31,94 %</b> (abril frente a febrero de 2026) y venta cruzada de 16,61 % a <b>52,94 %</b>.</p></div><div class="linea"><span class="ln-t">Productividad Laboral</span><p>Registros de venta por asesora: de 264,5 a <b>333</b> al mes (<b>+25,9 %</b>).</p></div></div><dl class="val"><div><dt>Actividad</dt><dd>Comercialización, transformación e instalación de vidrios</dd></div><div><dt>Ubicación</dt><dd>Calle 30 # 54A-43, Zona Industrial de Belén, Medellín</dd></div><div><dt>Verifica</dt><dd><a href="https://vidriosvimar.com.co/" target="_blank" rel="noopener">vidriosvimar.com.co</a></dd></div></dl></article>
-     <article class="card" data-r style="--d:4"><div class="duo"><figure class="ph-card case-ph "><picture><source srcset="/media/cempi-equipo.webp" type="image/webp"><img src="/media/cempi-equipo.jpg" alt="David Arteaga con el equipo de CEMPI en Caucasia" width="1000" height="750" loading="lazy"></picture></figure><figure class="ph-card case-ph "><picture><source srcset="/media/cempi-reunion.webp" type="image/webp"><img src="/media/cempi-reunion.jpg" alt="Reunión de trabajo con el equipo de CEMPI frente a los indicadores" width="1000" height="750" loading="lazy"></picture></figure></div><span class="tag">Ciclo 8 · 2026</span><h3>CEMPI · Centro Empresarial Informático S.A.S.</h3><div class="lineas"><div class="linea"><span class="ln-t">Gestión Comercial</span><p>Estrategia comercial para un corresponsal bancario: segmentación de depositantes, retirantes y clientes mixtos, prospección de nuevos flujos y cuidado del cupo operativo. Resultados en medición.</p></div></div><dl class="val"><div><dt>Actividad</dt><dd>Corresponsal bancario de Bancolombia: depósitos, retiros, pagos y recaudos</dd></div><div><dt>Ubicación</dt><dd>Calle 20 # 10-51, Caucasia, Antioquia</dd></div><div><dt>Verifica</dt><dd><a href="https://cempi.co/" target="_blank" rel="noopener">cempi.co</a></dd></div></dl></article>
-    </div>
-    <p class="note" style="margin-top:14px;color:var(--on-night-muted)">Resultados tomados de las actas de cierre aprobadas en el programa, medidos contra línea base con la metodología de Fábricas de Productividad. Casos publicados con autorización de cada empresa.</p>
-   </div>
-   <div class="logos" aria-label="Empresas e instituciones que han trabajado conmigo" data-r>
-    <div class="logos-track" id="logos-track"></div>
-   </div>
-  </section>
-
-  <section class="sec" id="quien-soy" aria-labelledby="t-quien">
-   <div class="wrap">
-    <div class="about">
-     <div class="stack" style="gap:22px">
-      <div class="room-label" data-r><i></i>Quién te recibe</div>
-      <h2 class="h-xl split" id="t-quien">Leo tu empresa como la lee un banco y te la explico como un profesor.</h2>
-      <div class="story lead" data-r style="--d:2">
-       <p>Empecé en la banca en 2010 como asesor comercial de AV Villas (2010–2012); pasé por Itaú a comienzos de 2013 y desde febrero de ese año estoy en el Banco Agrario, donde hoy cumplo funciones de gerencia bancaria. He acompañado más de 500 casos de gestión bancaria y llevo más de 12 años asesorando empresas.</p>
-       <p>En 2023 empecé a dar clases en el ITM y confirmé algo que ya sabía: un indicador solo sirve si la gente lo entiende y lo usa. Por eso mi trabajo no termina en un informe. Termina cuando tu equipo puede seguir sin mí.</p>
-      </div>
-     </div>
-     <div class="card" data-r style="--d:3">
-      <span class="proto">Formación</span>
-      <ul class="clean edu" style="margin-top:6px">
-       <li><b>Ingeniero Administrador</b><span>Universidad Nacional de Colombia</span></li>
-       <li><b>Especialista en Alta Gerencia</b><span>Universidad de Medellín</span></li>
-       <li><b>MBA en Administración</b><span>Universidad de Medellín</span></li>
-       <li style="border-bottom:0"><b>Formación complementaria</b><span>Agilidad, inteligencia artificial aplicada a los negocios, pedagogía y gestión consultiva financiera agropecuaria</span></li>
-      </ul>
-     </div>
-    </div>
-    <div class="values">
-     <div class="card" data-r style="--d:1"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><h3>Primero los datos</h3><p class="muted">Después las opiniones. Cada decisión parte de una línea base real.</p></div>
-     <div class="card" data-r style="--d:2"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><h3>Cada tarea con dueño</h3><p class="muted">Ninguna recomendación queda sin responsable ni fecha.</p></div>
-     <div class="card" data-r style="--d:3"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg></span><h3>Que funcione sin mí</h3><p class="muted">Si el resultado depende del consultor, el trabajo no está terminado.</p></div>
-    </div>
-    <div class="human">
-     <div class="stack" style="gap:16px">
-      <div class="room-label" data-r><i></i>Lo que me mueve</div>
-      <h3 class="h-l split">Detrás del consultor hay una casa.</h3>
-      <p class="lead" data-r style="--d:2">Mi familia es la razón por la que hago las cosas con método y sin atajos. Cuando acompaño una empresa pienso en las familias que dependen de ella: si la empresa vende más y produce mejor, a esas casas también les va mejor.</p>
-     </div>
-     <figure class="ph-card ph-fam" data-r="scale" style="--d:2"><picture><source srcset="/media/familia.webp" type="image/webp"><img src="/media/familia.jpg" alt="David Arteaga con su familia, todos vestidos de blanco" width="1000" height="1333" loading="lazy"></picture></figure>
-    </div>
-    <div class="content-strip">
-     <div class="cs-head"><div class="room-label" data-r><i></i>Lo que comparto</div><a class="btn" href="https://www.instagram.com/davidarteaga.co" target="_blank" rel="noopener">Ver más en Instagram <span class="arr">↗</span></a></div>
-     <div class="cs-track">
-      <a class="cs-item sq" href="https://www.instagram.com/davidarteaga.co" target="_blank" rel="noopener" data-r style="--d:1"><picture><source srcset="/media/contenido-talentosos.webp" type="image/webp"><img src="/media/contenido-talentosos.jpg" alt="Pieza: Los talentosos ya no están donde consiguen trabajo para ganarse la vida" width="700" height="700" loading="lazy"></picture></a>
-      <a class="cs-item" href="https://www.instagram.com/davidarteaga.co" target="_blank" rel="noopener" data-r style="--d:2"><picture><source srcset="/media/contenido-aprendamos.webp" type="image/webp"><img src="/media/contenido-aprendamos.jpg" alt="Pieza: Aprendamos juntos de bancos y finanzas" width="600" height="1067" loading="lazy"></picture></a>
-      <a class="cs-item" href="https://www.instagram.com/davidarteaga.co" target="_blank" rel="noopener" data-r style="--d:3"><picture><source srcset="/media/contenido-creditos.webp" type="image/webp"><img src="/media/contenido-creditos.jpg" alt="Pieza: No le temas a los créditos" width="600" height="1067" loading="lazy"></picture></a>
-      <a class="cs-item" href="https://www.instagram.com/davidarteaga.co" target="_blank" rel="noopener" data-r style="--d:4"><picture><source srcset="/media/contenido-bancos.webp" type="image/webp"><img src="/media/contenido-bancos.jpg" alt="Pieza: No le tengas miedo a los bancos, sí a la desinformación" width="600" height="1067" loading="lazy"></picture></a>
-      <a class="cs-item" href="https://www.instagram.com/davidarteaga.co" target="_blank" rel="noopener" data-r style="--d:5"><picture><source srcset="/media/contenido-deuda.webp" type="image/webp"><img src="/media/contenido-deuda.jpg" alt="Pieza: La deuda como método de apalancamiento" width="600" height="1067" loading="lazy"></picture></a>
-     </div>
-    </div>
-   </div>
-  </section>
-  <section class="sec dark" id="docencia" aria-labelledby="t-doc">
-   <div class="wrap">
-    <div class="sec-head">
-     <div>
-      <div class="room-label" data-r><i></i>Docente ITM · Facultad de Ciencias Económicas y Administrativas</div>
-      <h2 class="h-xl split" id="t-doc">Lo que enseño en la universidad lo aplico en tu empresa.</h2>
-     </div>
-     <p class="lead" data-r style="--d:2">Desde 2023 soy docente de cátedra del ITM. Entre 2023 y 2026 la institución me certifica <b style="color:#fff">aproximadamente 2.000 horas de docencia</b> en 35 cursos. Cada asignatura que dicto tiene una aplicación directa en las decisiones de un empresario.</p>
-    </div>
-    <div class="doc-grid">
-     <article class="doc-card" data-r style="--d:1"><i>Matemáticas Financieras</i><h3>Decidir un crédito con números</h3><p>Comparar tasas, plazos y cuotas para saber cuánto te cuesta de verdad el dinero y qué financiación le conviene a tu empresa.</p></article>
-     <article class="doc-card" data-r style="--d:2"><i>Administración Financiera</i><h3>Flujo de caja y capital de trabajo</h3><p>Anticipar cuándo entra y sale el dinero, cuánto necesitas para operar y cómo evitar quedarte sin liquidez aunque vendas bien.</p></article>
-     <article class="doc-card" data-r style="--d:3"><i>Costos y Presupuestos</i><h3>Saber qué producto sí deja margen</h3><p>Costear por producto o servicio, fijar precios con criterio y construir un presupuesto comercial que se pueda cumplir.</p></article>
-     <article class="doc-card" data-r style="--d:1"><i>Riesgo de Crédito y Operacional</i><h3>Vender a crédito sin perder dinero</h3><p>Definir a quién darle plazo, con qué cupo y cómo cobrar, y detectar las fallas de proceso que te cuestan dinero cada mes.</p></article>
-     <article class="doc-card" data-r style="--d:2"><i>Gerencia de Proyectos</i><h3>Planes que sí se ejecutan</h3><p>Convertir una idea de mejora en un plan con alcance, cronograma, responsables y entregables, y evaluar si una inversión vale la pena.</p></article>
-     <article class="doc-card" data-r style="--d:3"><i>Valoración de Empresas</i><h3>Cuánto vale tu negocio</h3><p>Entender qué decisiones aumentan el valor de tu empresa y preparar los números antes de buscar socios, crédito o inversión.</p></article>
-    </div>
-    <div class="doc-foot">
-     <figure class="ph-card doc-ph" data-r="scale" style="--d:2"><picture><source srcset="/media/itm-evento.webp" type="image/webp"><img src="/media/itm-evento.jpg" alt="David Arteaga en un evento académico de finanzas, con asistentes que reciben certificados" width="900" height="1200" loading="lazy"></picture></figure>
-     <div class="stack" style="gap:14px" data-r style="--d:3">
-      <p class="lead" style="color:var(--on-night)">Por eso mis informes no se quedan en el diagnóstico. Explico cada indicador como lo explico en clase, para que tú y tu equipo lo entiendan, lo usen y lo sigan midiendo cuando yo ya no esté.</p>
-      <p class="note" style="color:var(--on-night-muted)">Fuente: certificación laboral de la Dirección de Talento Humano del ITM, expedida el 20 de noviembre de 2026.</p>
-     </div>
-    </div>
+  <section class="sec"><div class="wrap">
     <div class="next-face"><span><span class="face-num">Siguiente · 2 de 6</span><br><b>Vender más</b></span><button class="btn primary" data-go="2">Seguir <span class="arr">→</span></button></div>
-   </div>
-  </section>
+   </div></section>
  </div>
 </article>
 
@@ -1580,7 +1505,7 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
         <div class="meter"><span>Gestión Comercial</span><div class="track"><div class="fill" id="m-gc"></div></div><b id="m-gc-v">0%</b></div>
         <div class="meter"><span>Productividad Laboral</span><div class="track"><div class="fill" id="m-pl"></div></div><b id="m-pl-v">0%</b></div>
         <p id="check-read" style="font-size:15px">Responde las preguntas y te muestro en qué línea tiene más espacio de mejora tu empresa.</p>
-        <a class="btn primary" href="#asesoria" style="align-self:flex-start">Revisarlo juntos en la asesoría</a>
+        <a class="btn primary" href="/api/ir?m=herramientas&amp;o=herramientas" target="_blank" rel="noopener" data-wa="herramientas" style="align-self:flex-start">Revisemos tus resultados por WhatsApp</a>
        </div>
       </div>
      </div>
@@ -1651,7 +1576,7 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
     </div>
     <div class="grid g2" style="align-items:start;gap:28px">
      <div class="stack" style="gap:12px" data-r style="--d:1">
-      <h3 class="h-m">¿Tu empresa puede entrar? <span class="note" id="quiz-count">0 / 5</span></h3>
+      <h3 class="h-m" id="califica">¿Tu empresa califica? <span class="note" id="quiz-count">0 / 5</span></h3>
       <div class="quiz" id="quiz"></div>
       <div class="verdict" id="verdict"><p class="note">Responde las cinco preguntas.</p></div>
      </div>
@@ -1662,7 +1587,17 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
        <tbody><tr><td>Micro</td><td>10%</td><td class="num">$1.410.000</td></tr><tr><td>Pequeña</td><td>20%</td><td class="num">$2.820.000</td></tr><tr><td>Mediana</td><td>30%</td><td class="num">$4.230.000</td></tr><tr><td>Grande</td><td>100%</td><td class="num">$14.100.000</td></tr></tbody>
       </table></div>
       <p class="note">Aportes máximos por 60 horas según los Términos y Condiciones del programa, actualizados el 18 de noviembre de 2026. La Cámara puede fijar requisitos adicionales.</p>
-      <div class="card" style="background:var(--soft);border-color:transparent;box-shadow:none"><b>Tú eliges a tu extensionista.</b> Después del diagnóstico, el Gestor de la Cámara te presenta la Base Nacional de Extensionistas para que tu empresa preseleccione. Luego pide mínimo tres ofertas y tu representante legal o su delegado decide. Si quieres que yo te acompañe, puedes incluirme en esa preselección. <a href="/fabricas-de-productividad/">Lee la guía completa del programa</a>.</div>
+      <div class="card bne" id="elegirme">
+       <h3 class="h-m">Cómo elegirme como tu extensionista</h3>
+       <ol class="pasos">
+        <li><b>Inscribe tu empresa</b> en el programa y haz el autodiagnóstico: necesitas al menos 49,5 puntos.</li>
+        <li><b>El Gestor de la Cámara</b> te visita y hace el diagnóstico inicial de tu empresa.</li>
+        <li><b>Tu empresa preselecciona</b> en la Base Nacional de Extensionistas. Búscame como <b>David Alejandro Arteaga Taborda</b>, en Gestión Comercial o Productividad Laboral.</li>
+        <li><b>Recibes mínimo tres ofertas</b> y tu representante legal, o su delegado, decide con libertad.</li>
+       </ol>
+       <div class="row"><a class="btn primary" href="/api/ir?m=califica&amp;o=pasos-bne" target="_blank" rel="noopener" data-wa="pasos-bne">Escríbeme y te acompaño en el proceso</a><a class="btn" href="/fabricas-de-productividad/">Guía completa del programa</a></div>
+       <p class="note">Según los Términos y Condiciones V19.1 del programa (18 de noviembre de 2026). La elección del extensionista es libre.</p>
+      </div>
      </div>
     </div>
    </div>
@@ -1703,6 +1638,120 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
 <article class="face dark-face" id="f6" data-face="6" data-title="Conversemos" data-dark aria-label="Cara 6: Conversemos" hidden>
  <div class="shade"></div>
  <div class="face-pad">
+  <section class="sec" id="reconocimiento" aria-labelledby="t-rec">
+   <div class="wrap">
+    <div class="sec-head">
+     <div class="stack">
+      <div class="room-label" data-r><i></i>Credenciales que puedes verificar</div>
+      <h2 class="h-xl split" id="t-rec">Tres lugares donde ya confían en mi trabajo.</h2>
+     </div>
+     <p class="lead" data-r style="--d:2">No tienes que creerme por lo que dice esta página. Toca cada pieza y mira dónde puedes comprobarlo.</p>
+    </div>
+    <div class="orbs" id="orbs">
+     <button class="orb-btn" data-orb="0" data-r style="--d:1" aria-controls="cred-panel"><span class="orb o-white"><span class="tex"></span><span class="shine"></span><b>FPS</b></span><span class="orb-l"><i>01</i>Extensionista nacional</span></button>
+     <button class="orb-btn" data-orb="1" data-r style="--d:2" aria-controls="cred-panel"><span class="orb o-black"><span class="tex"></span><span class="shine"></span><b>Banca</b></span><span class="orb-l"><i>02</i>Gerente bancario</span></button>
+     <button class="orb-btn" data-orb="2" data-r style="--d:3" aria-controls="cred-panel"><span class="orb o-blue"><span class="tex"></span><span class="shine"></span><b>ITM</b></span><span class="orb-l"><i>03</i>Docente universitario</span></button>
+    </div>
+    <div class="cred-panel" id="cred-panel" hidden aria-live="polite">
+     <article class="cred" data-cred="0" hidden>
+      <span class="tag">Fábricas de Productividad y Sostenibilidad</span>
+      <h3>Extensionista en la Base Nacional de Extensionistas</h3>
+      <p>Hago parte de la Base Nacional de Extensionistas del programa Fábricas de Productividad y Sostenibilidad, en las líneas de Gestión Comercial y Productividad Laboral. Llevo más de tres años acompañando empresas con la Cámara de Comercio de Medellín para Antioquia.</p>
+      <p class="muted">Cómo verificarlo: entra a la consulta pública y busca mi nombre, <b>David Alejandro Arteaga Taborda</b>.</p>
+      <div class="row"><a class="btn primary" href="https://colombiaproductiva.my.site.com/fabricasdeproductividad/s/consulta-publica-extensionistas" target="_blank" rel="noopener">Consultar la Base Nacional <span class="arr">↗</span></a><button class="btn orb-back">Ver las otras credenciales</button></div>
+     </article>
+     <article class="cred" data-cred="1" hidden>
+      <span class="tag">Banco Agrario de Colombia</span>
+      <h3>Gerente bancario</h3>
+      <p>Llevo más de 16 años en el sector financiero, en Banco Agrario, Itaú y AV Villas. Desde febrero de 2013 estoy en el Banco Agrario de Colombia, donde cumplo funciones de gerencia bancaria. He acompañado más de 500 casos de gestión bancaria: sé leer una empresa desde sus números, su flujo de caja y su capacidad de pago.</p>
+      <p class="muted">Esa mirada de banquero es la que llevo a cada intervención: vender más solo vale la pena si la empresa también cobra, ahorra y crece con orden.</p>
+      <figure class="cred-vid"><video src="/media/video-credito.mp4" poster="/media/video-credito.jpg" controls playsinline preload="none" width="540" height="960"></video><figcaption>Reel: la experiencia se cuenta en las historias que ayudas a construir.</figcaption></figure>
+      <div class="row"><a class="btn primary" href="/catalogo/#banca">Ver créditos del Banco Agrario</a><button class="btn orb-back">Ver las otras credenciales</button></div>
+     </article>
+     <article class="cred" data-cred="2" hidden>
+      <span class="tag">Instituto Tecnológico Metropolitano · ITM</span>
+      <h3>Docente de la Facultad de Ciencias Económicas y Administrativas</h3>
+      <p>Desde 2023 soy docente de cátedra en el ITM, en la Facultad de Ciencias Económicas y Administrativas. Entre 2023 y 2026 el ITM me certifica aproximadamente 2.000 horas de docencia en 35 cursos, a lo largo de ocho semestres, en estas asignaturas:</p>
+      <ul class="subj"><li>Matemáticas Financieras <small>1.088 h</small></li><li>Riesgo de Crédito y Operacional <small>320 h</small></li><li>Costos y Presupuestos <small>256 h</small></li><li>Gerencia de Proyectos <small>192 h</small></li><li>Valoración de Empresas <small>64 h</small></li><li>Administración Financiera <small>64 h</small></li></ul>
+      <p class="muted">Enseñar me obliga a explicar simple lo que en una empresa suele ser complejo. Por eso mis indicadores se entienden, y tu equipo los puede usar sin depender de mí.</p>
+      <div class="row"><button class="btn orb-back">Ver las otras credenciales</button></div>
+     </article>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec" id="quien-soy" aria-labelledby="t-quien">
+   <div class="wrap">
+    <div class="about">
+     <div class="stack" style="gap:22px">
+      <div class="room-label" data-r><i></i>Quién te recibe</div>
+      <h2 class="h-xl split" id="t-quien">Leo tu empresa como la lee un banco y te la explico como un profesor.</h2>
+      <div class="story lead" data-r style="--d:2">
+       <p>Empecé en la banca en 2010 como asesor comercial de AV Villas (2010–2012); pasé por Itaú a comienzos de 2013 y desde febrero de ese año estoy en el Banco Agrario, donde hoy cumplo funciones de gerencia bancaria. He acompañado más de 500 casos de gestión bancaria y llevo más de 12 años asesorando empresas.</p>
+       <p>En 2023 empecé a dar clases en el ITM y confirmé algo que ya sabía: un indicador solo sirve si la gente lo entiende y lo usa. Por eso mi trabajo no termina en un informe. Termina cuando tu equipo puede seguir sin mí.</p>
+      </div>
+     </div>
+     <div class="card" data-r style="--d:3">
+      <span class="proto">Formación</span>
+      <ul class="clean edu" style="margin-top:6px">
+       <li><b>Ingeniero Administrador</b><span>Universidad Nacional de Colombia</span></li>
+       <li><b>Especialista en Alta Gerencia</b><span>Universidad de Medellín</span></li>
+       <li><b>MBA en Administración</b><span>Universidad de Medellín</span></li>
+       <li style="border-bottom:0"><b>Formación complementaria</b><span>Agilidad, inteligencia artificial aplicada a los negocios, pedagogía y gestión consultiva financiera agropecuaria</span></li>
+      </ul>
+     </div>
+    </div>
+    <div class="values">
+     <div class="card" data-r style="--d:1"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><h3>Primero los datos</h3><p class="muted">Después las opiniones. Cada decisión parte de una línea base real.</p></div>
+     <div class="card" data-r style="--d:2"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><h3>Cada tarea con dueño</h3><p class="muted">Ninguna recomendación queda sin responsable ni fecha.</p></div>
+     <div class="card" data-r style="--d:3"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg></span><h3>Que funcione sin mí</h3><p class="muted">Si el resultado depende del consultor, el trabajo no está terminado.</p></div>
+    </div>
+    <div class="human">
+     <div class="stack" style="gap:16px">
+      <div class="room-label" data-r><i></i>Lo que me mueve</div>
+      <h3 class="h-l split">Detrás del consultor hay una casa.</h3>
+      <p class="lead" data-r style="--d:2">Mi familia es la razón por la que hago las cosas con método y sin atajos. Cuando acompaño una empresa pienso en las familias que dependen de ella: si la empresa vende más y produce mejor, a esas casas también les va mejor.</p>
+     </div>
+     <figure class="ph-card ph-fam" data-r="scale" style="--d:2"><picture><source srcset="/media/familia.webp" type="image/webp"><img src="/media/familia.jpg" alt="David Arteaga con su familia, todos vestidos de blanco" width="1000" height="1333" loading="lazy"></picture></figure>
+    </div>
+    <div class="content-strip">
+     <div class="cs-head"><div class="room-label" data-r><i></i>Lo que comparto</div><a class="btn" href="https://www.instagram.com/davidarteaga.co" target="_blank" rel="noopener">Ver más en Instagram <span class="arr">↗</span></a></div>
+     <div class="cs-track">
+      <a class="cs-item sq" href="https://www.instagram.com/davidarteaga.co" target="_blank" rel="noopener" data-r style="--d:1"><picture><source srcset="/media/contenido-talentosos.webp" type="image/webp"><img src="/media/contenido-talentosos.jpg" alt="Pieza: Los talentosos ya no están donde consiguen trabajo para ganarse la vida" width="700" height="700" loading="lazy"></picture></a>
+      <a class="cs-item" href="https://www.instagram.com/davidarteaga.co" target="_blank" rel="noopener" data-r style="--d:2"><picture><source srcset="/media/contenido-aprendamos.webp" type="image/webp"><img src="/media/contenido-aprendamos.jpg" alt="Pieza: Aprendamos juntos de bancos y finanzas" width="600" height="1067" loading="lazy"></picture></a>
+      <a class="cs-item" href="https://www.instagram.com/davidarteaga.co" target="_blank" rel="noopener" data-r style="--d:3"><picture><source srcset="/media/contenido-creditos.webp" type="image/webp"><img src="/media/contenido-creditos.jpg" alt="Pieza: No le temas a los créditos" width="600" height="1067" loading="lazy"></picture></a>
+      <a class="cs-item" href="https://www.instagram.com/davidarteaga.co" target="_blank" rel="noopener" data-r style="--d:4"><picture><source srcset="/media/contenido-bancos.webp" type="image/webp"><img src="/media/contenido-bancos.jpg" alt="Pieza: No le tengas miedo a los bancos, sí a la desinformación" width="600" height="1067" loading="lazy"></picture></a>
+      <a class="cs-item" href="https://www.instagram.com/davidarteaga.co" target="_blank" rel="noopener" data-r style="--d:5"><picture><source srcset="/media/contenido-deuda.webp" type="image/webp"><img src="/media/contenido-deuda.jpg" alt="Pieza: La deuda como método de apalancamiento" width="600" height="1067" loading="lazy"></picture></a>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="sec dark" id="docencia" aria-labelledby="t-doc">
+   <div class="wrap">
+    <div class="sec-head">
+     <div>
+      <div class="room-label" data-r><i></i>Docente ITM · Facultad de Ciencias Económicas y Administrativas</div>
+      <h2 class="h-xl split" id="t-doc">Lo que enseño en la universidad lo aplico en tu empresa.</h2>
+     </div>
+     <p class="lead" data-r style="--d:2">Desde 2023 soy docente de cátedra del ITM. Entre 2023 y 2026 la institución me certifica <b style="color:#fff">aproximadamente 2.000 horas de docencia</b> en 35 cursos. Cada asignatura que dicto tiene una aplicación directa en las decisiones de un empresario.</p>
+    </div>
+    <div class="doc-grid">
+     <article class="doc-card" data-r style="--d:1"><i>Matemáticas Financieras</i><h3>Decidir un crédito con números</h3><p>Comparar tasas, plazos y cuotas para saber cuánto te cuesta de verdad el dinero y qué financiación le conviene a tu empresa.</p></article>
+     <article class="doc-card" data-r style="--d:2"><i>Administración Financiera</i><h3>Flujo de caja y capital de trabajo</h3><p>Anticipar cuándo entra y sale el dinero, cuánto necesitas para operar y cómo evitar quedarte sin liquidez aunque vendas bien.</p></article>
+     <article class="doc-card" data-r style="--d:3"><i>Costos y Presupuestos</i><h3>Saber qué producto sí deja margen</h3><p>Costear por producto o servicio, fijar precios con criterio y construir un presupuesto comercial que se pueda cumplir.</p></article>
+     <article class="doc-card" data-r style="--d:1"><i>Riesgo de Crédito y Operacional</i><h3>Vender a crédito sin perder dinero</h3><p>Definir a quién darle plazo, con qué cupo y cómo cobrar, y detectar las fallas de proceso que te cuestan dinero cada mes.</p></article>
+     <article class="doc-card" data-r style="--d:2"><i>Gerencia de Proyectos</i><h3>Planes que sí se ejecutan</h3><p>Convertir una idea de mejora en un plan con alcance, cronograma, responsables y entregables, y evaluar si una inversión vale la pena.</p></article>
+     <article class="doc-card" data-r style="--d:3"><i>Valoración de Empresas</i><h3>Cuánto vale tu negocio</h3><p>Entender qué decisiones aumentan el valor de tu empresa y preparar los números antes de buscar socios, crédito o inversión.</p></article>
+    </div>
+    <div class="doc-foot">
+     <figure class="ph-card doc-ph" data-r="scale" style="--d:2"><picture><source srcset="/media/itm-evento.webp" type="image/webp"><img src="/media/itm-evento.jpg" alt="David Arteaga en un evento académico de finanzas, con asistentes que reciben certificados" width="900" height="1200" loading="lazy"></picture></figure>
+     <div class="stack" style="gap:14px" data-r style="--d:3">
+      <p class="lead" style="color:var(--on-night)">Por eso mis informes no se quedan en el diagnóstico. Explico cada indicador como lo explico en clase, para que tú y tu equipo lo entiendan, lo usen y lo sigan midiendo cuando yo ya no esté.</p>
+      <p class="note" style="color:var(--on-night-muted)">Fuente: certificación laboral de la Dirección de Talento Humano del ITM, expedida el 20 de noviembre de 2026.</p>
+     </div>
+    </div>
+   </div>
+  </section>
   <section class="sec dark" id="asesoria" aria-labelledby="t-ases">
    <div class="wrap">
     <div class="meet">
@@ -1711,7 +1760,7 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
       <h2 class="h-xl split" id="t-ases">Un café, 30 minutos y tus números sobre la mesa.</h2>
       <p class="lead" data-r style="--d:2;margin-top:20px">Sin costo y sin compromiso. Revisamos cómo vendes, cómo trabaja tu equipo y qué números tienes hoy. Al final te digo qué haría primero y si el programa te conviene.</p>
       <div class="contact-list" data-r style="--d:3">
-       <a href="https://wa.me/573225347242" target="_blank" rel="noopener"><span>+57 322 534 7242</span><small>WhatsApp</small></a>
+       <a href="/api/ir?m=whatsapp&amp;o=contacto" target="_blank" rel="noopener" data-wa="contacto"><span>+57 322 534 7242</span><small>WhatsApp</small></a>
        <a href="mailto:contacto@davidarteaga.co"><span>contacto@davidarteaga.co</span><small>Correo</small></a>
        <a href="https://www.instagram.com/davidarteaga.co" target="_blank" rel="noopener"><span>@davidarteaga.co</span><small>Instagram</small></a>
       </div>
@@ -1729,7 +1778,7 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
         <label for="f-origen">¿Cómo me conociste?<select id="f-origen"><option>Google</option><option>Instagram</option><option>LinkedIn</option><option>Cámara de Comercio</option><option>ITM</option><option>Referido</option><option>Otro</option></select></label>
        </div>
        <label class="check" for="f-datos" style="margin-top:16px"><input type="checkbox" id="f-datos" required> <span>Autorizo el tratamiento de mis datos según la <a href="/politica-de-datos" target="_blank" style="color:#8fb0ff">política de datos</a> (Ley 1581 de 2012).</span></label>
-       <div class="row" style="margin-top:18px"><button class="btn primary" type="submit" style="background:#fff;color:#0a1020;border-color:#fff">Quiero mi asesoría <span class="arr">→</span></button><span class="note" id="form-err"></span></div>
+       <div class="row" style="margin-top:18px"><button class="btn primary" type="submit" style="background:#fff;color:#0a1020;border-color:#fff">Pedir mi diagnóstico gratuito <span class="arr">→</span></button><span class="note" id="form-err"></span></div>
       </form>
       <div class="ok-msg" id="form-ok" hidden>Gracias. Se abrió WhatsApp con tu solicitud lista para enviar. Si no se abrió, escríbeme a contacto@davidarteaga.co o al +57 322 534 7242.</div>
       <p class="note" style="margin-top:16px;color:var(--on-night-muted)">La asesoría gratuita es independiente del programa Fábricas de Productividad y Sostenibilidad. Si tu empresa se inscribe, elige libremente a su extensionista en la Base Nacional, con el acompañamiento del Gestor de la Cámara.</p>
@@ -1739,7 +1788,7 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
      <nav aria-label="Enlaces">
       <a href="https://colombiaproductiva.my.site.com/fabricasdeproductividad/s/registroempresa" target="_blank" rel="noopener">Inscribir mi empresa</a>
       <a href="/finanzas">Herramientas financieras</a>
-      <button id="annex-open">Banca</button>
+      <a href="/catalogo/#banca">Créditos Banco Agrario</a>
       <a href="/politica-de-datos">Política de datos</a>
      </nav>
     </div>
@@ -1821,6 +1870,10 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
   const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
   const band=(p,a,b)=>clamp((p-a)/(b-a));
   window.DA={progress:0,reduce,introDone:false};
+  // Medición propia (sin datos personales): eventos al servidor del sitio, una vez por sesión cuando aplica
+  DA.evento=(e,o,unaVez)=>{try{const k='ev:'+e+':'+(o||'');if(unaVez){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}
+    const u='/api/evento?e='+encodeURIComponent(e)+(o?'&o='+encodeURIComponent(o):'');if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))fetch(u,{method:'POST',keepalive:true}).catch(()=>{})}catch(_){}};
+  if(!/^(localhost|127\.)/.test(location.hostname))DA.evento('visita',null,true);
 
   /* ================= Sonido (sintetizado, apagado por defecto) ================= */
   // Encendido por defecto; solo se apaga si la persona eligió silencio.
@@ -1975,7 +2028,7 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
 
   /* ================= El cubo ================= */
   const SLUG=['inicio','ventas','productividad','herramientas','programa','asesoria'];
-  const ALIAS={'inicio':1,'quien-soy':1,'ventas':2,'gestion-comercial':2,'casos':2,'productividad':3,'productividad-laboral':3,'herramientas':4,'programa':5,'metodo':5,'preguntas':5,'asesoria':6,'hablemos':6,'conversemos':6};
+  const ALIAS={'inicio':1,'resultados':1,'trayectoria':1,'quien-soy':6,'reconocimiento':6,'docencia':6,'califica':5,'ventas':2,'gestion-comercial':2,'casos':2,'productividad':3,'productividad-laboral':3,'herramientas':4,'programa':5,'metodo':5,'preguntas':5,'asesoria':6,'hablemos':6,'conversemos':6};
   const faces=$$('.face'),rig=$('#rig'),sweep=$('#sweep');
   faces.forEach(f=>{const s=f.querySelector('.shade');s.innerHTML='<b style="position:absolute;left:0;right:0;top:0;height:100vh;height:100dvh;background:#02040a;opacity:0;display:block"></b>'});
   let cur=0,busy=false,queued=null;
@@ -2025,7 +2078,7 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
   const rnd=(a,b)=>a+Math.random()*(b-a), sgn=()=>Math.random()<.5?-1:1;
 
   /* ================= La pregunta: el dado después de la casa ================= */
-  const ASKD=['Quién soy y por qué confiar','Clientes, embudo, cartera','Equipos, tiempos, procesos','Siete calculadoras','Requisitos, aportes, método','Asesoría gratuita'];
+  const ASKD=['Tablero, resultados y oferta','Clientes, embudo, cartera','Equipos, tiempos, procesos','Siete calculadoras','Requisitos, aportes, método','Quién soy y diagnóstico gratuito'];
   const ask=$('#ask'),askDice=$('#ask-dice'),askGrid=$('#ask-grid');
   const DIMS=[
     {d:'Más de 16 años en el sector financiero, consultoría empresarial y docencia universitaria. Quién soy y por qué confiar.',v:'/media/video-credito.mp4',p:'/media/video-credito.jpg'},
@@ -2133,7 +2186,7 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
 
   /* ================= Mapa del cubo ================= */
   const map=$('#map'),bc=$('#bc'),bcw=$('#bcw'),ml=$('#map-list');
-  const DESC=['Quién soy y por qué confiar','Clientes, embudo, cartera','Equipos, tiempos, procesos','Siete calculadoras','Requisitos, aportes, método','Asesoría gratuita'];
+  const DESC=['Tablero, resultados y oferta','Clientes, embudo, cartera','Equipos, tiempos, procesos','Siete calculadoras','Requisitos, aportes, método','Quién soy y diagnóstico gratuito'];
   const PLACE=['translateZ(var(--h))','rotateY(90deg) translateZ(var(--h))','rotateY(180deg) translateZ(var(--h))','rotateY(-90deg) translateZ(var(--h))','rotateX(90deg) translateZ(var(--h))','rotateX(-90deg) translateZ(var(--h))'];
   faces.forEach((f,i)=>{
     bc.insertAdjacentHTML('beforeend',`<button data-go="${i+1}" style="transform:${PLACE[i]}"><span class="lg">${LOGO}</span><i>CARA ${i+1}</i>${f.dataset.title}<small>${ASKD[i]}</small></button>`);
@@ -2169,13 +2222,13 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
   addEventListener('scroll',timeline,{passive:true});
 
   const fine=matchMedia('(pointer:fine)').matches;
-  const hero=$('#f1 .sec');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),s=hero.querySelector('.spot');s.style.setProperty('--mx',(e.clientX-r.left+160)+'px');s.style.setProperty('--my',(e.clientY-r.top+160)+'px')});
+  const hero=$('#f1 .sec');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),s=hero.querySelector('.spot');if(!s)return;s.style.setProperty('--mx',(e.clientX-r.left+160)+'px');s.style.setProperty('--my',(e.clientY-r.top+160)+'px')});
   if(fine&&!reduce){
     $$('[data-tilt]').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
       c.style.transform=`perspective(1200px) rotateX(${(.5-y)*5}deg) rotateY(${(x-.5)*7}deg)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
       c.addEventListener('pointerleave',()=>{c.style.transform=''})});
-    const pt=$('#portrait');pt.addEventListener('pointermove',e=>{const r=pt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pt.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});
-    pt.addEventListener('pointerleave',()=>{pt.style.transform=''});
+    const pt=$('#portrait');if(pt){pt.addEventListener('pointermove',e=>{const r=pt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pt.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});
+    pt.addEventListener('pointerleave',()=>{pt.style.transform=''})}
     $$('[data-mag]').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})});
   }
 
@@ -2186,7 +2239,7 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
     ['LinkedIn','https://www.linkedin.com/in/david-alejandro-arteaga-taborda-59115a249/','<svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#0A66C2"/><rect x="11" y="18" width="4.6" height="15" fill="#fff"/><circle cx="13.3" cy="12.8" r="2.7" fill="#fff"/><path d="M19.5 18h4.4v2.1c.7-1.2 2.3-2.5 4.7-2.5 4.6 0 5.4 3 5.4 6.9V33h-4.6v-7.4c0-1.8 0-4-2.4-4s-2.8 1.9-2.8 3.9V33h-4.7z" fill="#fff"/></svg>'],
     ['YouTube','https://www.youtube.com/@davidarteaga.c0','<svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#FF0000"/><path d="M18 15.5v13l11-6.5z" fill="#fff"/></svg>'],
     ['TikTok','https://www.tiktok.com/@davidarteaga.c0','<svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#000"/><g transform="translate(1.2 .8)"><path d="M24 10v15.5a4.6 4.6 0 1 1-4.6-4.6" fill="none" stroke="#25F4EE" stroke-width="3.2" stroke-linecap="round"/><path d="M24 10c.5 3.4 2.8 5.6 6.2 5.9" fill="none" stroke="#25F4EE" stroke-width="3.2" stroke-linecap="round"/></g><g transform="translate(-1 -.6)"><path d="M24 10v15.5a4.6 4.6 0 1 1-4.6-4.6" fill="none" stroke="#FE2C55" stroke-width="3.2" stroke-linecap="round"/><path d="M24 10c.5 3.4 2.8 5.6 6.2 5.9" fill="none" stroke="#FE2C55" stroke-width="3.2" stroke-linecap="round"/></g><path d="M23.4 10v15.5a4.6 4.6 0 1 1-4.6-4.6M23.4 10c.5 3.4 2.8 5.6 6.2 5.9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>'],
-    ['WhatsApp','https://wa.me/573225347242','<svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#25D366"/><path d="M22 10.5a11.4 11.4 0 0 0-9.8 17.3L10.6 33.5l5.9-1.5A11.4 11.4 0 1 0 22 10.5z" fill="#fff"/><path d="M17.6 16.6c-.3-.6-.5-.6-.8-.6h-.7c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.3 3.7 5.7 5c2.8 1.1 3.4.9 4 .8.6-.1 2-.8 2.2-1.6.3-.8.3-1.5.2-1.6l-.6-.4-2.3-1.1c-.3-.1-.5-.2-.8.2l-1 1.3c-.2.2-.4.2-.7.1a9.3 9.3 0 0 1-4.6-4c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.5z" fill="#25D366"/></svg>']];
+    ['WhatsApp','/api/ir?m=whatsapp&o=redes','<svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#25D366"/><path d="M22 10.5a11.4 11.4 0 0 0-9.8 17.3L10.6 33.5l5.9-1.5A11.4 11.4 0 1 0 22 10.5z" fill="#fff"/><path d="M17.6 16.6c-.3-.6-.5-.6-.8-.6h-.7c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.3 3.7 5.7 5c2.8 1.1 3.4.9 4 .8.6-.1 2-.8 2.2-1.6.3-.8.3-1.5.2-1.6l-.6-.4-2.3-1.1c-.3-.1-.5-.2-.8.2l-1 1.3c-.2.2-.4.2-.7.1a9.3 9.3 0 0 1-4.6-4c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.5z" fill="#25D366"/></svg>']];
   const socialHTML='<div class="social" aria-label="Redes sociales">'+SOC.map(([n,u,svg])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${svg}</a>`).join('')+'</div>';
   faces.slice(-1).forEach(f=>f.querySelector('.face-pad').insertAdjacentHTML('beforeend',`<footer class="face-foot"><div class="wrap">${socialHTML}<p class="foot-links"><a href="/fabricas-de-productividad/">Extensionista de Fábricas de Productividad en Colombia</a><a href="/finanzas/">Herramientas</a><a href="/catalogo/">Portafolio</a><a href="/whatsapp">Asistente de WhatsApp</a><a href="/enlaces/">Todos los enlaces</a></p><p class="legend">Fábricas de Productividad es un programa del Gobierno nacional, liderado por el Ministerio de Comercio, Industria y Turismo y ejecutado por iNNpulsa Colombia en convenio con las cámaras de comercio y Confecámaras, con cobertura en los 32 departamentos del país. David Arteaga hace parte de la Base Nacional de Extensionistas del programa. Este sitio es personal y no representa a dichas entidades.</p><p>© 2026 David Arteaga® · Vender más y producir mejor. Método, estrategia y ejecución.</p></div></footer>`));
   // ids únicos para el degradado de Instagram en cada copia
@@ -2203,7 +2256,7 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
 
   /* ================= Banca ================= */
   const annex=$('#annex');
-  $('#annex-open').onclick=()=>{annex.hidden=false};$('#annex-close').onclick=()=>{annex.hidden=true};
+  {const ao=$('#annex-open');if(ao)ao.onclick=()=>{annex.hidden=false}};$('#annex-close').onclick=()=>{annex.hidden=true};
   annex.addEventListener('click',e=>{if(e.target===annex)annex.hidden=true});
 
   /* ================= Herramientas ================= */
@@ -2305,21 +2358,44 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
   yn($('#quiz'),QS,(i,v)=>{ans[i]=v;verdict()});
   function verdict(){const n=ans.filter(a=>a!==null).length,v=$('#verdict');$('#quiz-count').textContent=n+' / 5';
     if(n<5){v.className='verdict';v.innerHTML='<p class="note">Responde las cinco preguntas.</p>';return}
-    if(ans.every(Boolean)){sfx('chime');v.className='verdict ok';v.innerHTML='<p style="margin-bottom:12px"><b>Tu empresa cumple los requisitos básicos.</b> Al inscribirte harás un autodiagnóstico en el que debes obtener al menos 49,5 puntos.</p><a class="btn primary" target="_blank" rel="noopener" href="https://colombiaproductiva.my.site.com/fabricasdeproductividad/s/registroempresa">Inscribir mi empresa</a><p class="note" style="margin-top:12px">Si el formulario de inscripción no está disponible, escríbeme por WhatsApp y te indico cómo canalizar la inscripción con la Cámara de Comercio.</p>'}
-    else{v.className='verdict';v.innerHTML='<p style="margin-bottom:12px">Hoy tu empresa no cumple uno de los requisitos. Agenda la asesoría gratuita y revisamos alternativas.</p><a class="btn" href="#asesoria">Agendar asesoría</a>'}}
+    if(ans.every(Boolean)){sfx('chime');DA.evento('verificador-si');v.className='verdict ok';v.innerHTML='<p style="margin-bottom:12px"><b>Tu empresa cumple los requisitos básicos.</b> Al inscribirte harás un autodiagnóstico en el que debes obtener al menos 49,5 puntos.</p><div class="row"><a class="btn primary" target="_blank" rel="noopener" href="/api/ir?m=califica&amp;o=verificador" data-wa="verificador">Quiero que David sea mi extensionista</a><a class="btn" target="_blank" rel="noopener" href="https://colombiaproductiva.my.site.com/fabricasdeproductividad/s/registroempresa">Inscribir mi empresa</a></div><p class="note" style="margin-top:12px">Si el formulario de inscripción no está disponible, escríbeme por WhatsApp y te indico cómo canalizar la inscripción con la Cámara de Comercio.</p>'}
+    else{DA.evento('verificador-no');v.className='verdict';v.innerHTML='<p style="margin-bottom:12px">Hoy tu empresa no cumple uno de los requisitos. Pide el diagnóstico gratuito y revisamos alternativas.</p><a class="btn" href="/api/ir?m=diagnostico&amp;o=verificador-no" target="_blank" rel="noopener" data-wa="verificador-no">Diagnóstico gratuito por WhatsApp</a>'}}
 
   $('#lead-form').addEventListener('submit',e=>{e.preventDefault();
     const v=id=>document.getElementById(id).value.trim();
     const ok=['f-nombre','f-empresa','f-contacto'].every(v)&&$('#f-datos').checked;
     $('#form-err').textContent=ok?'':'Completa tu nombre, empresa, contacto y la autorización de datos.';
     if(!ok)return;
-    const msg=`Hola David, quiero solicitar la asesoría gratuita.\n\nNombre: ${v('f-nombre')}\nEmpresa: ${v('f-empresa')}\nMunicipio: ${v('f-municipio')}\nTamaño: ${v('f-tamano')}\nQuiero mejorar: ${v('f-interes')}\nHorario: ${v('f-horario')}\nContacto: ${v('f-contacto')}\nMe conoció por: ${v('f-origen')}`;
+    const msg=`Hola David, quiero el diagnóstico gratuito para mi empresa.\n\nNombre: ${v('f-nombre')}\nEmpresa: ${v('f-empresa')}\nMunicipio: ${v('f-municipio')}\nTamaño: ${v('f-tamano')}\nQuiero mejorar: ${v('f-interes')}\nHorario: ${v('f-horario')}\nContacto: ${v('f-contacto')}\nMe conoció por: ${v('f-origen')}`;
     e.target.hidden=true;$('#form-ok').hidden=false;sfx('chime');
-    window.open('https://wa.me/573042614507?text='+encodeURIComponent(msg),'_blank','noopener')});
+    DA.evento('formulario');
+    window.open('https://wa.me/573225347242?text='+encodeURIComponent(msg+'\n(Ref. web-formulario)'),'_blank','noopener')});
+
+  // uso de calculadoras: un evento por herramienta y sesión
+  document.querySelectorAll('#herramientas .tool').forEach((t,i)=>{const id=(t.id||t.dataset.tool||('h'+(i+1))).replace(/^tool-/,'');
+    t.addEventListener('input',()=>DA.evento('calculadora-'+id,null,true),{passive:true});t.addEventListener('click',e=>{if(e.target.closest('button'))DA.evento('calculadora-'+id,null,true)},{passive:true})});
+  document.querySelectorAll('a[href*="instagram.com"]').forEach(a=>a.addEventListener('click',()=>DA.evento('instagram'),{passive:true}));
+
+  /* Carrusel de piezas: avanza solo, una pieza cada 4 segundos, y se detiene al tocarlo */
+  (function(){const tr=document.querySelector('.cs-track');if(!tr||reduce)return;
+    const items=[...tr.children];items.forEach(it=>{const c=it.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;c.removeAttribute('data-r');tr.appendChild(c)});
+    tr.classList.add('auto');let pausa=0,visible=false;
+    const paso=()=>{const it=tr.children[0];return it.getBoundingClientRect().width+parseFloat(getComputedStyle(tr).columnGap||14)};
+    const mitad=()=>tr.scrollWidth/2;
+    const detener=()=>{pausa=Date.now()+6000};
+    ['pointerdown','touchstart','wheel','focusin'].forEach(ev=>tr.addEventListener(ev,detener,{passive:true}));
+    tr.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pausa=Infinity},{passive:true});
+    tr.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')pausa=Date.now()+1500},{passive:true});
+    tr.addEventListener('scroll',()=>{if(tr.scrollLeft>=mitad())tr.scrollLeft-=mitad()},{passive:true});
+    new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(tr);
+    setInterval(()=>{if(!visible||document.hidden||Date.now()<pausa)return;
+      if(tr.scrollLeft+paso()>=mitad()+1){tr.scrollLeft-=mitad()}
+      tr.scrollBy({left:paso(),behavior:'smooth'})},4000)})();
 
   /* ================= Arranque ================= */
   const h=location.hash.slice(1);
-  if(reduce||ALIAS[h]){finishIntro(true)}else{requestAnimationFrame(t=>{last=t;introLoop(t)})}
+  // El sitio abre directo en el tablero: sin casa, sin puerta y sin pregunta previa.
+  finishIntro(true,ALIAS[h]||1,ALIAS[h]?h:null);
   addEventListener('resize',()=>{if(map&&!map.hidden)paintBig()});
 
   /* Esferas: giro lento, aceleración y disparo */
@@ -2617,6 +2693,8 @@ function start(){
   });
 }
 </script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script src="/movimiento.js" defer></script>
 <script type="module" src="/ajedrez/tablero.js"></script>
 <script type="module" src="/ajedrez/credenciales.js"></script>
@@ -2633,7 +2711,7 @@ body.in-intro .bot-fab{opacity:0;pointer-events:none}
 @media (max-width:600px){.bot-fab{padding:8px;gap:0}.bot-fab .txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 @media print{.bot-fab{display:none}}
 </style>
-<a class="bot-fab" href="/whatsapp" target="_blank" rel="noopener" aria-label="Abrir el asistente de WhatsApp de David Arteaga">
+<a class="bot-fab" href="/api/ir?m=diagnostico&amp;o=boton-flotante" target="_blank" rel="noopener" data-wa="boton-flotante" aria-label="Pedir el diagnóstico gratuito por WhatsApp">
   <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.2.1-.2 0-.3 0-.4l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.4-.6 1.6-1.1s.2-1 .1-1.1l-.3-.2z"/></svg></span>
   <span class="txt">Escríbeme por WhatsApp</span>
 </a>

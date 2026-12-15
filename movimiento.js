@@ -18,7 +18,7 @@
     const els = [...document.querySelectorAll(sel)];
     els.forEach((el, i) => {
       el.classList.add("mv-r");
-      if (el.querySelector(".art img")) el.querySelector(".art").classList.add("mv-zoom", "mv-r");
+      { const art = el.querySelector(".art"); if (art && art.querySelector("img")) art.classList.add("mv-zoom", "mv-r"); }
     });
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;

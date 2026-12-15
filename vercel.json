@@ -35,6 +35,16 @@
       "source": "/agendar",
       "destination": "https://wa.me/573042614507?text=Quiero%20agendar%20una%20sesi%C3%B3n",
       "permanent": false
+    },
+    {
+      "source": "/banca",
+      "destination": "/catalogo/#banca",
+      "permanent": false
+    },
+    {
+      "source": "/metricas",
+      "destination": "/api/metricas",
+      "permanent": false
     }
   ],
   "headers": [
