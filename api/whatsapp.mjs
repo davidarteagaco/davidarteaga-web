@@ -776,6 +776,15 @@ function rutaPortafolio(text) {
 
 export function route(text) {
   if (!text) return "menu";
+  // Botones de la página web: «… (Ref. web-origen)». El formulario completo (con «Nombre:») sigue como solicitud.
+  if (/\(Ref\. web-[a-z0-9-]+\)/.test(text) && !/Nombre:/.test(text)) {
+    const t = norm(text);
+    if (/requisitos|extensionista/.test(t)) return "fabricas";
+    if (/indicadores|calcule/.test(t)) return "tools";
+    if (/banco agrario|credito/.test(t)) return "banca";
+    if (/diagnostico/.test(t)) return "dx";
+    return "saludo";
+  }
   const p = rutaPortafolio(text);
   if (p) return p;
   if (text.length < 80) {
