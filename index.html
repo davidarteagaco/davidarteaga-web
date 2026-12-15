@@ -1879,7 +1879,7 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
       if(a.state!=='running'&&kind!=='tick'){pending=[kind,arg,performance.now()];return}
       const t=a.currentTime+.02;
       // Sonido de marca: caja registradora (sintetizado aquí, sin archivos de audio con licencia).
-      if(kind!=='door'){const now=performance.now();if(now-(sfx.lastCaja||0)<140)return;sfx.lastCaja=now;caja(a,t,kind==='chime'||kind==='arrive'||kind==='launch');return}
+      if(kind!=='door'){const now=performance.now();if(now-(sfx.lastCaja||0)<450)return;sfx.lastCaja=now;caja(a,t,kind==='chime'||kind==='arrive'||kind==='launch');return}
       if(kind==='door'){whoosh(t,2.5,140,900,.16);const o=a.createOscillator(),og=a.createGain();o.frequency.setValueAtTime(55,t);o.frequency.linearRampToValueAtTime(42,t+1.8);og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(.09,t+.3);og.gain.exponentialRampToValueAtTime(.0001,t+2);o.connect(og);og.connect(a.destination);o.start(t);o.stop(t+2.1)}
       else if(kind==='turn'){whoosh(t,.55,260,700,.07);whoosh(t+.5,.75,300,1500,.09);tone(t+.02,110,.06,.5);const n=NOTES[(arg||1)-1];tone(t+1.25,n,.05,1.4);tone(t+1.33,n*1.5,.03,1.2);tone(t+1.42,n*2,.015,1)}
       else if(kind==='roll'){whoosh(t,.45,260,700,.05);
@@ -1902,13 +1902,27 @@ p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
     }catch(e){}
   }
   // «Cha-ching»: golpe mecánico de la gaveta y campanilla metálica.
-  function caja(a,t,fuerte){const v=fuerte?1:.6;
-    const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();src.buffer=noiseBuf(.06);f.type='bandpass';f.frequency.value=1800;f.Q.value=1.4;
-    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.09*v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.05);src.connect(f);f.connect(g);g.connect(a.destination);src.start(t);src.stop(t+.07);
-    const th=a.createOscillator(),tg=a.createGain();th.type='triangle';th.frequency.setValueAtTime(190,t+.03);th.frequency.exponentialRampToValueAtTime(90,t+.1);
-    tg.gain.setValueAtTime(.0001,t+.03);tg.gain.linearRampToValueAtTime(.05*v,t+.035);tg.gain.exponentialRampToValueAtTime(.0001,t+.13);th.connect(tg);tg.connect(a.destination);th.start(t+.03);th.stop(t+.15);
-    const b=t+.07;[[2093,.05],[2637,.035],[4186,.018],[3136,.02]].forEach(([fq,vol],i)=>tone(b+(i>1?.002:0),fq,vol*v,fuerte?1.1:.6));
-    if(fuerte)[[2349,.03],[2960,.02]].forEach(([fq,vol])=>tone(b+.11,fq,vol,.9))}
+  /* Caja registradora sintetizada: tecla, campana «ching», cajón que se abre y monedas */
+  function caja(a,t,fuerte){const v=fuerte?1:.75,out=a.createGain();out.gain.value=1.3*v;
+    const comp=a.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;out.connect(comp);comp.connect(a.destination);
+    const ruido=s=>{const n=Math.max(1,Math.floor(a.sampleRate*s)),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return b};
+    const env=(g,t0,pk,at,dec)=>{g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(pk,t0+at);g.gain.exponentialRampToValueAtTime(.0001,t0+at+dec)};
+    const golpe=(t0,fq,q,pk,dec)=>{const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=ruido(dec+.02);f.type='bandpass';f.frequency.value=fq;f.Q.value=q;env(g,t0,pk,.002,dec);s.connect(f);f.connect(g);g.connect(out);s.start(t0);s.stop(t0+dec+.03)};
+    const parcial=(t0,fq,pk,dec,tipo)=>{const o=a.createOscillator(),g=a.createGain();o.type=tipo||'sine';o.frequency.value=fq;env(g,t0,pk,.003,dec);o.connect(g);g.connect(out);o.start(t0);o.stop(t0+dec+.05)};
+    // 1. tecla mecánica que se presiona
+    golpe(t,2600,2.5,.32,.035);golpe(t+.012,900,3,.22,.05);parcial(t+.01,140,.12,.06,'triangle');
+    // 2. campana «ching»: parciales inarmónicos de campana con leve batido
+    const b=t+.06,f0=1975;[[1,.16,1.3],[1.004,.10,1.3],[2.76,.07,.75],[5.4,.035,.42],[8.93,.018,.22]].forEach(([r,pk,d])=>parcial(b,f0*r,pk*v,fuerte?d*1.3:d));
+    // 3. cajón: rodamiento con traqueteo y golpe seco al abrir del todo
+    const c=t+.1,dur=.26,s=a.createBufferSource(),lp=a.createBiquadFilter(),g=a.createGain(),am=a.createGain(),lfo=a.createOscillator(),lg=a.createGain();
+    s.buffer=ruido(dur+.05);lp.type='bandpass';lp.frequency.setValueAtTime(700,c);lp.frequency.linearRampToValueAtTime(1300,c+dur);lp.Q.value=.9;
+    lfo.type='square';lfo.frequency.setValueAtTime(28,c);lfo.frequency.linearRampToValueAtTime(46,c+dur);lg.gain.value=.5;am.gain.value=.5;lfo.connect(lg);lg.connect(am.gain);
+    g.gain.setValueAtTime(.0001,c);g.gain.linearRampToValueAtTime(.2,c+.03);g.gain.setValueAtTime(.2,c+dur-.04);g.gain.exponentialRampToValueAtTime(.0001,c+dur);
+    s.connect(lp);lp.connect(am);am.connect(g);g.connect(out);s.start(c);s.stop(c+dur+.05);lfo.start(c);lfo.stop(c+dur+.05);
+    const fin=c+dur;golpe(fin,320,1.2,.35,.09);parcial(fin,85,.3,.16,'sine');golpe(fin,1800,4,.12,.04);
+    // 4. monedas que tintinean dentro del cajón
+    const n=fuerte?7:5;for(let i=0;i<n;i++){const tm=fin+.01+Math.random()*.22,fq=3200+Math.random()*2600,pk=(.05+Math.random()*.05)*v;
+      parcial(tm,fq,pk,.07+Math.random()*.08);parcial(tm,fq*1.47,pk*.6,.05);parcial(tm,fq*2.09,pk*.35,.035);golpe(tm,6500,6,pk*1.2,.012)}}
   // cada clic suena a caja registradora
   addEventListener('click',e=>{if(e.target.closest('a,button,summary,[role="tab"],[data-go],.orb-btn,label,input[type="checkbox"]'))sfx('tick')},true);
   window.DA.sfx=sfx;
