@@ -1,0 +1,42 @@
+// Credenciales como piezas de ajedrez en 3D: caballo (extensionista), torre (banca) y alfil (docencia).
+import * as THREE from 'three';
+import {pieza,materiales} from './piezas.js';
+
+const orbs=document.getElementById('orbs');
+if(orbs){try{iniciar()}catch(e){console.warn(e)}}
+
+function iniciar(){
+  const W=300,H=360;
+  const gl=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+  gl.setPixelRatio(Math.min(devicePixelRatio,2));gl.setSize(W,H,false);
+  gl.outputColorSpace=THREE.SRGBColorSpace;gl.toneMapping=THREE.ACESFilmicToneMapping;gl.shadowMap.enabled=true;gl.shadowMap.type=THREE.PCFSoftShadowMap;
+  const M=materiales();
+  const TIPOS=[['caballo',M.blanca],['torre',M.negra],['alfil',M.azul]];
+  const escenas=TIPOS.map(([tipo,mat],i)=>{
+    const sc=new THREE.Scene();
+    sc.add(new THREE.HemisphereLight(0xb8ccff,0x070a14,.7));
+    const k=new THREE.DirectionalLight(0xffffff,2.6);k.position.set(-2,4,3);k.castShadow=true;k.shadow.mapSize.set(1024,1024);sc.add(k);
+    const r=new THREE.DirectionalLight(0x3d6bff,3);r.position.set(2.5,2,-3);sc.add(r);
+    const base=new THREE.Mesh(new THREE.CylinderGeometry(.62,.66,.08,64),new THREE.MeshPhysicalMaterial({color:i===1?0xcfd8ea:0x0a1124,roughness:.2,metalness:.3,clearcoat:1}));
+    base.position.y=-.04;base.receiveShadow=true;sc.add(base);
+    const anillo=new THREE.Mesh(new THREE.TorusGeometry(.64,.008,8,96),new THREE.MeshBasicMaterial({color:0x2f6bff}));anillo.rotation.x=Math.PI/2;anillo.position.y=.002;sc.add(anillo);
+    const p=pieza(tipo,mat,M.azul);p.scale.setScalar(1.35);if(tipo==='caballo')p.rotation.y=-.6;sc.add(p);
+    const cam=new THREE.PerspectiveCamera(30,W/H,.1,50);cam.position.set(0,1.25,3.9);cam.lookAt(0,.68,0);
+    return {sc,cam,p,vel:.35,ang:i*1.3}});
+
+  const btns=[...orbs.querySelectorAll('.orb-btn')];
+  const lienzos=btns.map((b,i)=>{const orb=b.querySelector('.orb');orb.classList.add('orb-pieza');
+    const c=document.createElement('canvas');c.width=W*2;c.height=H*2;c.className='pieza-3d';c.setAttribute('aria-hidden','true');orb.prepend(c);
+    b.addEventListener('pointerenter',()=>escenas[i].vel=2.2);b.addEventListener('pointerleave',()=>escenas[i].vel=.35);
+    b.addEventListener('focus',()=>escenas[i].vel=2.2);b.addEventListener('blur',()=>escenas[i].vel=.35);
+    return c.getContext('2d')});
+
+  let visible=false,raf=0,ultimo=performance.now();
+  new IntersectionObserver(es=>{visible=es.some(e=>e.isIntersecting);if(visible){ultimo=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(cuadro)}},{rootMargin:'100px'}).observe(orbs);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function cuadro(now){const dt=Math.min(.05,(now-ultimo)/1000);ultimo=now;
+    escenas.forEach((e,i)=>{if(!reduce)e.ang+=dt*e.vel;e.p.rotation.y=e.ang+(i===0?-.6:0);e.p.position.y=reduce?0:Math.sin(now/900+i)*.03;
+      gl.render(e.sc,e.cam);const ctx=lienzos[i];ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.drawImage(gl.domElement,0,0,ctx.canvas.width,ctx.canvas.height)});
+    if(visible&&!reduce)raf=requestAnimationFrame(cuadro)}
+  raf=requestAnimationFrame(cuadro);
+}
