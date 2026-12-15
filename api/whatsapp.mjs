@@ -112,7 +112,7 @@ function servicioDetalle(tipo, i) {
   return (
     `*${nombre}*\n\n${necesidad}\n\n${que}\n\n✅ Te queda: ${queda}.\n\n` +
     "Se puede hacer dentro de Fábricas de Productividad, con buena parte del costo cubierto por el programa, o como asesoría particular. En los dos casos medimos antes y después.\n\n" +
-    "📅 El siguiente paso es una cita de diagnóstico sin costo: sábados presencial o videollamada de lunes a viernes de 6 a 8 p. m."
+    "📅 El siguiente paso es una cita de diagnóstico sin costo: lunes a viernes de 12 m. a 2 p. m. o de 6 a 8 p. m., y sábados de 7 a. m. a 6 p. m."
   );
 }
 
@@ -559,17 +559,18 @@ export function dxResult(answers) {
 
 // ---------- Agenda ----------
 export const AGENDA = [
-  ["Sábado Medellín", "Presencial, sábado entre 7 a. m. y 5 p. m. en Medellín"],
-  ["Sábado Caucasia", "Presencial, sábado entre 7 a. m. y 5 p. m. en Caucasia"],
+  ["Sábado Medellín", "Presencial, sábado entre 7 a. m. y 6 p. m. en Medellín"],
+  ["Sábado Caucasia", "Presencial, sábado entre 7 a. m. y 6 p. m. en Caucasia"],
   ["Sábado otro municipio", "Presencial, sábado, en otro municipio de Antioquia"],
   ["Videollamada 2 h", "Videollamada de 2 horas, lunes a viernes de 6 a 8 p. m."],
+  ["Mediodía entre semana", "Lunes a viernes de 12 m. a 2 p. m., virtual o presencial"],
 ];
 const FRANJAS = ["Mañana", "Tarde", "Me da igual"];
 
 function agendaMenu() {
   return {
     type: "list",
-    body: { text: "*Agendar sesión*\n\nAtiendo los sábados de 7 a. m. a 5 p. m. de forma presencial, y por videollamada de 2 horas de lunes a viernes, de 6 a 8 p. m., para que tu operación no se detenga.\n\n¿Qué modalidad prefieres?" },
+    body: { text: "*Agendar sesión*\n\nAtiendo de lunes a viernes de 12 m. a 2 p. m. y de 6 a 8 p. m., y los sábados de 7 a. m. a 6 p. m., para que tu operación no se detenga.\n\n¿Qué modalidad prefieres?" },
     action: {
       button: "Elegir modalidad",
       sections: [{ title: "Modalidad", rows: AGENDA.map(([t, d], i) => ({ id: `ag${i}`, title: t, description: d })) }],

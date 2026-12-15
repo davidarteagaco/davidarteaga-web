@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="es-CO">
+<html lang="es-CO" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>David Arteaga · Consultor en ventas y productividad en Medellín y Antioquia</title>
-<meta name="description" content="Consultor y extensionista de Fábricas de Productividad y Sostenibilidad en Gestión Comercial y Productividad Laboral para pymes de Medellín, Caucasia y Antioquia. Presencial los sábados de 7 a. m. a 5 p. m. y videollamadas de lunes a viernes de 6 a 8 p. m. Asesoría gratuita.">
+<meta name="description" content="Consultor y extensionista de Fábricas de Productividad y Sostenibilidad en Gestión Comercial y Productividad Laboral para pymes de Medellín, Caucasia y Antioquia. Atención de lunes a viernes de 12 m. a 2 p. m. y de 6 a 8 p. m., y sábados de 7 a. m. a 6 p. m. Asesoría gratuita.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.davidarteaga.co/">
 <meta property="og:type" content="website">
@@ -90,7 +90,7 @@
    "founder": {
     "@id": "https://www.davidarteaga.co/#david"
    },
-   "description": "Extensionista del programa Fábricas de Productividad y Sostenibilidad en Gestión Comercial y Productividad Laboral para pymes de Antioquia. A las empresas del programa las atiende de forma presencial los sábados de 7 a. m. a 5 p. m. y en videollamadas de dos horas de lunes a viernes de 6 a 8 p. m., para que el conocimiento especializado quede en la empresa sin detener su operación.",
+   "description": "Extensionista del programa Fábricas de Productividad y Sostenibilidad en Gestión Comercial y Productividad Laboral para pymes de Antioquia. A las empresas del programa las atiende de lunes a viernes de 12 m. a 2 p. m. (horario de receso bancario) y de 6 a 8 p. m., y los sábados de 7 a. m. a 6 p. m., para que el conocimiento especializado quede en la empresa sin detener su operación.",
    "areaServed": [
     {
      "@type": "City",
@@ -178,7 +178,13 @@
      "@type": "OpeningHoursSpecification",
      "dayOfWeek": "https://schema.org/Saturday",
      "opens": "07:00",
-     "closes": "17:00"
+     "closes": "18:00"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": ["https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday", "https://schema.org/Friday"],
+     "opens": "12:00",
+     "closes": "14:00"
     },
     {
      "@type": "OpeningHoursSpecification",
@@ -217,7 +223,7 @@
      "name": "¿De verdad atiendes los sábados?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Sí. A las empresas del programa Fábricas de Productividad y Sostenibilidad las atiendo de forma presencial los sábados de 7:00 a. m. a 5:00 p. m. en Medellín, el Valle de Aburrá y Caucasia. De lunes a viernes trabajamos en videollamadas de dos horas, de 6:00 a 8:00 p. m., para no detener la operación de tu empresa. Entre semana, de 7:00 a. m. a 5:00 p. m., estoy en mi cargo en el Banco Agrario."
+      "text": "Sí. A las empresas del programa Fábricas de Productividad y Sostenibilidad las atiendo los sábados de 7:00 a. m. a 6:00 p. m., y de lunes a viernes de 12:00 m. a 2:00 p. m., en mi horario de receso bancario, y de 6:00 a 8:00 p. m., para no detener la operación de tu empresa. El resto de la jornada, de lunes a viernes, estoy en mi cargo en el Banco Agrario."
      }
     },
     {
@@ -243,7 +249,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Sora:wght@300;400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 :root{
   --bg:#ffffff; --bg2:#f3f6fb; --card:#ffffff; --ink:#0a1020; --muted:#536079; --line:#dde3ee;
@@ -993,7 +999,7 @@ html.da-cur-on.da-cur-still #da-dot{opacity:0}
 .snd{gap:7px}.snd .snd-i{flex:none}.snd .x{display:none}.snd.off .w{display:none}.snd.off .x{display:block}
 @media (max-width:560px){.snd .snd-l{display:none}.bar .snd{padding:9px 11px}}
 .where span{white-space:nowrap}
-@media (max-width:560px){.where{gap:6px;letter-spacing:.04em;min-width:0}.where b{font-size:13px;line-height:1.15}}
+@media (max-width:560px){.where{gap:6px;letter-spacing:.04em;min-width:0}.where b{font-size:13px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}}@media (max-width:420px){.where b{display:none}}
 
 /* ============ La pregunta: el dado después de la casa ============ */
 .ask{position:fixed;inset:0;z-index:40;overflow-y:auto;overscroll-behavior:contain;color:#fff;
@@ -1058,8 +1064,84 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.ask,.ask-media img{transition:none;animation:none}}
 
 </style>
+<style id="modo-tablero">
+/* ===== Recorrido continuo sobre el tablero (dic-2026) ===== */
+html,body{height:auto}
+body{overflow-x:hidden;overflow-y:auto;background:#03050b}
+body.in-intro,body.asking{overflow:hidden}
+.world{position:relative;inset:auto;overflow:visible;perspective:none;background:transparent;z-index:1}
+.world::before,.world::after{display:none}
+.rig{position:relative;inset:auto;transform:none!important;transform-style:flat;will-change:auto}
+.face{position:relative;inset:auto;overflow:visible;background:transparent!important;backface-visibility:visible;-webkit-backface-visibility:visible;outline:none;scroll-behavior:auto}
+.face[hidden]{display:block!important}
+.face .shade,.dice-stage,.sweep{display:none!important}
+.face+.face .face-pad{padding-top:0}
+/* tablero 3D al fondo */
+#tablero{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:0;display:block;pointer-events:none}
+.tablero-velo{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 120% 80% at 50% 0%,rgba(3,5,11,.15),rgba(3,5,11,.55) 70%),linear-gradient(rgba(3,5,11,.35),rgba(3,5,11,.35))}
+/* secciones de vidrio sobre el tablero */
+.sec,.sec.alt,.sec.dark{background:transparent!important}
+.sec::before{opacity:.25}
+.sec>.wrap{position:relative}
+.card,.quote,.q,.cred,.case,.svc-card,.program-card,.kpis .card,.tool,.faq details,.cs-item,.app,.crow,.verdict,.ask-prev{
+  background:linear-gradient(160deg,rgba(22,32,60,.62),rgba(8,12,26,.72))!important;
+  border:1px solid rgba(160,190,255,.14)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 30px 70px -30px rgba(0,0,0,.9)!important}
+.face-foot,.dark-face .face-foot{background:rgba(3,6,13,.78)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.face-foot p,.dark-face .face-foot p{color:#aab6d3}
+.face-foot a{color:#dfe7ff}
+.face-foot .legend{max-width:900px;font-size:12.5px;line-height:1.6;color:#93a1c2;margin-top:6px}
+/* títulos serif refinada */
+.h-hero,.h-xl,.h-l{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
+.h-hero em,.h-xl em,.h-l em{font-style:italic;color:#8fb0ff}
+@media (max-width:640px){#tablero{opacity:.8}}
+@media (prefers-reduced-motion:reduce){#tablero{display:none}}
+
+/* ===== Contenido dic-2026 ===== */
+.horario{border:1px solid rgba(160,190,255,.18);border-radius:18px;padding:16px 18px;background:linear-gradient(160deg,rgba(22,32,60,.55),rgba(8,12,26,.65));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);max-width:680px}
+.horario .h-k{font:500 11.5px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#8fb0ff}
+.horario ul{list-style:none;margin:12px 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.horario li{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.horario li b{font:600 13px/1.3 var(--f-body);color:#fff}.horario li span{font:600 16px/1.3 var(--f-display);color:#dfe7ff;white-space:nowrap}.horario li small{font-size:12px;color:#93a1c2}
+.horario p{font-size:13.5px;color:#aab6d3;margin:0}
+@media (max-width:640px){.horario ul{grid-template-columns:1fr}}
+.stats b{font-family:"Playfair Display",Georgia,serif;font-weight:600;background:linear-gradient(180deg,#fff,#9db8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cases-lineas{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media (max-width:900px){.cases-lineas{grid-template-columns:minmax(0,1fr)!important}}
+.lineas{display:grid;gap:10px;margin-top:auto;border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
+.linea{display:grid;gap:4px;padding:12px 14px;border-radius:12px;background:rgba(91,140,255,.08);border:1px solid rgba(143,176,255,.16)}
+.linea .ln-t{font:600 11.5px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#8fb0ff}
+.linea p{margin:0;font-size:15px;color:#dbe3f5}.linea b{color:#fff}
+.kpi-cta{font-size:clamp(18px,2vw,22px);color:#dfe7ff;margin:8px 0 18px}.kpi-cta b{font-family:"Playfair Display",Georgia,serif;font-weight:600;color:#fff}
+.kpi-nota{margin:22px 0 0;padding:14px 18px;border-left:3px solid #5b8cff;background:rgba(91,140,255,.08);border-radius:0 12px 12px 0;color:#c9d4ee;font-size:15px}
+/* galería: cada pieza completa */
+.cs-track{align-items:flex-start}
+.cs-item,.cs-item.sq{width:auto;height:min(460px,68vh);aspect-ratio:9/16;background:#05080f}
+.cs-item.sq{aspect-ratio:1/1}
+.cs-item img{object-fit:contain}
+/* foto familiar */
+.human{align-items:center}
+.ph-fam img{filter:saturate(.72) brightness(.98) contrast(1.03)}
+.ph-fam::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,40,110,.18),rgba(3,5,11,.25));mix-blend-mode:multiply}
+.ph-fam{position:relative}
+/* pie de página legible */
+.face-foot .wrap{flex-direction:column;align-items:flex-start}
+.face-foot .foot-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0}
+.face-foot .foot-links a{font-size:14px;color:#dfe7ff;text-decoration:none;border-bottom:1px solid rgba(143,176,255,.35)}
+.face-foot .foot-links a:hover{color:#fff;border-color:#8fb0ff}
+p,li,dd{text-shadow:0 1px 10px rgba(3,5,11,.55)}
+
+/* credenciales como piezas de ajedrez */
+.orb.orb-pieza{border-radius:0;overflow:visible;background:none!important;box-shadow:none!important;--d:min(230px,27vw);height:calc(var(--d)*1.2)}
+.orb.orb-pieza .tex,.orb.orb-pieza .shine{display:none}
+.orb.orb-pieza .pieza-3d{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.55))}
+.orb.orb-pieza b{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font:600 12px/1 var(--f-mono);letter-spacing:.2em;color:#8fb0ff;background:rgba(5,8,15,.7);padding:6px 10px;border-radius:999px;border:1px solid rgba(143,176,255,.25)}
+.orb-btn:hover .orb.orb-pieza,.orb-btn:focus-visible .orb.orb-pieza{transform:translateY(-6px)}
+</style>
 <script type="importmap">{"imports":{"three":"/vendor/three-0.160.0.module.min.js"}}</script>
-<style>.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;gap:28px;margin-top:36px}.vgrid figure{margin:0}.vgrid video{width:100%;aspect-ratio:9/16;border-radius:18px;border:1px solid rgba(255,255,255,.12);display:block;box-shadow:0 30px 60px -28px rgba(0,0,0,.9)}.vgrid figcaption{margin-top:10px;font-size:14px;opacity:.8;text-align:center}@media (max-width:640px){.vgrid{grid-template-columns:minmax(0,300px)}}</style>
+<style>.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;gap:28px;margin-top:36px}.vgrid figure{margin:0}.vgrid video{width:100%;height:auto;max-height:78vh;aspect-ratio:9/16;object-fit:cover;background:#05080f;border-radius:18px;border:1px solid rgba(255,255,255,.12);display:block;box-shadow:0 30px 60px -28px rgba(0,0,0,.9)}.vgrid figcaption{margin-top:10px;font-size:14px;opacity:.8;text-align:center}@media (max-width:640px){.vgrid{grid-template-columns:minmax(0,300px)}}</style>
 </head>
 <body class="in-intro">
 
@@ -1125,6 +1207,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
 </section>
 
 <!-- ============ EL CUBO ============ -->
+<canvas id="tablero" aria-hidden="true"></canvas><div class="tablero-velo" aria-hidden="true"></div>
 <div class="world" id="world">
 <div class="rig" id="rig">
 
@@ -1140,12 +1223,12 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
      <div class="stack" style="gap:24px">
       <p class="eyebrow" data-r style="--d:1">Extensionista en Gestión Comercial y Productividad Laboral</p>
       <h1 class="h-hero split" id="t-inicio">Si quieres vender más con lo que ya tienes, yo te enseño.</h1>
-      <p class="lead" data-r style="--d:3">Soy David Arteaga. Llevo más de 16 años en la banca viendo por dentro cómo funcionan las empresas: lo que les deja plata y lo que se la come sin que nadie lo note. Hoy me siento con empresarios como tú a revisar los números y a armar un plan que tu gente sí pueda cumplir.</p>
+      <p class="lead" data-r style="--d:3">Soy David Arteaga. Llevo más de 16 años en la banca viendo por dentro cómo funcionan las empresas: lo que les deja dinero y lo que se lo come sin que nadie lo note. Hoy me siento con empresarios como tú a revisar los números y a armar un plan que tu gente sí pueda cumplir.</p>
       <div class="row" data-r style="--d:4">
        <a class="btn primary" href="#asesoria" data-mag>Quiero mi asesoría gratuita <span class="arr">→</span></a>
        <button class="btn" data-next data-mag>Recorrer la casa <span class="arr">→</span></button>
       </div>
-      <p class="note" data-r style="--d:5">Para las empresas del programa: sábados presenciales de 7:00 a. m. a 5:00 p. m. en Medellín, el Valle de Aburrá y Caucasia, y videollamadas de dos horas de lunes a viernes, de 6:00 a 8:00 p. m., para no detener tu operación.</p>
+      <div class="horario" data-r style="--d:5"><span class="h-k">Atención para empresas de Fábricas de Productividad</span><ul><li><b>Lunes a viernes</b><span>12:00 m. a 2:00 p. m.</span><small>Horario de receso bancario</small></li><li><b>Lunes a viernes</b><span>6:00 a 8:00 p. m.</span><small>Videollamada o presencial</small></li><li><b>Sábados</b><span>7:00 a. m. a 6:00 p. m.</span><small>Presencial en tu empresa</small></li></ul><p>Para que tu empresa no pierda el conocimiento especializado y tu operación no se detenga.</p></div>
      </div>
      <div class="portrait has-photo" id="portrait" data-r="scale" style="--d:2">
       <picture><source srcset="/media/david-escritorio.webp" type="image/webp"><img src="/media/david-escritorio.jpg" alt="David Arteaga sonriendo en su escritorio, listo para revisar los números de una empresa" width="900" height="1599" fetchpriority="high"></picture>
@@ -1153,10 +1236,10 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
      </div>
     </div>
     <div class="stats">
-     <div data-r style="--d:1"><b data-count="30000" data-suffix="+">30.000+</b><span>horas en el sector financiero (más de 16 años)</span></div>
-     <div data-r style="--d:2"><b data-count="500" data-suffix="+">500+</b><span>casos de gestión bancaria acompañados</span></div>
-     <div data-r style="--d:3"><b data-count="300">300</b><span>horas de consultoría con la Cámara de Comercio en Fábricas de Productividad</span></div>
-     <div data-r style="--d:4"><b data-count="2000">2.000</b><span>horas de docencia universitaria en el ITM</span></div>
+     <div data-r style="--d:1"><b data-count="30000" data-prefix="+">+30.000</b><span>horas asesorando con productos financieros</span></div>
+     <div data-r style="--d:2"><b data-count="2000" data-prefix="+">+2.000</b><span>horas formando contadores públicos e ingenieros en la universidad</span></div>
+     <div data-r style="--d:3"><b data-count="500" data-prefix="+">+500</b><span>casos de gestión bancaria acompañados</span></div>
+     <div data-r style="--d:4"><b data-count="300" data-prefix="+">+300</b><span>horas asesorando empresas en Fábricas de Productividad</span></div>
     </div>
    </div>
   </section>
@@ -1167,8 +1250,8 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
     <div class="room-label" data-r><i></i>En 20 segundos</div>
     <h2 class="h-xl" id="t-vid" data-r>Dos caminos para crecer: asesoría para tu empresa y crédito para tus proyectos.</h2>
     <div class="vgrid" data-r style="--d:2">
-     <figure><video data-auto src="/media/videos/asesoria-fabricas.mp4" poster="/media/videos/asesoria-fabricas.jpg" controls muted loop playsinline preload="none" width="1080" height="1920" aria-label="Video: asesoría y Fábricas de Productividad"></video><figcaption>Asesoría y Fábricas de Productividad · <a href="/fabricas-de-productividad/">Conocer el programa</a></figcaption></figure>
-     <figure><video data-auto src="/media/videos/credito-banco-agrario.mp4" poster="/media/videos/credito-banco-agrario.jpg" controls muted loop playsinline preload="none" width="1080" height="1920" aria-label="Video: créditos Banco Agrario"></video><figcaption>Créditos Banco Agrario · <a href="/catalogo/#banca">Ver las líneas</a></figcaption></figure>
+     <figure><video data-auto src="/media/videos/asesoria-fabricas.mp4" poster="/media/videos/asesoria-fabricas.jpg" controls muted autoplay loop playsinline preload="metadata" width="1080" height="1920" aria-label="Video: asesoría y Fábricas de Productividad"></video><figcaption>Asesoría y Fábricas de Productividad · <a href="/fabricas-de-productividad/">Conocer el programa</a></figcaption></figure>
+     <figure><video data-auto src="/media/videos/credito-banco-agrario.mp4" poster="/media/videos/credito-banco-agrario.jpg" controls muted autoplay loop playsinline preload="metadata" width="1080" height="1920" aria-label="Video: créditos Banco Agrario"></video><figcaption>Créditos Banco Agrario · <a href="/catalogo/#banca">Ver las líneas</a></figcaption></figure>
     </div>
    </div>
   </section>
@@ -1179,7 +1262,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
       <div class="room-label" data-r><i></i>Credenciales que puedes verificar</div>
       <h2 class="h-xl split" id="t-rec">Tres lugares donde ya confían en mi trabajo.</h2>
      </div>
-     <p class="lead" data-r style="--d:2">No tienes que creerme por lo que dice esta página. Toca cada esfera y mira dónde puedes comprobarlo.</p>
+     <p class="lead" data-r style="--d:2">No tienes que creerme por lo que dice esta página. Toca cada pieza y mira dónde puedes comprobarlo.</p>
     </div>
     <div class="orbs" id="orbs">
      <button class="orb-btn" data-orb="0" data-r style="--d:1" aria-controls="cred-panel"><span class="orb o-white"><span class="tex"></span><span class="shine"></span><b>FPS</b></span><span class="orb-l"><i>01</i>Extensionista nacional</span></button>
@@ -1222,7 +1305,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
     </div>
     <div class="quotes">
      <article class="quote" data-r style="--d:1"><q>¿Tu gente sí es productiva, o no sabes si te dicen la verdad?</q><span class="tag">Producir mejor</span></article>
-     <article class="quote" data-r style="--d:2"><q>¿Vendes más que el año pasado, pero te queda menos plata?</q><span class="tag">Vender más</span></article>
+     <article class="quote" data-r style="--d:2"><q>¿Vendes más que el año pasado, pero te queda menos dinero?</q><span class="tag">Vender más</span></article>
      <article class="quote" data-r style="--d:3"><q>¿Sabes cuánto te cuesta cada hora que tu equipo gasta en lo que no le toca?</q><span class="tag">Números</span></article>
     </div>
    </div>
@@ -1242,12 +1325,13 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
      <div class="card" data-r style="--d:2"><b data-count="32" data-prefix="+" data-suffix="%">+32%</b><span>en ventas mensuales en Vimar Vidrios, el mayor crecimiento medido contra línea base (ciclo 7)</span></div>
      <div class="card" data-r style="--d:3"><b data-count="3" data-prefix="+" data-suffix=" años">+3 años</b><span>en Fábricas de Productividad con la Cámara de Comercio</span></div>
     </div>
-    <div class="cases3">
-     <article class="card" data-r style="--d:1"><div class="duo"><figure class="ph-card case-ph "><picture><source srcset="/media/puntomovil-local.webp" type="image/webp"><img src="/media/puntomovil-local.jpg" alt="Fachada del local 059 de Punto Móvil en el Centro Comercial Monterrey" width="600" height="800" loading="lazy"></picture></figure><figure class="ph-card case-ph "><picture><source srcset="/media/puntomovil-equipo.webp" type="image/webp"><img src="/media/puntomovil-equipo.jpg" alt="David Arteaga con el equipo de Punto Móvil durante la asesoría" width="1000" height="750" loading="lazy"></picture></figure></div><span class="tag">2024</span><h3>Punto Móvil Monterrey S.A.S.</h3><p class="metric">De <b>82</b> a <b>101</b> productos o servicios</p><dl class="val"><div><dt>Actividad</dt><dd>Comercialización de celulares, accesorios y equipos de tecnología</dd></div><div><dt>Ubicación</dt><dd>Local 059, Centro Comercial Monterrey, Medellín</dd></div><div><dt>Verifica</dt><dd><a href="https://www.puntomovilcol.com" target="_blank" rel="noopener">puntomovilcol.com</a></dd></div></dl></article>
-     <article class="card" data-r style="--d:2"><figure class="ph-card case-ph "><picture><source srcset="/media/unoauno-equipo.webp" type="image/webp"><img src="/media/unoauno-equipo.jpg" alt="David Arteaga con el equipo de Uno a Uno Mobiliario" width="600" height="800" loading="lazy"></picture></figure><span class="tag">2025</span><h3>Uno a Uno Mobiliario S.A.S.</h3><p class="metric"><b>Incremento</b> en ventas</p><dl class="val"><div><dt>Actividad</dt><dd>Diseño y fabricación de mobiliario de madera personalizado</dd></div><div><dt>Verifica</dt><dd><a href="https://www.instagram.com/unoaunomobiliario" target="_blank" rel="noopener">@unoaunomobiliario</a></dd></div></dl></article>
-     <article class="card" data-r style="--d:3"><figure class="ph-card case-ph "><picture><source srcset="/media/vimar-capacitacion.webp" type="image/webp"><img src="/media/vimar-capacitacion.jpg" alt="Sesión de trabajo con el equipo de Vimar Vidrios en sus instalaciones" width="900" height="1144" loading="lazy"></picture></figure><span class="tag">2026</span><h3>Vimar Vidrios Medellín S.A.S.</h3><p class="metric"><b>+32%</b> en ventas mensuales</p><dl class="val"><div><dt>Actividad</dt><dd>Comercialización, transformación e instalación de vidrios</dd></div><div><dt>Ubicación</dt><dd>Calle 30 # 54A-43, Zona Industrial de Belén, Medellín</dd></div><div><dt>Verifica</dt><dd><a href="https://vidriosvimar.com.co/" target="_blank" rel="noopener">vidriosvimar.com.co</a></dd></div></dl></article>
+    <div class="cases3 cases-lineas">
+     <article class="card" data-r style="--d:1"><div class="duo"><figure class="ph-card case-ph "><picture><source srcset="/media/puntomovil-local.webp" type="image/webp"><img src="/media/puntomovil-local.jpg" alt="Fachada del local 059 de Punto Móvil en el Centro Comercial Monterrey" width="600" height="800" loading="lazy"></picture></figure><figure class="ph-card case-ph "><picture><source srcset="/media/puntomovil-equipo.webp" type="image/webp"><img src="/media/puntomovil-equipo.jpg" alt="David Arteaga con el equipo de Punto Móvil durante la asesoría" width="1000" height="750" loading="lazy"></picture></figure></div><span class="tag">Ciclo 5 · 2024</span><h3>Punto Móvil Monterrey S.A.S.</h3><div class="lineas"><div class="linea"><span class="ln-t">Productividad Laboral</span><p>Productos o servicios entregados al cliente final: de <b>82</b> a <b>101</b>.</p></div></div><dl class="val"><div><dt>Actividad</dt><dd>Comercialización de celulares, accesorios y equipos de tecnología</dd></div><div><dt>Ubicación</dt><dd>Local 059, Centro Comercial Monterrey, Medellín</dd></div><div><dt>Verifica</dt><dd><a href="https://www.puntomovilcol.com" target="_blank" rel="noopener">puntomovilcol.com</a></dd></div></dl></article>
+     <article class="card" data-r style="--d:2"><figure class="ph-card case-ph "><picture><source srcset="/media/unoauno-equipo.webp" type="image/webp"><img src="/media/unoauno-equipo.jpg" alt="David Arteaga con el equipo de Uno a Uno Mobiliario" width="600" height="800" loading="lazy"></picture></figure><span class="tag">Ciclo 7 · cierre 2026</span><h3>Uno a Uno Mobiliario S.A.S.</h3><div class="lineas"><div class="linea"><span class="ln-t">Gestión Comercial</span><p>Ventas <b>+30,67 %</b> (enero y febrero de 2026 frente al mismo período de 2025), con cotizador de proyectos y calculadora de costos y precios.</p></div></div><dl class="val"><div><dt>Actividad</dt><dd>Diseño y fabricación de mobiliario de madera personalizado</dd></div><div><dt>Verifica</dt><dd><a href="https://www.instagram.com/unoaunomobiliario" target="_blank" rel="noopener">@unoaunomobiliario</a></dd></div></dl></article>
+     <article class="card" data-r style="--d:3"><figure class="ph-card case-ph "><picture><source srcset="/media/vimar-capacitacion.webp" type="image/webp"><img src="/media/vimar-capacitacion.jpg" alt="Sesión de trabajo con el equipo de Vimar Vidrios en sus instalaciones" width="900" height="1144" loading="lazy"></picture></figure><span class="tag">Ciclos 7 y 8 · 2026</span><h3>Vimar Vidrios Medellín S.A.S.</h3><div class="lineas"><div class="linea"><span class="ln-t">Gestión Comercial</span><p>Ventas <b>+31,94 %</b> (abril frente a febrero de 2026) y venta cruzada de 16,61 % a <b>52,94 %</b>.</p></div><div class="linea"><span class="ln-t">Productividad Laboral</span><p>Registros de venta por asesora: de 264,5 a <b>333</b> al mes (<b>+25,9 %</b>).</p></div></div><dl class="val"><div><dt>Actividad</dt><dd>Comercialización, transformación e instalación de vidrios</dd></div><div><dt>Ubicación</dt><dd>Calle 30 # 54A-43, Zona Industrial de Belén, Medellín</dd></div><div><dt>Verifica</dt><dd><a href="https://vidriosvimar.com.co/" target="_blank" rel="noopener">vidriosvimar.com.co</a></dd></div></dl></article>
+     <article class="card" data-r style="--d:4"><div class="duo"><figure class="ph-card case-ph "><picture><source srcset="/media/cempi-equipo.webp" type="image/webp"><img src="/media/cempi-equipo.jpg" alt="David Arteaga con el equipo de CEMPI en Caucasia" width="1000" height="750" loading="lazy"></picture></figure><figure class="ph-card case-ph "><picture><source srcset="/media/cempi-reunion.webp" type="image/webp"><img src="/media/cempi-reunion.jpg" alt="Reunión de trabajo con el equipo de CEMPI frente a los indicadores" width="1000" height="750" loading="lazy"></picture></figure></div><span class="tag">Ciclo 8 · 2026</span><h3>CEMPI · Centro Empresarial Informático S.A.S.</h3><div class="lineas"><div class="linea"><span class="ln-t">Gestión Comercial</span><p>Estrategia comercial para un corresponsal bancario: segmentación de depositantes, retirantes y clientes mixtos, prospección de nuevos flujos y cuidado del cupo operativo. Resultados en medición.</p></div></div><dl class="val"><div><dt>Actividad</dt><dd>Corresponsal bancario de Bancolombia: depósitos, retiros, pagos y recaudos</dd></div><div><dt>Ubicación</dt><dd>Calle 20 # 10-51, Caucasia, Antioquia</dd></div><div><dt>Verifica</dt><dd><a href="https://cempi.co/" target="_blank" rel="noopener">cempi.co</a></dd></div></dl></article>
     </div>
-    <p class="note" style="margin-top:14px;color:var(--on-night-muted)">Casos publicados con autorización de cada empresa.</p>
+    <p class="note" style="margin-top:14px;color:var(--on-night-muted)">Resultados tomados de las actas de cierre aprobadas en el programa, medidos contra línea base con la metodología de Fábricas de Productividad. Casos publicados con autorización de cada empresa.</p>
    </div>
    <div class="logos" aria-label="Empresas e instituciones que han trabajado conmigo" data-r>
     <div class="logos-track" id="logos-track"></div>
@@ -1311,9 +1395,9 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
     </div>
     <div class="doc-grid">
      <article class="doc-card" data-r style="--d:1"><i>Matemáticas Financieras</i><h3>Decidir un crédito con números</h3><p>Comparar tasas, plazos y cuotas para saber cuánto te cuesta de verdad el dinero y qué financiación le conviene a tu empresa.</p></article>
-     <article class="doc-card" data-r style="--d:2"><i>Administración Financiera</i><h3>Flujo de caja y capital de trabajo</h3><p>Anticipar cuándo entra y sale la plata, cuánto necesitas para operar y cómo evitar quedarte sin liquidez aunque vendas bien.</p></article>
+     <article class="doc-card" data-r style="--d:2"><i>Administración Financiera</i><h3>Flujo de caja y capital de trabajo</h3><p>Anticipar cuándo entra y sale el dinero, cuánto necesitas para operar y cómo evitar quedarte sin liquidez aunque vendas bien.</p></article>
      <article class="doc-card" data-r style="--d:3"><i>Costos y Presupuestos</i><h3>Saber qué producto sí deja margen</h3><p>Costear por producto o servicio, fijar precios con criterio y construir un presupuesto comercial que se pueda cumplir.</p></article>
-     <article class="doc-card" data-r style="--d:1"><i>Riesgo de Crédito y Operacional</i><h3>Vender a crédito sin perder plata</h3><p>Definir a quién darle plazo, con qué cupo y cómo cobrar, y detectar las fallas de proceso que te cuestan dinero cada mes.</p></article>
+     <article class="doc-card" data-r style="--d:1"><i>Riesgo de Crédito y Operacional</i><h3>Vender a crédito sin perder dinero</h3><p>Definir a quién darle plazo, con qué cupo y cómo cobrar, y detectar las fallas de proceso que te cuestan dinero cada mes.</p></article>
      <article class="doc-card" data-r style="--d:2"><i>Gerencia de Proyectos</i><h3>Planes que sí se ejecutan</h3><p>Convertir una idea de mejora en un plan con alcance, cronograma, responsables y entregables, y evaluar si una inversión vale la pena.</p></article>
      <article class="doc-card" data-r style="--d:3"><i>Valoración de Empresas</i><h3>Cuánto vale tu negocio</h3><p>Entender qué decisiones aumentan el valor de tu empresa y preparar los números antes de buscar socios, crédito o inversión.</p></article>
     </div>
@@ -1324,7 +1408,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
       <p class="note" style="color:var(--on-night-muted)">Fuente: certificación laboral de la Dirección de Talento Humano del ITM, expedida el 20 de noviembre de 2026.</p>
      </div>
     </div>
-    <div class="next-face"><span><span class="face-num">Siguiente sala · 2 de 6</span><br><b>Vender más</b></span><button class="btn primary" data-go="2">Girar el cubo <span class="arr">→</span></button></div>
+    <div class="next-face"><span><span class="face-num">Siguiente · 2 de 6</span><br><b>Vender más</b></span><button class="btn primary" data-go="2">Seguir <span class="arr">→</span></button></div>
    </div>
   </section>
  </div>
@@ -1339,7 +1423,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
     <div class="sec-head">
      <div>
       <div class="room-label" data-r><i></i>Cara 2 · Sala comercial</div>
-      <h2 class="h-xl split" id="t-ventas">No te faltan clientes. Te falta saber cuáles te dejan plata.</h2>
+      <h2 class="h-xl split" id="t-ventas">No te faltan clientes. Te falta saber cuáles te dejan dinero.</h2>
      </div>
      <p class="lead" data-r style="--d:2">Vender más no siempre es salir a buscar clientes nuevos. Casi siempre empieza por conocer a los que ya tienes, cerrar las fugas del embudo y cobrar a tiempo.</p>
     </div>
@@ -1408,7 +1492,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
       </ul>
       <dl class="val"><div><dt>Actividad</dt><dd>Corresponsal bancario de Bancolombia: depósitos, retiros, pagos y recaudos</dd></div><div><dt>Ubicación</dt><dd>Calle 20 # 10-51, Caucasia, Antioquia</dd></div><div><dt>Verifica</dt><dd><a href="https://cempi.co/" target="_blank" rel="noopener">cempi.co</a></dd></div></dl><p class="note">Las oportunidades identificadas y negociadas no se presentan aquí como resultados. El aprendizaje: en un negocio de transacciones, crecer exige cuidar la caja tanto como al cliente.</p></article>
     </div>
-    <div class="next-face"><span><span class="face-num">Siguiente sala · 3 de 6</span><br><b>Producir mejor</b></span><button class="btn primary" data-go="3">Girar el cubo <span class="arr">→</span></button></div>
+    <div class="next-face"><span><span class="face-num">Siguiente · 3 de 6</span><br><b>Producir mejor</b></span><button class="btn primary" data-go="3">Seguir <span class="arr">→</span></button></div>
    </div>
   </section>
  </div>
@@ -1466,7 +1550,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
       <ul class="clean" style="color:#dbe3f5"><li>Línea base de productividad de tu equipo</li><li>Procesos más claros y documentados</li><li>Hasta seis indicadores, tres de ellos fijos del programa: PL, PANAC y CANAC</li><li>Rutinas de seguimiento que no dependen de mí</li></ul>
      </article>
     </div>
-    <div class="next-face"><span><span class="face-num" style="color:var(--on-night-muted)">Siguiente sala · 4 de 6</span><br><b>Herramientas</b></span><button class="btn primary" data-go="4" style="background:#fff;color:#0a1020;border-color:#fff">Girar el cubo <span class="arr">→</span></button></div>
+    <div class="next-face"><span><span class="face-num" style="color:var(--on-night-muted)">Siguiente · 4 de 6</span><br><b>Herramientas</b></span><button class="btn primary" data-go="4" style="background:#fff;color:#0a1020;border-color:#fff">Seguir <span class="arr">→</span></button></div>
    </div>
   </section>
  </div>
@@ -1485,6 +1569,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
      </div>
      <p class="lead" data-r style="--d:2">Siete calculadoras gratuitas para mirar tu empresa con otros ojos. No te pido registro y lo que escribes no sale de tu navegador.</p>
     </div>
+    <p class="kpi-cta" data-r><b>¿Sabes con qué indicadores se mide una empresa que mejora de verdad?</b> Calcula los tuyos.</p>
     <div class="tabs" role="tablist" aria-label="Herramientas" id="tool-tabs" data-r></div>
     <div id="tool-panels" data-r style="--d:1">
      <div class="tool" data-tool="chequeo">
@@ -1544,7 +1629,8 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
      </div>
     <div class="apps-head"><h3 class="h-l">Quince aplicaciones más, listas para usar.</h3><p class="lead">Mi suite de herramientas financieras: indicadores comerciales, productividad del equipo y finanzas personales.</p></div>
     <div id="apps"></div>
-    <div class="next-face"><span><span class="face-num">Siguiente sala · 5 de 6</span><br><b>Programa Fábricas</b></span><button class="btn primary" data-go="5">Girar el cubo <span class="arr">→</span></button></div>
+    <p class="kpi-nota" data-r>Estos son algunos de los indicadores que usa el programa Fábricas de Productividad para medir la mejora de las empresas, porque guardan información clave para decidir.</p>
+    <div class="next-face"><span><span class="face-num">Siguiente · 5 de 6</span><br><b>Programa Fábricas</b></span><button class="btn primary" data-go="5">Seguir <span class="arr">→</span></button></div>
    </div>
   </section>
  </div>
@@ -1602,19 +1688,19 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
     <h2 class="h-l split" id="t-faq" style="margin-bottom:32px">Lo que más me preguntan.</h2>
     <div class="faq" data-r style="--d:1">
      <details><summary>¿La asesoría gratuita tiene letra menuda?<span class="pm">+</span></summary><p class="ans">No. Son 30 minutos para conocernos, entender tu empresa y decirte con franqueza qué mejoraría primero. Si al final no ves valor en trabajar juntos, no pasa nada.</p></details>
-     <details><summary>¿De verdad atiendes los sábados?<span class="pm">+</span></summary><p class="ans">Sí. A las empresas del programa Fábricas de Productividad y Sostenibilidad las atiendo de forma presencial los sábados de 7:00 a. m. a 5:00 p. m. en Medellín, el Valle de Aburrá y Caucasia. De lunes a viernes trabajamos en videollamadas de dos horas, de 6:00 a 8:00 p. m., para no detener la operación de tu empresa. Entre semana, de 7:00 a. m. a 5:00 p. m., estoy en mi cargo en el Banco Agrario.</p></details>
+     <details><summary>¿De verdad atiendes los sábados?<span class="pm">+</span></summary><p class="ans">Sí. A las empresas del programa Fábricas de Productividad y Sostenibilidad las atiendo los sábados de 7:00 a. m. a 6:00 p. m., y de lunes a viernes de 12:00 m. a 2:00 p. m., en mi horario de receso bancario, y de 6:00 a 8:00 p. m., para no detener la operación de tu empresa. El resto de la jornada, de lunes a viernes, estoy en mi cargo en el Banco Agrario.</p></details>
      <details><summary>¿Cómo puedo trabajar contigo dentro del programa?<span class="pm">+</span></summary><p class="ans">Primero inscribes tu empresa y haces el autodiagnóstico. Después, con el Gestor de la Cámara, tu empresa preselecciona extensionistas de la Base Nacional y se piden mínimo tres ofertas. La decisión final es de tu representante legal o su delegado.</p></details>
      <details><summary>¿Y si mi empresa no cumple los requisitos?<span class="pm">+</span></summary><p class="ans">Agenda la asesoría gratuita igual. Revisamos tu caso y te cuento qué alternativas tienes, dentro o fuera del programa.</p></details>
      <details><summary>¿Qué pasa con la información de mi empresa?<span class="pm">+</span></summary><p class="ans">La trato con reserva y solo la uso para ayudarte. Puedes leer los detalles en la <a href="/politica-de-datos">política de datos</a>.</p></details>
     </div>
-    <div class="next-face"><span><span class="face-num">Última sala · 6 de 6</span><br><b>Hablemos</b></span><button class="btn primary" data-go="6">Girar el cubo <span class="arr">→</span></button></div>
+    <div class="next-face"><span><span class="face-num">Última · 6 de 6</span><br><b>Conversemos</b></span><button class="btn primary" data-go="6">Seguir <span class="arr">→</span></button></div>
    </div>
   </section>
  </div>
 </article>
 
-<!-- CARA 6 · HABLEMOS -->
-<article class="face dark-face" id="f6" data-face="6" data-title="Hablemos" data-dark aria-label="Cara 6: Hablemos" hidden>
+<!-- CARA 6 · CONVERSEMOS -->
+<article class="face dark-face" id="f6" data-face="6" data-title="Conversemos" data-dark aria-label="Cara 6: Conversemos" hidden>
  <div class="shade"></div>
  <div class="face-pad">
   <section class="sec dark" id="asesoria" aria-labelledby="t-ases">
@@ -1638,7 +1724,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
         <label for="f-municipio">Municipio<select id="f-municipio"><option>Medellín</option><option>Valle de Aburrá</option><option>Caucasia</option><option>Otro municipio de Antioquia</option><option>Fuera de Antioquia</option></select></label>
         <label for="f-tamano">Tamaño<select id="f-tamano"><option>Micro</option><option>Pequeña</option><option>Mediana</option><option>Grande</option></select></label>
         <label for="f-interes">¿Qué quieres mejorar?<select id="f-interes"><option>Ventas</option><option>Productividad del equipo</option><option>Ambas</option><option>No sé todavía</option></select></label>
-        <label for="f-horario">¿Cuándo te queda mejor?<select id="f-horario"><option>Sábado presencial (7 a. m. a 5 p. m.)</option><option>Videollamada de 2 horas, lunes a viernes de 6 a 8 p. m.</option></select></label>
+        <label for="f-horario">¿Cuándo te queda mejor?<select id="f-horario"><option>Lunes a viernes, 12 m. a 2 p. m.</option><option>Lunes a viernes, 6 a 8 p. m.</option><option>Sábado, 7 a. m. a 6 p. m.</option></select></label>
         <label for="f-contacto">WhatsApp o correo<input id="f-contacto" required></label>
         <label for="f-origen">¿Cómo me conociste?<select id="f-origen"><option>Google</option><option>Instagram</option><option>LinkedIn</option><option>Cámara de Comercio</option><option>ITM</option><option>Referido</option><option>Otro</option></select></label>
        </div>
@@ -1650,7 +1736,6 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
      </div>
     </div>
     <div class="footer-mini">
-     <span>© 2026 David Arteaga®. Vender más y producir mejor. Método, estrategia y ejecución.</span>
      <nav aria-label="Enlaces">
       <a href="https://colombiaproductiva.my.site.com/fabricasdeproductividad/s/registroempresa" target="_blank" rel="noopener">Inscribir mi empresa</a>
       <a href="/finanzas">Herramientas financieras</a>
@@ -1698,7 +1783,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
   <button class="pill" data-go="3"><i>3</i><span>Producir mejor</span></button>
   <button class="pill" data-go="4"><i>4</i><span>Herramientas</span></button>
   <button class="pill" data-go="5"><i>5</i><span>Programa</span></button>
-  <button class="pill" data-go="6"><i>6</i><span>Hablemos</span></button>
+  <button class="pill" data-go="6"><i>6</i><span>Conversemos</span></button>
   <button class="arrow" id="next" aria-label="Sala siguiente">→</button>
   <button class="mini" id="map-btn" aria-label="Ver el cubo completo" title="Ver el cubo completo"><span class="cb" id="mini-cb"><span style="transform:translateZ(10px)">DA</span><span style="transform:rotateY(90deg) translateZ(10px)">DA</span><span style="transform:rotateY(180deg) translateZ(10px)">DA</span><span style="transform:rotateY(-90deg) translateZ(10px)">DA</span><span style="transform:rotateX(90deg) translateZ(10px)">DA</span><span style="transform:rotateX(-90deg) translateZ(10px)">DA</span></span></button>
 </nav>
@@ -1793,6 +1878,8 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
       // Si el audio aún no está habilitado, se guarda el sonido y se reproduce con el primer toque.
       if(a.state!=='running'&&kind!=='tick'){pending=[kind,arg,performance.now()];return}
       const t=a.currentTime+.02;
+      // Sonido de marca: caja registradora (sintetizado aquí, sin archivos de audio con licencia).
+      if(kind!=='door'){const now=performance.now();if(now-(sfx.lastCaja||0)<140)return;sfx.lastCaja=now;caja(a,t,kind==='chime'||kind==='arrive'||kind==='launch');return}
       if(kind==='door'){whoosh(t,2.5,140,900,.16);const o=a.createOscillator(),og=a.createGain();o.frequency.setValueAtTime(55,t);o.frequency.linearRampToValueAtTime(42,t+1.8);og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(.09,t+.3);og.gain.exponentialRampToValueAtTime(.0001,t+2);o.connect(og);og.connect(a.destination);o.start(t);o.stop(t+2.1)}
       else if(kind==='turn'){whoosh(t,.55,260,700,.07);whoosh(t+.5,.75,300,1500,.09);tone(t+.02,110,.06,.5);const n=NOTES[(arg||1)-1];tone(t+1.25,n,.05,1.4);tone(t+1.33,n*1.5,.03,1.2);tone(t+1.42,n*2,.015,1)}
       else if(kind==='roll'){whoosh(t,.45,260,700,.05);
@@ -1814,6 +1901,16 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
       else{const notes=kind==='chime'?[659.25,987.77,1318.5]:[1320];notes.forEach((fq,k)=>tone(t+k*.09,fq,kind==='chime'?.05:.02,kind==='chime'?.9:.07))}
     }catch(e){}
   }
+  // «Cha-ching»: golpe mecánico de la gaveta y campanilla metálica.
+  function caja(a,t,fuerte){const v=fuerte?1:.6;
+    const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();src.buffer=noiseBuf(.06);f.type='bandpass';f.frequency.value=1800;f.Q.value=1.4;
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.09*v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.05);src.connect(f);f.connect(g);g.connect(a.destination);src.start(t);src.stop(t+.07);
+    const th=a.createOscillator(),tg=a.createGain();th.type='triangle';th.frequency.setValueAtTime(190,t+.03);th.frequency.exponentialRampToValueAtTime(90,t+.1);
+    tg.gain.setValueAtTime(.0001,t+.03);tg.gain.linearRampToValueAtTime(.05*v,t+.035);tg.gain.exponentialRampToValueAtTime(.0001,t+.13);th.connect(tg);tg.connect(a.destination);th.start(t+.03);th.stop(t+.15);
+    const b=t+.07;[[2093,.05],[2637,.035],[4186,.018],[3136,.02]].forEach(([fq,vol],i)=>tone(b+(i>1?.002:0),fq,vol*v,fuerte?1.1:.6));
+    if(fuerte)[[2349,.03],[2960,.02]].forEach(([fq,vol])=>tone(b+.11,fq,vol,.9))}
+  // cada clic suena a caja registradora
+  addEventListener('click',e=>{if(e.target.closest('a,button,summary,[role="tab"],[data-go],.orb-btn,label,input[type="checkbox"]'))sfx('tick')},true);
   window.DA.sfx=sfx;
   sndBtn.addEventListener('click',()=>{setSound(!soundOn);if(soundOn)setTimeout(()=>sfx('chime'),30)});
 
@@ -1854,7 +1951,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
 
   /* ================= El cubo ================= */
   const SLUG=['inicio','ventas','productividad','herramientas','programa','asesoria'];
-  const ALIAS={'inicio':1,'quien-soy':1,'ventas':2,'gestion-comercial':2,'casos':2,'productividad':3,'productividad-laboral':3,'herramientas':4,'programa':5,'metodo':5,'preguntas':5,'asesoria':6,'hablemos':6};
+  const ALIAS={'inicio':1,'quien-soy':1,'ventas':2,'gestion-comercial':2,'casos':2,'productividad':3,'productividad-laboral':3,'herramientas':4,'programa':5,'metodo':5,'preguntas':5,'asesoria':6,'hablemos':6,'conversemos':6};
   const faces=$$('.face'),rig=$('#rig'),sweep=$('#sweep');
   faces.forEach(f=>{const s=f.querySelector('.shade');s.innerHTML='<b style="position:absolute;left:0;right:0;top:0;height:100vh;height:100dvh;background:#02040a;opacity:0;display:block"></b>'});
   let cur=0,busy=false,queued=null;
@@ -1873,20 +1970,14 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
   function replay(f){f.querySelectorAll('[data-r],.split').forEach(el=>{el.classList.remove('in');io.observe(el)});f.querySelectorAll('.case-line').forEach(l=>{l.style.transition='none';l.style.strokeDashoffset='320'})}
   const shadeOf=f=>f.querySelector('.shade b');
   const EASE='cubic-bezier(.65,0,.35,1)';
-  function show(n){faces.forEach((f,i)=>{f.hidden=i!==n-1;f.style.transform=''})}
+  function show(){faces.forEach(f=>{f.hidden=false;f.style.transform=''})}
 
-  function arrive(n,scrollTo){
-    cur=n;show(n);chrome(n);replay(faces[n-1]);
-    const f=faces[n-1];f.scrollTop=0;if(scrollTo)jumpInside(f,scrollTo);
-    if(reduce){return}
-    const half=innerWidth/2,far=Math.max(innerWidth,innerHeight)*2.2;
-    document.body.classList.add('turning');busy=true;
-    f.style.transform=`translateZ(${half}px)`;
-    const a=rig.animate([{transform:`translateZ(${-half-far}px) rotateY(-28deg) rotateX(8deg)`,offset:0},{transform:`translateZ(${-half-far*.35}px) rotateY(-6deg) rotateX(2deg)`,offset:.55,easing:EASE},{transform:`translateZ(${-half}px)`,offset:1}],{duration:1900,easing:EASE,fill:'forwards'});
-    shadeOf(f).animate([{opacity:.55},{opacity:0}],{duration:1900,easing:EASE,fill:'forwards'});
-    sfx('arrive');
-    a.onfinish=()=>{rig.style.transform='';a.cancel();f.style.transform='';document.body.classList.remove('turning');busy=false;flashSweep();if(queued){const q=queued;queued=null;go(q)}};
-  }
+  // Recorrido continuo: todas las caras viven en una sola página sobre el tablero.
+  function scrollToFace(n,id,smooth){const f=faces[n-1],el=id&&document.getElementById(id);
+    const tgt=el&&f.contains(el)&&el!==f.querySelector('.sec')?el:f;
+    const top=n===1&&tgt===f?0:tgt.getBoundingClientRect().top+scrollY-(tgt===f?0:70);
+    scrollTo({top:Math.max(0,top),behavior:smooth&&!reduce?'smooth':'auto'})}
+  function arrive(n,scrollTo){show();cur=n;chrome(n);scrollToFace(n,scrollTo,false);sfx('arrive')}
   function flashSweep(){sweep.classList.remove('go');void sweep.offsetWidth;sweep.classList.add('go')}
   /* El dado: un cubo con el logo DA en sus seis caras */
   const LOGO='<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="1.5" y="1.5" width="117" height="117" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="60" y="76" text-anchor="middle" font-family="Sora,Segoe UI,sans-serif" font-weight="700" font-size="46" fill="currentColor" letter-spacing="3">DA</text></svg>';
@@ -1918,7 +2009,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
     {d:'Productividad por trabajador, tiempos y procesos: hacer más con el equipo que ya tienes.',p:'/media/vimar-capacitacion.webp'},
     {d:'Siete calculadoras con las fórmulas oficiales del programa para medir tu empresa hoy.',p:'/media/itm-evento.webp'},
     {d:'Fábricas de Productividad y Sostenibilidad: requisitos, aportes y método de trabajo.',p:'/media/cempi-equipo.webp'},
-    {d:'Agenda una asesoría gratuita: sábados presenciales o videollamada de lunes a viernes de 6 a 8 p. m.',p:'/media/david-escritorio.webp'}];
+    {d:'Agenda una asesoría gratuita: lunes a viernes de 12 m. a 2 p. m. o de 6 a 8 p. m., y sábados de 7 a. m. a 6 p. m.',p:'/media/david-escritorio.webp'}];
   faces.forEach((f,i)=>askDice.insertAdjacentHTML('beforeend',`<div class="df" data-i="${i}">${LOGO}<i>Cara ${i+1}</i><b>${f.dataset.title}</b></div>`));
   faces.forEach((f,i)=>askGrid.insertAdjacentHTML('beforeend',`<button class="ask-chip" data-pick="${i+1}" aria-pressed="false"><i>${i+1}</i><b>${f.dataset.title}</b><small>${ASKD[i]}</small></button>`));
   let askSel=1,askRaf=0,askSpin=true,askAng=0,askAnim=null,askOpen=false;
@@ -1964,61 +2055,24 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
     if(ask.classList.contains('picking')&&/^[1-6]$/.test(e.key)&&!e.target.closest('input,select,textarea')){e.stopImmediatePropagation();askPick(+e.key,true)}},true);
   addEventListener('resize',()=>{if(askOpen)askPlace()});
 
-  async function go(n,scrollTarget){document.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(_){}});
+  function go(n,scrollTarget){
     n=((n-1+6)%6)+1;
     if(!DA.introDone){finishIntro(true,n,scrollTarget);return}
-    if(askOpen||!cur){askOpen?askClose(n):arrive(n,scrollTarget);return}
-    if(n===cur){if(scrollTarget)jumpInside(faces[n-1],scrollTarget);else faces[n-1].scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
-    if(busy){queued=n;return}
-    const from=faces[cur-1],to=faces[n-1];
-    replay(to);to.scrollTop=0;
-    if(reduce){show(n);cur=n;chrome(n);if(scrollTarget)jumpInside(to,scrollTarget);return}
-    busy=true;document.body.classList.add('turning');
-    placeDice();
-    const W=innerWidth,half=W/2,S=diceSize(),P=1300,far=Math.min(P*(W/S-1),6000);
-    // 1. Alejarse: la cara actual se reduce hasta volverse el dado
-    from.style.transform=`translateZ(${half}px)`;
-    dice.style.transform=orient(cur);litStart();
-    const A=rig.animate([{transform:`translateZ(${-half}px)`},{transform:`translateZ(${-half-far}px)`}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
-    from.animate([{opacity:1},{opacity:1,offset:.55},{opacity:0}],{duration:560,fill:'forwards'});
-    diceStage.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:560,fill:'forwards'});
-    sfx('roll',n);
-    if(navigator.vibrate&&matchMedia('(pointer:coarse)').matches){try{navigator.vibrate([8,90,6,70,6,60,14])}catch(e){}}
-    chrome(n);
-    await A.finished;
-    // 2. Lanzar el dado: vueltas aleatorias, nadie sabe en qué cara cae
-    const spinX=sgn()*360*Math.ceil(rnd(1,2.6)),spinY=sgn()*360*Math.ceil(rnd(1,2.6)),spinZ=sgn()*360;
-    const lift=-S*rnd(.45,.7);
-    const frames=[
-      {transform:orient(cur),offset:0},
-      {transform:orient(n,lift,-spinX*.72+rnd(-60,60),-spinY*.7+rnd(-60,60),-spinZ*.6),offset:.28},
-      {transform:orient(n,lift*.25,-spinX*.33+rnd(-50,50),-spinY*.3+rnd(-50,50),-spinZ*.25),offset:.55},
-      {transform:orient(n,0,-spinX*.08+rnd(-25,25),-spinY*.06+rnd(-25,25),-spinZ*.05),offset:.78},
-      {transform:orient(n,-S*.06,rnd(-10,10),rnd(-10,10),0),offset:.88},
-      {transform:orient(n),offset:1}];
-    const B=dice.animate(frames,{duration:1500,easing:'cubic-bezier(.25,.6,.3,1)',fill:'forwards'});
-    dshadow.animate([{transform:'scale(1)',opacity:1},{transform:'scale(.55)',opacity:.4,offset:.28},{transform:'scale(.85)',opacity:.8,offset:.55},{transform:'scale(1)',opacity:1,offset:.78},{transform:'scale(.92)',opacity:.9,offset:.88},{transform:'scale(1)',opacity:1}],{duration:1500,fill:'forwards'});
-    await B.finished;
-    await new Promise(r=>setTimeout(r,140));
-    // 3. Profundidad: entrar en la cara donde cayó el dado
-    from.hidden=true;from.style.transform='';from.getAnimations({subtree:true}).forEach(x=>x.cancel());
-    to.hidden=false;to.style.transform=`translateZ(${half}px)`;
-    const C=rig.animate([{transform:`translateZ(${-half-far}px)`},{transform:`translateZ(${-half}px)`}],{duration:760,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
-    to.animate([{opacity:0},{opacity:1,offset:.3},{opacity:1}],{duration:760});
-    diceStage.getAnimations().forEach(x=>x.cancel());
-    diceStage.animate([{opacity:1},{opacity:0,offset:.3},{opacity:0}],{duration:760});
-    await C.finished;
-    rig.style.transform='';rig.getAnimations().forEach(x=>x.cancel());to.style.transform='';
-    dice.getAnimations().forEach(x=>x.cancel());dshadow.getAnimations().forEach(x=>x.cancel());litStop();
-    cur=n;document.body.classList.remove('turning');busy=false;flashSweep();
-    if(scrollTarget)jumpInside(to,scrollTarget);
-    to.focus({preventScroll:true});
-    if(queued){const q=queued;queued=null;go(q)}
+    if(askOpen){askClose(n);return}
+    if(!cur){arrive(n,scrollTarget);return}
+    if(n!==cur){sfx('roll',n);flashSweep()}
+    scrollToFace(n,scrollTarget,true);
   }
   faces.forEach(f=>f.tabIndex=-1);
+  const fio=new IntersectionObserver(es=>{if(!DA.introDone||askOpen)return;
+    let best=null;faces.forEach(f=>{const r=f.getBoundingClientRect();const vis=Math.min(innerHeight,r.bottom)-Math.max(0,r.top);if(vis>0&&(!best||vis>best[1]))best=[f,vis]});
+    if(best){const n=+best[0].dataset.face;if(n!==cur){cur=n;chrome(n)}}},{threshold:[0,.25,.5,.75,1]});
+  faces.forEach(f=>fio.observe(f));
+  addEventListener('scroll',()=>{if(!DA.introDone||askOpen)return;fio.takeRecords();
+    let best=null;faces.forEach(f=>{const r=f.getBoundingClientRect();const vis=Math.min(innerHeight,r.bottom)-Math.max(0,r.top);if(vis>0&&(!best||vis>best[1]))best=[f,vis]});
+    if(best){const n=+best[0].dataset.face;if(n!==cur){cur=n;chrome(n)}}},{passive:true});
   function jumpInside(face,id){const el=document.getElementById(id);if(!el||!face.contains(el))return;
-    const firstSec=face.querySelector('.sec');if(el===firstSec||el===face)return;
-    setTimeout(()=>face.scrollTo({top:el.getBoundingClientRect().top-face.getBoundingClientRect().top+face.scrollTop-70,behavior:reduce?'auto':'smooth'}),60)}
+    setTimeout(()=>scrollTo({top:el.getBoundingClientRect().top+scrollY-70,behavior:reduce?'auto':'smooth'}),60)}
 
   function finishIntro(instant,n,scrollTarget){
     if(DA.introDone)return;DA.introDone=true;cancelAuto();stopAmbient();
@@ -2050,7 +2104,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
   let sx=null,sy=null,st=0;
   $('#world').addEventListener('touchstart',e=>{if(e.target.closest('input,select,textarea,.table-wrap,.tabs,.funnel')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now()},{passive:true});
   $('#world').addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-    if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-st<700)go(cur+(dx<0?1:-1));sx=null},{passive:true});
+    sx=null},{passive:true});
   addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ALIAS[h]&&ALIAS[h]!==cur)go(ALIAS[h],h)});
 
   /* ================= Mapa del cubo ================= */
@@ -2088,7 +2142,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
   function timeline(){const r=tlEl.getBoundingClientRect(),vert=innerWidth<=900;
     const p=clamp((innerHeight*.8-r.top)/(r.height+innerHeight*.1));tlEl.style.setProperty('--p',(p*100)+'%');
     tls.forEach((t,i)=>t.classList.toggle('on',p>=(vert?(i/tls.length):(i/(tls.length-1))*.92)+.02))}
-  $('#f5').addEventListener('scroll',timeline,{passive:true});
+  addEventListener('scroll',timeline,{passive:true});
 
   const fine=matchMedia('(pointer:fine)').matches;
   const hero=$('#f1 .sec');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),s=hero.querySelector('.spot');s.style.setProperty('--mx',(e.clientX-r.left+160)+'px');s.style.setProperty('--my',(e.clientY-r.top+160)+'px')});
@@ -2110,7 +2164,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
     ['TikTok','https://www.tiktok.com/@davidarteaga.c0','<svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#000"/><g transform="translate(1.2 .8)"><path d="M24 10v15.5a4.6 4.6 0 1 1-4.6-4.6" fill="none" stroke="#25F4EE" stroke-width="3.2" stroke-linecap="round"/><path d="M24 10c.5 3.4 2.8 5.6 6.2 5.9" fill="none" stroke="#25F4EE" stroke-width="3.2" stroke-linecap="round"/></g><g transform="translate(-1 -.6)"><path d="M24 10v15.5a4.6 4.6 0 1 1-4.6-4.6" fill="none" stroke="#FE2C55" stroke-width="3.2" stroke-linecap="round"/><path d="M24 10c.5 3.4 2.8 5.6 6.2 5.9" fill="none" stroke="#FE2C55" stroke-width="3.2" stroke-linecap="round"/></g><path d="M23.4 10v15.5a4.6 4.6 0 1 1-4.6-4.6M23.4 10c.5 3.4 2.8 5.6 6.2 5.9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>'],
     ['WhatsApp','https://wa.me/573225347242','<svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#25D366"/><path d="M22 10.5a11.4 11.4 0 0 0-9.8 17.3L10.6 33.5l5.9-1.5A11.4 11.4 0 1 0 22 10.5z" fill="#fff"/><path d="M17.6 16.6c-.3-.6-.5-.6-.8-.6h-.7c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.3 3.7 5.7 5c2.8 1.1 3.4.9 4 .8.6-.1 2-.8 2.2-1.6.3-.8.3-1.5.2-1.6l-.6-.4-2.3-1.1c-.3-.1-.5-.2-.8.2l-1 1.3c-.2.2-.4.2-.7.1a9.3 9.3 0 0 1-4.6-4c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.5z" fill="#25D366"/></svg>']];
   const socialHTML='<div class="social" aria-label="Redes sociales">'+SOC.map(([n,u,svg])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${svg}</a>`).join('')+'</div>';
-  faces.forEach(f=>f.querySelector('.face-pad').insertAdjacentHTML('beforeend',`<footer class="face-foot"><div class="wrap">${socialHTML}<p><a href="/fabricas-de-productividad/">Extensionista de Fábricas de Productividad en Antioquia</a> · <a href="/finanzas/">Herramientas</a> · <a href="/catalogo/">Portafolio</a> · <a href="/whatsapp">Asistente de WhatsApp</a> · <a href="/enlaces/">Todos los enlaces</a></p><p>© 2026 David Arteaga® · Vender más y producir mejor. Método, estrategia y ejecución.</p></div></footer>`));
+  faces.slice(-1).forEach(f=>f.querySelector('.face-pad').insertAdjacentHTML('beforeend',`<footer class="face-foot"><div class="wrap">${socialHTML}<p class="foot-links"><a href="/fabricas-de-productividad/">Extensionista de Fábricas de Productividad en Colombia</a><a href="/finanzas/">Herramientas</a><a href="/catalogo/">Portafolio</a><a href="/whatsapp">Asistente de WhatsApp</a><a href="/enlaces/">Todos los enlaces</a></p><p class="legend">Fábricas de Productividad es un programa del Gobierno nacional, liderado por el Ministerio de Comercio, Industria y Turismo y ejecutado por iNNpulsa Colombia en convenio con las cámaras de comercio y Confecámaras, con cobertura en los 32 departamentos del país. David Arteaga hace parte de la Base Nacional de Extensionistas del programa. Este sitio es personal y no representa a dichas entidades.</p><p>© 2026 David Arteaga® · Vender más y producir mejor. Método, estrategia y ejecución.</p></div></footer>`));
   // ids únicos para el degradado de Instagram en cada copia
   $$('.social').forEach((el,k)=>{const g=el.querySelector('radialGradient');if(g){g.id='ig'+k;el.querySelector('rect[fill="url(#ig)"]').setAttribute('fill',`url(#ig${k})`)}});
 
@@ -2133,7 +2187,9 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
   const tabs=$('#tool-tabs');
   TOOLS.forEach(([id,l],i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.textContent=l;b.dataset.tool=id;b.setAttribute('aria-selected',String(i===0));
     b.onclick=()=>{tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));$$('.tool').forEach(t=>t.hidden=t.dataset.tool!==id);sfx('tick')};tabs.appendChild(b)});
-  const num=id=>+(document.getElementById(id).value||'').replace(/[^\d]/g,'')||0;
+  // Acepta miles con punto y decimales con coma: «1.500.000» y «2,5».
+  const leer=v=>{v=String(v||'').trim().replace(/\s|\$/g,'');if(!v)return 0;v=v.replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.').replace(/[^\d.]/g,'');const n=parseFloat(v);return isFinite(n)?n:0};
+  const num=id=>leer(document.getElementById(id).value);
   const pct=n=>n.toFixed(1).replace('.',',')+'%';
   const fmt=n=>'$'+Math.round(n).toLocaleString('es-CO');
   const yn=(host,list,onPick)=>list.forEach((q,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${q}</p><div class="yn"><button type="button" aria-pressed="false" data-a="1">Sí</button><button type="button" aria-pressed="false" data-a="0">No</button></div>`;
@@ -2202,7 +2258,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
   CROWS.forEach(addRow);
   $('#canac-add').onclick=()=>{addRow();canac();sfx('tick')};
   rowsEl.addEventListener('input',canac);
-  function canac(){const nv=v=>+(v||'').replace(/[^\d]/g,'')||0;let bi=0,bf=0;const det=[];
+  function canac(){const nv=leer;let bi=0,bf=0;const det=[];
     [...rowsEl.children].forEach(fs=>{const [sal,ht,hb,hs]=[...fs.querySelectorAll('.cn')].map(x=>nv(x.value));if(!ht)return;
       const ti=hb/ht,tf=hs/ht;bi+=sal*ti;bf+=sal*tf;det.push(`${fs.querySelector('.cname').value}: tasa ANAC ${pct(ti*100)} → ${pct(tf*100)}`)});
     const r=compare('canac',bi,bf,fmt,-1,'CANAC'),rd=$('#canac-read');
@@ -2249,7 +2305,7 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
     function show(i){panel.hidden=false;panel.querySelectorAll('.cred').forEach(c=>c.hidden=c.dataset.cred!=i);
       const c=panel.querySelector(`[data-cred="${i}"]`);c.animate([{opacity:0,transform:'translateY(40px) scale(.96)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)'});
       orbs.hidden=true;c.querySelector('.btn').focus({preventScroll:true});
-      const f=panel.closest('.face');if(f){f.scrollLeft=0;f.scrollTo({top:f.scrollTop+panel.getBoundingClientRect().top-140,behavior:rm?'auto':'smooth'})}}
+      scrollTo({top:scrollY+panel.getBoundingClientRect().top-140,behavior:rm?'auto':'smooth'})}
     orbs.addEventListener('click',e=>{const btn=e.target.closest('.orb-btn');if(!btn||orbs.classList.contains('busy'))return;
       const i=btn.dataset.orb,orb=btn.querySelector('.orb'),tex=orb.querySelector('.tex');
       if(rm){show(i);return}
@@ -2282,20 +2338,20 @@ body.asking .bar,body.asking .dock{opacity:0;pointer-events:none}
     const PX=[['.portrait.has-photo img',60],['.ph-card img',46],['.case-kpi',-24],['.kpis .card',-14],['.program-card',-18]];
     PX.forEach(([sel,k])=>document.querySelectorAll(sel).forEach(el=>{el.dataset.px=k;if(el.tagName==='IMG')el.classList.add('px-img');else el.classList.add('px-box')}));
     const facesAll=[...document.querySelectorAll('.face')];let ticking=false;
-    function frame(){ticking=false;const f=facesAll.find(x=>!x.hidden);if(!f)return;
-      const max=f.scrollHeight-f.clientHeight;fill.style.transform=`scaleX(${max>0?f.scrollTop/max:0})`;
+    function frame(){ticking=false;const f=document.getElementById('world');
+      const max=document.documentElement.scrollHeight-innerHeight;fill.style.transform=`scaleX(${max>0?scrollY/max:0})`;
       if(reduce)return;const vh=innerHeight;
       f.querySelectorAll('[data-px]').forEach(el=>{const host=el.classList.contains('px-img')?el.closest('picture,figure,.portrait')||el:el;const r=host.getBoundingClientRect();
         if(r.bottom<-200||r.top>vh+200)return;const p=((r.top+r.height/2)-vh/2)/vh;el.style.setProperty('--py',(p*-+el.dataset.px).toFixed(1)+'px')})}
     const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
-    facesAll.forEach(f=>f.addEventListener('scroll',req,{passive:true}));addEventListener('resize',req);
+    addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
     new MutationObserver(req).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});req();
     // videos: se reproducen en silencio cuando están a la vista
     if(!reduce&&'IntersectionObserver' in window){
       const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
         if(e.isIntersecting&&e.intersectionRatio>.5){if(v.dataset.user)return;v.muted=true;v.loop=true;v.preload='auto';v.play().catch(()=>{})}
         else if(!v.paused)v.pause()}),{threshold:[0,.5,1]});
-      document.querySelectorAll('.ph-vid video,.cred-vid video').forEach(v=>{v.addEventListener('volumechange',()=>{if(!v.muted)v.dataset.user=1});vio.observe(v)});
+      document.querySelectorAll('.ph-vid video,.cred-vid video,video[data-auto]').forEach(v=>{v.addEventListener('volumechange',()=>{if(!v.muted)v.dataset.user=1});vio.observe(v)});
     }
   })();
 })();
@@ -2538,12 +2594,14 @@ function start(){
 }
 </script>
 <script src="/movimiento.js" defer></script>
+<script type="module" src="/ajedrez/tablero.js"></script>
+<script type="module" src="/ajedrez/credenciales.js"></script>
 <!-- Botón flotante del asistente de WhatsApp -->
 <style>
 .bot-fab{position:fixed;z-index:55;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:10px;
-  padding:10px 16px 10px 10px;border-radius:999px;background:var(--blue,#1D4ED8);color:#fff;text-decoration:none;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;
-  box-shadow:0 14px 34px -12px rgba(29,78,216,.75);transition:transform .25s,box-shadow .25s,opacity .4s}
-.bot-fab:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(29,78,216,.9)}
+  padding:10px 16px 10px 10px;border-radius:999px;background:#25D366;color:#fff;text-decoration:none;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-shadow:0 14px 34px -12px rgba(37,211,102,.6);transition:transform .25s,box-shadow .25s,opacity .4s}
+.bot-fab:hover{transform:translateY(-2px);background:#1ebe5b;box-shadow:0 18px 40px -12px rgba(37,211,102,.8)}
 .bot-fab:focus-visible{outline:3px solid #93B4FF;outline-offset:3px}
 .bot-fab .ico{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
 .bot-fab .ico svg{width:20px;height:20px}
@@ -2552,8 +2610,8 @@ body.in-intro .bot-fab{opacity:0;pointer-events:none}
 @media print{.bot-fab{display:none}}
 </style>
 <a class="bot-fab" href="/whatsapp" target="_blank" rel="noopener" aria-label="Abrir el asistente de WhatsApp de David Arteaga">
-  <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#1D4ED8" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.2.1-.2 0-.3 0-.4l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.4-.6 1.6-1.1s.2-1 .1-1.1l-.3-.2z"/></svg></span>
-  <span class="txt">Asistente virtual</span>
+  <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.2.1-.2 0-.3 0-.4l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.4-.6 1.6-1.1s.2-1 .1-1.1l-.3-.2z"/></svg></span>
+  <span class="txt">Escríbeme por WhatsApp</span>
 </a>
 </body>
 </html>
