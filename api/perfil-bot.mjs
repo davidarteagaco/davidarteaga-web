@@ -18,7 +18,7 @@ export const PERFIL = {
     "Correo del banco: David.arteaga@bancoagrario.gov.co",
   ].join("\n"),
   email: "contacto@davidarteaga.co",
-  websites: ["https://www.davidarteaga.co/", "https://www.davidarteaga.co/enlaces/"],
+  websites: ["https://www.davidarteaga.co/", "https://www.instagram.com/davidarteaga.co/"],
   vertical: "PROF_SERVICES",
 };
 
