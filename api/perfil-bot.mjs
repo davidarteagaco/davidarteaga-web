@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 const GRAPH = "https://graph.facebook.com/v23.0";
 const APP_ID = "1067865012928530";
 const CLAVE_SHA256 = "7ac34580794cca65a0ad78407d0ffce6ab86b0d137cc71999208f8dba1faa3a0";
+const NOMBRE = "David Arteaga Gerente Comercial";
 const FOTO = "https://www.davidarteaga.co/media/whatsapp/perfil-bot-304.jpg";
 
 export const PERFIL = {
@@ -49,6 +50,16 @@ async function manejar(request) {
   const auth = { Authorization: `Bearer ${token}` };
   const campos = "about,description,email,websites,vertical,profile_picture_url";
   try {
+    const accion = new URL(request.url).searchParams.get("accion");
+    if (accion === "nombre") {
+      // Solicitud de cambio de nombre visible: Meta la revisa antes de aplicarla.
+      let envio = null;
+      if (request.method === "POST") {
+        envio = await graph(`${phone}?new_display_name=${encodeURIComponent(NOMBRE)}`, { method: "POST", headers: auth }).catch((e) => ({ error: String(e.message || e) }));
+      }
+      const estado = await graph(`${phone}?fields=verified_name,name_status,new_name_status,new_display_name,display_phone_number`, { headers: auth });
+      return json({ ok: !envio?.error, envio, estado });
+    }
     if (request.method === "POST") {
       const profile_picture_handle = await subirFoto(token);
       await graph(`${phone}/whatsapp_business_profile`, {
