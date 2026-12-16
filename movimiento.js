@@ -34,8 +34,8 @@
   if (calm) return; // sin reproducción automática: el usuario usa los controles
   const vio = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target;
-    if (e.intersectionRatio >= 0.5) { v.preload = "auto"; v.play().catch(() => {}); }
+    if (e.intersectionRatio >= 0.35) { v.preload = "auto"; v.play().catch(() => {}); }
     else v.pause();
-  }), { threshold: [0, 0.5] });
+  }), { threshold: [0, 0.35] });
   vids.forEach((v) => vio.observe(v));
 })();
