@@ -47,10 +47,10 @@ h2{font:500 11.5px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase
 .social svg{width:16px;height:16px;fill:currentColor;color:var(--blue2)}
 .hours{margin:30px 0 0;padding:16px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:13.5px;line-height:1.6}
 .hours b{color:var(--ink);font-weight:500}
-.vids{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+.vids{display:grid;grid-template-columns:minmax(0,300px);justify-content:center;gap:36px;margin:0}
 .vids figure{margin:0}
-.vids video{width:100%;aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line);background:#05080f;display:block}
-.vids figcaption{color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:6px;text-align:center}
+.vids video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#05080f;display:block}
+.vids figcaption{color:var(--muted);font-size:13.5px;line-height:1.4;margin-top:10px;text-align:center}
 footer{margin-top:26px;color:var(--muted);font:400 11.5px/1.6 var(--f-mono);text-align:center}
 footer p{margin:0 0 10px}
 footer a{color:var(--blue2)}
@@ -95,8 +95,8 @@ footer a{color:var(--blue2)}
 
 <h2>En 20 segundos</h2>
 <div class="vids">
- <figure><video data-auto muted loop src="/media/videos/credito-banco-agrario.mp4" poster="/media/videos/credito-banco-agrario.jpg" controls playsinline preload="none" width="1080" height="1920"></video><figcaption>Créditos Banco Agrario</figcaption></figure>
- <figure><video data-auto muted loop src="/media/videos/asesoria-fabricas.mp4" poster="/media/videos/asesoria-fabricas.jpg" controls playsinline preload="none" width="1080" height="1920"></video><figcaption>Asesoría y Fábricas</figcaption></figure>
+ <figure><video data-auto muted autoplay loop src="/media/videos/credito-banco-agrario.mp4" poster="/media/videos/credito-banco-agrario.jpg" controls playsinline preload="none" width="1080" height="1920"></video><figcaption>Créditos Banco Agrario</figcaption></figure>
+ <figure><video data-auto muted autoplay loop src="/media/videos/asesoria-fabricas.mp4" poster="/media/videos/asesoria-fabricas.jpg" controls playsinline preload="none" width="1080" height="1920"></video><figcaption>Asesoría y Fábricas</figcaption></figure>
 </div>
 <h2>Contenido</h2>
 <ul class="social">
