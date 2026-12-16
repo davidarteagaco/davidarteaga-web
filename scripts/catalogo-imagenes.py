@@ -36,6 +36,16 @@ def fondo():
             if (x//72+y//72) % 2 == 0: d.rectangle((x, y, x+71, y+71), fill=(255, 255, 255, 3))
     return im
 
+LOGO = Image.open('media/marca/logo-da-nombre-blanco.png').convert('RGBA')
+def logo(im, h=96, top=34):
+    l = LOGO.resize((int(LOGO.width*h/LOGO.height), h), Image.LANCZOS)
+    im.paste(l, (C-l.width//2, top), l)
+
+def pieza_en(im, p, ph=500, top=135):
+    pw = int(p.width*ph/p.height); p = p.resize((pw, ph), Image.LANCZOS)
+    m = Image.new('L', (pw, ph), 0); ImageDraw.Draw(m).ellipse((pw*0.22, ph*0.14, pw*0.78, ph*0.86), fill=235)
+    im.paste(p, (C-pw//2, top), m.filter(ImageFilter.GaussianBlur(65)))
+
 cont = {}
 for it in json.load(open('media/catalogo/wa/items.json')):
     linea = it['linea']; kick, lema, orden = LINEAS[linea]
@@ -48,11 +58,7 @@ for it in json.load(open('media/catalogo/wa/items.json')):
     m = Image.new('L', (pw, ph), 0); ImageDraw.Draw(m).ellipse((pw*0.22, ph*0.14, pw*0.78, ph*0.86), fill=235)
     im.paste(p, (C-pw//2, 135), m.filter(ImageFilter.GaussianBlur(65)))
     d = ImageDraw.Draw(im, 'RGBA')
-    fn = ImageFont.truetype(PF, 30); marca = 'David Arteaga®'; tw = d.textlength(marca, font=fn)
-    x0 = C-(60+16+tw)/2
-    d.rounded_rectangle((x0, 56, x0+60, 116), radius=14, outline=(127, 166, 255, 170), width=2)
-    d.text((x0+30, 86), 'DA', font=fn, fill='#eef3ff', anchor='mm')
-    d.text((x0+76, 86), marca, font=fn, fill='#eef3ff', anchor='lm')
+    logo(im)
     nombre = FPS.get(it['id'], it['nombre'])
     d.text((C, 668), kick, font=ImageFont.truetype(INM, 24), fill='#7fa6ff', anchor='mm')
     size = 70
@@ -68,3 +74,18 @@ for it in json.load(open('media/catalogo/wa/items.json')):
     d.text((C, 1032), 'davidarteaga.co', font=ImageFont.truetype(INM, 20), fill='#97a4c0', anchor='mm')
     im.save(f"media/catalogo/wa/{it['id']}.jpg", quality=86, optimize=True)
 print(sum(cont.values()), 'imágenes')
+
+# Portadas de las tres colecciones del catálogo del 322
+COL = [('1-consultoria-empresarial', 'king', 'PAQUETE 1 · EXTENSIONISMO Y ASESORÍA', 'Consultoría empresarial', 'Vender más y producir mejor'),
+       ('2-gerencia-bancaria', 'bishop', 'PAQUETE 2 · BANCO AGRARIO', 'Gerencia bancaria', 'Aplican términos y condiciones'),
+       ('3-docencia', 'knight', 'PAQUETE 3 · CIENCIAS ECONÓMICAS Y ADMINISTRATIVAS', 'Docencia', 'Conferencias y talleres')]
+for slug, pz, kick, titulo, lema in COL:
+    im = fondo(); pieza_en(im, piezas[pz]); logo(im)
+    d = ImageDraw.Draw(im, 'RGBA')
+    d.text((C, 668), kick, font=ImageFont.truetype(INM, 24), fill='#7fa6ff', anchor='mm')
+    d.text((C, 745), titulo, font=ImageFont.truetype(PF, 76), fill='#eef3ff', anchor='mm')
+    d.line((C-50, 815, C+50, 815), fill='#2f7bff', width=3)
+    d.text((C, 861), lema, font=ImageFont.truetype(PFI, 34), fill='#cfe0ff', anchor='mm')
+    d.text((C, 1032), 'davidarteaga.co', font=ImageFont.truetype(INM, 20), fill='#97a4c0', anchor='mm')
+    im.save(f'media/catalogo/wa/coleccion-{slug}.jpg', quality=86, optimize=True)
+print(len(COL), 'portadas de colección')
