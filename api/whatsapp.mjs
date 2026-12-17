@@ -459,7 +459,6 @@ const RESPUESTAS = {
     text:
       "*Contenido de David Arteaga®*\n\n" +
       "• Instagram: https://www.instagram.com/davidarteaga.co\n" +
-      "• Instagram personal: https://www.instagram.com/david.arteagaoficial\n" +
       "• LinkedIn: https://www.linkedin.com/in/david-alejandro-arteaga-taborda-59115a249/\n" +
       "• YouTube: https://www.youtube.com/@davidarteaga.c0\n" +
       "• TikTok: https://www.tiktok.com/@davidarteaga.c0\n" +
