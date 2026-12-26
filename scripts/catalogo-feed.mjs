@@ -1,10 +1,9 @@
 // Genera catalogo/feed.csv (fuente de datos del catálogo de Meta para el bot del 304)
 // a partir de los mismos datos del bot. Uso: node scripts/catalogo-feed.mjs
 import { writeFileSync } from "node:fs";
-import { SERVICIOS_COMERCIAL, SERVICIOS_PRODUCTIVIDAD, BANCA, DOCENCIA, PAQUETES, seccionesPaquete } from "../api/whatsapp.mjs";
+import { SERVICIOS_COMERCIAL, SERVICIOS_PRODUCTIVIDAD, DOCENCIA, PAQUETES, seccionesPaquete } from "../api/whatsapp.mjs";
 
 const SITE = "https://www.davidarteaga.co";
-const NOTA_BANCO = "Aplican términos y condiciones del Banco Agrario de Colombia. Sujeto a estudio y aprobación del banco.";
 const NOTA_FPS = "Programa del MinCIT e iNNpulsa Colombia, operado en Antioquia por la Cámara de Comercio de Medellín para Antioquia.";
 const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const cap = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
@@ -29,12 +28,6 @@ SERVICIOS_COMERCIAL.forEach(([nombre, , necesidad, que, queda], i) =>
 SERVICIOS_PRODUCTIVIDAD.forEach(([nombre, , necesidad, que, queda], i) =>
   add(`p0${i + 1}`, `${nombre} | Productividad Laboral`, `${necesidad} ${que} Te queda: ${queda}. Puede hacer parte de Fábricas de Productividad o de una asesoría particular.`,
     "0 COP", `${SITE}/catalogo/#productividad`, "productividad"));
-BANCA.forEach(([grupo, nombre, necesidad, c]) => {
-  const cond = [c.que, c.monto && `Monto: ${c.monto}.`, c.plazo && `Plazo: ${c.plazo}.`, c.tasa && `Tasa: ${c.tasa}.`, c.garantia && `Garantía: ${c.garantia}.`]
-    .filter(Boolean).join(" ");
-  add(`b-${slug(nombre)}`, `${nombre} · Banco Agrario`, `${necesidad} ${cond} Escríbeme y te digo qué documentos enviar. ${NOTA_BANCO}`.replace(/\s+/g, " "),
-    "0 COP", `${SITE}/catalogo/#banca`, "banca");
-});
 
 
 DOCENCIA.forEach(([nombre, enfoque, desc], i) =>
@@ -61,7 +54,7 @@ console.log(`${rows.length} productos en catalogo/feed.csv`);
 // Catálogo del 322 (app WhatsApp Business): la app no muestra productos en $0,
 // así que los servicios sin tarifa publicada llevan un valor simbólico de $7.
 const rows322 = rows.map((r) => (r.price === "0 COP"
-  ? { ...r, price: "7 COP", description: `${r.description} El valor de $7 es solo una referencia del catálogo, no un cobro${r.id.startsWith("b-") ? "; el monto del crédito depende del estudio de crédito" : "; la tarifa se define en el diagnóstico"}.` }
+  ? { ...r, price: "7 COP", description: `${r.description} El valor de $7 es solo una referencia del catálogo, no un cobro; la tarifa se define en el diagnóstico.` }
   : r));
 writeFileSync(new URL("../catalogo/feed-322.csv", import.meta.url), [cols.join(","), ...rows322.map((r) => cols.map((k) => esc(r[k])).join(","))].join("\n") + "\n");
 console.log(`${rows322.length} productos en catalogo/feed-322.csv`);

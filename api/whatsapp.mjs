@@ -22,7 +22,6 @@ const SITE = "https://www.davidarteaga.co";
 // Video corto de marca al entrar a cada bloque (cabecera de video de WhatsApp: MP4 H.264 + AAC, menos de 16 MB).
 // Para cambiar un video, reemplaza el archivo en media/ o apunta aquí a otro MP4.
 const VIDEOS = {
-  banca: "media/videos/credito-banco-agrario.mp4",
   fabricas: "media/videos/asesoria-fabricas.mp4",
   comercial: "media/bot/comercial.mp4",
   productividad: "media/bot/productividad.mp4",
@@ -38,7 +37,7 @@ const POLITICA = "_Tus datos se usan solo para responderte: davidarteaga.co/poli
 
 export const saludo = (nombre = "") =>
   `Hola${nombre ? ", " + nombre : ""} 👋 Soy el asistente de *David Arteaga®*.\n\n` +
-  "Te ayudo con créditos del Banco Agrario, con Fábricas de Productividad y con asesoría para que tu empresa venda más y produzca mejor.\n\n" +
+  "Te ayudo con Fábricas de Productividad y con asesoría para que tu empresa venda más y produzca mejor.\n\n" +
   "Te doy la información completa y, si te queda una duda, te paso con David.\n\n" + POLITICA;
 
 
@@ -116,40 +115,11 @@ function servicioDetalle(tipo, i) {
   );
 }
 
-// Banca: [grupo, nombre (≤24), necesidad (≤72), detalle].
-// Información comercial general autorizada por David (hoja técnica Pyme del Banco Agrario, vigente desde 04/08/2025);
-// sin códigos internos ni perfiles de riesgo. Todo sujeto a estudio y aprobación del banco.
-export const TASA_PYME = "Tasa según el perfil del cliente, desde IBR + 4,9 % E.A.";
-export const HORARIO_BANCO = "Atención en el banco: lunes a viernes, de 7:00 a. m. a 12:00 m. y de 2:00 p. m. a 5:00 p. m.";
-export const NOTA_BANCO = "_Aplican términos y condiciones del Banco Agrario de Colombia. Todo crédito está sujeto a estudio y aprobación del banco; tasas, montos y plazos se confirman según el perfil del cliente._";
+// Aviso para quien pregunta por créditos: David ya no gestiona productos bancarios.
+export const SIN_BANCA = "Ya no gestiono créditos ni productos bancarios. Para un crédito, consulta directamente con la entidad financiera de tu preferencia.\n\n" +
+  "Lo que sí hago es ayudar a tu empresa a vender más y producir mejor, con indicadores y acompañamiento, también dentro del programa Fábricas de Productividad. ¿Te cuento cómo?";
 // Nota exigida por el manual de imagen de iNNpulsa (programa propio, aliado «operado por»).
 export const NOTA_FPS = "_Fábricas de Productividad y Sostenibilidad es un programa del Ministerio de Comercio, Industria y Turismo e iNNpulsa Colombia, operado en Antioquia por la Cámara de Comercio de Medellín para Antioquia._";
-// [grupo, nombre (≤24), necesidad (≤72), condiciones]. Condiciones vacías: David las confirma según el perfil.
-export const BANCA = [
-  ["Empresas", "Cupo de tesorería", "¿Necesitas liquidez rápida para la operación? Hasta 12 meses.", { que: "Cupo para capital de trabajo de corto plazo.", para: "personas naturales y empresas de todos los sectores", monto: "según tu capacidad de endeudamiento", plazo: "hasta 12 meses", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "hasta semestrales", nota: "La renovación se pide antes del vencimiento." }],
-  ["Empresas", "Crédito para vehículos", "¿Quieres carro o moto? Nuevo o usado de hasta 5 años.", { que: "Financia carros nuevos (gasolina, híbridos o eléctricos), carros usados de hasta 5 años y motos nuevas, de uso particular. No aplica para servicio público ni comercial.", para: "personas naturales de 22 a 70 años; independientes con 24 meses o más en su actividad. Ingreso mínimo: 1 SMMLV para moto y 2 SMMLV para carro", monto: "desde 2 SMMLV; automóvil hasta 250 SMMLV, camioneta o campero hasta 400 SMMLV y moto hasta 80 SMMLV; hasta el 100 % del vehículo según tu perfil", plazo: "carro nuevo de 12 a 84 meses, carro usado de 12 a 60 meses y moto de 12 a 72 meses", tasa: "según el perfil del cliente", garantia: "prenda sobre el vehículo", pagos: "mensuales", nota: "" }],
-  ["Empresas", "Compra de cartera", "¿Pagas varias deudas en otros bancos? Únelas en una sola.", { que: "Compra las deudas que tengas con bancos vigilados por la Superintendencia Financiera o cooperativas vigiladas por la Supersolidaria.", para: "personas naturales y empresas de todos los sectores", monto: "hasta el 100 % de los saldos, según tu capacidad de endeudamiento", plazo: "según tu flujo de caja, con posible periodo de gracia", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "según tu flujo de caja", nota: "Las deudas deben estar al día y con buen comportamiento de pago." }],
-  ["Vivienda", "Vivienda VIS", "¿Vas a comprar vivienda de interés social?", { que: "", para: "", monto: "", plazo: "", tasa: "", garantia: "", pagos: "", nota: "" }],
-  ["Vivienda", "Vivienda No VIS", "¿Vas a comprar vivienda que no es de interés social?", { que: "", para: "", monto: "", plazo: "", tasa: "", garantia: "", pagos: "", nota: "" }],
-  ["Vivienda", "Remodelación", "¿Quieres mejorar o ampliar tu casa?", { que: "", para: "", monto: "", plazo: "", tasa: "", garantia: "", pagos: "", nota: "" }],
-  ["Personas", "Tarjetas de crédito", "Para tus compras y gastos personales.", { que: "", para: "", monto: "", plazo: "", tasa: "", garantia: "", pagos: "", nota: "" }],
-  ["Personas", "Libre destinación", "Un crédito personal para lo que decidas.", { que: "", para: "", monto: "", plazo: "", tasa: "", garantia: "", pagos: "", nota: "" }],
-  ["Personas", "Libranza compra deudas", "Une tus deudas con descuento por nómina.", { que: "", para: "", monto: "", plazo: "", tasa: "", garantia: "", pagos: "", nota: "" }],
-  ["Personas", "Libranza libre inversión", "Crédito con descuento por nómina para tu proyecto.", { que: "", para: "", monto: "", plazo: "", tasa: "", garantia: "", pagos: "", nota: "" }],
-  ["Empresas", "Capital de trabajo", "¿Necesitas comprar inventario, insumos o materia prima?", { que: "Financia materia prima, insumos, inventarios y demás gastos de operación.", para: "personas naturales y empresas de todos los sectores", monto: "hasta el 100 % de la necesidad, según tu capacidad de endeudamiento", plazo: "hasta 36 meses", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "mensuales, trimestrales o semestrales", nota: "" }],
-  ["Empresas", "Inversión", "¿Vas a comprar maquinaria, un local o adecuar tu negocio?", { que: "Financia maquinaria y vehículos nuevos o usados, bodegas, locales, adecuaciones y otras inversiones para producir, vender o crecer.", para: "personas naturales y empresas de todos los sectores", monto: "según el estudio de crédito y tu capacidad de endeudamiento", plazo: "según tu flujo de caja, con posible periodo de gracia", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "mensuales, trimestrales o semestrales", nota: "" }],
-  ["Empresas", "Crédito verde", "¿Tu proyecto cuida el medio ambiente? Tiene línea propia.", { que: "Financia proyectos que cuidan el medio ambiente o ayudan a adaptarse al cambio climático (por ejemplo, reconversión o proyectos con certificación ambiental), según los criterios de crédito verde del banco.", para: "personas naturales y empresas de todos los sectores", monto: "según el estudio de crédito", plazo: "según tu flujo de caja, con posible periodo de gracia", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "según tu flujo de caja", nota: "" }],
-  ["Empresas", "Compra cartera agro", "¿Tienes deudas del campo en otras entidades? Hasta 144 meses.", { que: "Compra deudas que financiaron actividades agropecuarias en otros bancos o cooperativas.", para: "personas naturales y empresas", monto: "hasta el 100 % de los saldos, según tu capacidad de endeudamiento", plazo: "hasta 144 meses, ajustado a los ciclos de tu actividad", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "hasta semestrales, según tus cosechas o flujo de caja", nota: "" }],
-  ["Empresas", "Cupo virtual", "Un cupo rotativo para el día a día del negocio, hasta 24 meses.", { que: "Cupo de crédito para capital de trabajo.", para: "personas naturales con establecimiento de comercio y empresas", monto: "según tu capacidad de endeudamiento", plazo: "hasta 24 meses", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "mensuales o trimestrales", nota: "" }],
-  ["Empresas", "Cupo de cesantías", "¿Se acerca el pago de cesantías de tus empleados?", { que: "Cupo solo para pagar las cesantías de tus empleados en cualquier fondo de Colombia. Los desembolsos son en enero y febrero.", para: "empresas con más de 2 años e ingresos superiores a $5.000 millones en el último balance", monto: "según el estudio de crédito", plazo: "hasta 12 meses", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "mensuales", nota: "" }],
-  ["Empresas", "Sobregiro", "Respaldo para pagar cheques por encima del saldo en la cuenta.", { que: "Cupo para pagar cheques por un valor mayor al saldo de tu cuenta corriente.", para: "personas naturales y empresas con cuenta corriente", monto: "desde 2 SMMLV, según tu capacidad de pago", plazo: "uso hasta 30 días; el cupo tiene vigencia de 1 año", tasa: "desde IBR + 4,9 % E.A., según el perfil del cliente", garantia: "la define el banco en el estudio de crédito; en empresas, los socios firman como deudores solidarios", pagos: "al cubrir el sobregiro", nota: "" }],
-];
-
-// Grupos que se muestran como listas. Pyme va primero y en el orden en que más se consulta.
-export const BANCA_GRUPOS = [
-  ["Pymes", ["Capital de trabajo", "Inversión", "Cupo de tesorería", "Cupo virtual", "Compra de cartera", "Compra cartera agro", "Crédito verde", "Cupo de cesantías", "Sobregiro"]],
-  ["Personas naturales", ["Vivienda VIS", "Vivienda No VIS", "Remodelación", "Crédito para vehículos", "Libre destinación", "Libranza libre inversión", "Libranza compra deudas", "Tarjetas de crédito"]],
-];
 // Docencia: asignaturas certificadas por el ITM (Facultad de Ciencias Económicas y Administrativas), ofrecidas como conferencia o taller.
 // [nombre, enfoque, descripción]. Mismo texto de la sección Docencia de la web.
 export const DOCENCIA = [
@@ -162,10 +132,9 @@ export const DOCENCIA = [
   ["Valoración de Empresas", "Cuánto vale tu negocio", "Entender qué decisiones aumentan el valor de tu empresa y preparar los números antes de buscar socios, crédito o inversión."],
 ];
 
-// Los tres paquetes del catálogo, en este orden en la web, el bot y Meta.
+// Los paquetes del catálogo, en este orden en la web, el bot y Meta.
 export const PAQUETES = [
   { id: "consultoria", titulo: "Consultoría empresarial", boton: "💼 Consultoría" },
-  { id: "gerencia", titulo: "Gerencia bancaria", boton: "🏦 Gerencia bancaria" },
   { id: "docencia", titulo: "Docencia", boton: "🎓 Docencia" },
 ];
 const slugCat = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -176,84 +145,8 @@ export function seccionesPaquete(id) {
     { title: "Gestión Comercial", ids: SERVICIOS_COMERCIAL.map((_, i) => `c0${i + 1}`) },
     { title: "Productividad Laboral", ids: SERVICIOS_PRODUCTIVIDAD.map((_, i) => `p0${i + 1}`) },
   ];
-  if (id === "gerencia") return BANCA_GRUPOS.map(([g, ns]) => ({ title: g, ids: ns.map((n) => `b-${slugCat(n)}`) }));
   if (id === "docencia") return [{ title: "Docencia ITM", ids: DOCENCIA.map(([n]) => `doc-${slugCat(n)}`) }];
   return [];
-}
-
-const bancaIdx = (nombre) => BANCA.findIndex((b) => b[1] === nombre);
-const grupoDe = (i) => BANCA_GRUPOS.findIndex(([, ns]) => ns.includes(BANCA[i][1]));
-
-function bancaMenu() {
-  return {
-    type: "button",
-    header: cabecera("banca", true),
-    body: { text: "*Banco Agrario de Colombia*\n\nTenemos líneas de crédito a la medida de tus necesidades, para tu negocio o para ti. Te cuento el monto, el plazo, la tasa, la garantía y los documentos de cada una.\n\n🕗 " + HORARIO_BANCO + "\n\n¿Para quién es el crédito?" },
-    footer: { text: "Aplican términos y condiciones del banco" },
-    action: { buttons: [
-      { type: "reply", reply: { id: "bg0", title: "🏢 Pymes" } },
-      { type: "reply", reply: { id: "bg1", title: "👤 Personas" } },
-      { type: "reply", reply: { id: "menu", title: "⬅️ Inicio" } },
-    ] },
-  };
-}
-
-function bancaGrupo(g) {
-  const [titulo, nombres] = BANCA_GRUPOS[g];
-  return {
-    type: "list",
-    header: { type: "text", text: titulo },
-    body: { text: g === 0
-      ? "Créditos para negocios y empresas de todos los sectores, desde los que venden $50 millones al año.\n\n" + TASA_PYME + "\n\n¿Qué necesitas financiar?"
-      : "Créditos para tu casa, tu vehículo y tus proyectos personales.\n\n¿Cuál te interesa?" },
-    footer: { text: "Aplican términos y condiciones del banco" },
-    action: {
-      button: "Ver créditos",
-      sections: [{ title: titulo, rows: nombres.map((n) => {
-        const i = bancaIdx(n);
-        return { id: `b${i}`, title: BANCA[i][1], description: BANCA[i][2] };
-      }) }],
-    },
-  };
-}
-
-function bancaProducto(i) {
-  const [, nombre, necesidad, c] = BANCA[i];
-  const cond = c.monto
-    ? `${c.que}\n\n💰 *Condiciones*\n• Monto: ${c.monto}.\n• Plazo: ${c.plazo}.\n• Tasa: ${c.tasa}.\n• Garantía: ${c.garantia}.\n• Pagos: ${c.pagos}.\n• Para: ${c.para}.` + (c.nota ? `\n${c.nota}` : "")
-    : `${necesidad}\n\n💰 *Condiciones*\nMonto, plazo, tasa y garantía dependen de tu perfil. Revisa los documentos y te las confirmamos en el estudio.`;
-  return (
-    `🏦 *${nombre}* · Banco Agrario\n\n${cond}\n\n📝 Solicita tu crédito en línea: ${SOLICITUD_CREDITO}\n\n` + NOTA_BANCO
-  );
-}
-
-// Documentos para crédito de empresas: lista dada por David (2026-12-02).
-export const DOCS_EMPRESA = [
-  "Declaración de renta 2025 y 2024",
-  "Estados financieros a diciembre de 2025 y 2024, y a septiembre de 2026",
-  "Declaraciones de IVA de 2026 y de 2025",
-  "Certificado de Cámara de Comercio",
-  "Composición accionaria",
-  "Declaración de renta 2025 y 2024 de los socios, con sus anexos (los socios firman como deudores solidarios)",
-];
-
-// Personas naturales (dicho por David, 2026-12-02).
-export const DOCS_ASALARIADO = ["Carta laboral", "Colillas de pago", "Declaración de renta 2025", "Certificado de ingresos y retenciones"];
-export const DOCS_INDEPENDIENTE = ["Declaración de renta 2025", "Soportes de tus ingresos", "Registro de Cámara de Comercio, si tienes negocio"];
-
-function bancaDocumentos(i) {
-  const [grupo, nombre] = BANCA[i];
-  const empresa = grupo === "Empresas" && nombre !== "Crédito para vehículos";
-  const lista = empresa
-    ? "Para empresas, el banco pide:\n" + DOCS_EMPRESA.map((d) => "• " + d).join("\n") + "\n\n" +
-      "Si eres persona natural con negocio: declaración de renta 2025, soportes de ingresos y Cámara de Comercio.\n\n"
-    : "*Si eres asalariado:*\n" + DOCS_ASALARIADO.map((d) => "• " + d).join("\n") + "\n\n" +
-      "*Si eres independiente:*\n" + DOCS_INDEPENDIENTE.map((d) => "• " + d).join("\n") + "\n\n" +
-      "En los dos casos lleva tu documento de identidad y cuéntanos el monto que necesitas.\n\n";
-  return `📄 *Envíame la documentación · ${nombre}*\n\n` + lista +
-    "📍 *Cómo entregarlos:* llévalos a la oficina del Banco Agrario en " + OFICINA_BANCO + ", donde te atendemos personalmente, o envíalos al correo " + CORREO_BANCO + " indicando el crédito que te interesa.\n\n" +
-    "📝 También puedes iniciar la solicitud en línea: " + SOLICITUD_CREDITO + "\n\n" +
-    "🕗 " + HORARIO_BANCO;
 }
 
 const davidLink = (msg) => process.env.DAVID_WA
@@ -270,7 +163,6 @@ function dudaTexto(tema) {
 const temaDuda = (id) => {
   const k = id.slice(1);
   if (k === "f") return "Fábricas de Productividad";
-  if (/^b\d{1,2}$/.test(k) && BANCA[+k.slice(1)]) return BANCA[+k.slice(1)][1] + " del Banco Agrario";
   if (/^c\d$/.test(k) && SERVICIOS_COMERCIAL[+k[1]]) return SERVICIOS_COMERCIAL[+k[1]][0];
   if (/^p\d$/.test(k) && SERVICIOS_PRODUCTIVIDAD[+k[1]]) return SERVICIOS_PRODUCTIVIDAD[+k[1]][0];
   return null;
@@ -280,11 +172,6 @@ const dudaBtn = (k) => ({ id: "q" + k, title: "💬 Tengo una duda" });
 // ---------- Navegación por bloques (pedido de David, 2026-12-02) ----------
 // Inicio en tres bloques; después, dos nodos por nivel y un botón para volver. Liviano a la vista, completo en contenido.
 const INSCRIPCION = "https://www.innpulsacolombia.com/portfolio/fabricas-de-productividad/";
-export const CORREO_BANCO = "David.arteaga@bancoagrario.gov.co";
-export const OFICINA_BANCO = "Calle 44 #84-11 (San Juan), barrio La América, Medellín";
-// Enlace oficial de solicitud digital del Banco Agrario (referido de David, el mismo de la web).
-export const SOLICITUD_CREDITO = "https://digital.bancoagrario.gov.co/api/campaigns/referral/becccfce-e436-49ed-a6e1-1389fb0f59ee";
-
 function inicio(nombre = "", primera = false) {
   return {
     type: "button",
@@ -292,8 +179,8 @@ function inicio(nombre = "", primera = false) {
     body: { text: primera ? saludo(nombre) : "¿En qué te ayudo? Elige un bloque o escríbeme lo que necesitas 👇" },
     footer: { text: "Vender más y producir mejor" },
     action: { buttons: [
-      { type: "reply", reply: { id: "banca", title: "🏦 Banco Agrario" } },
       { type: "reply", reply: { id: "fabricas", title: "🏭 Fábricas" } },
+      { type: "reply", reply: { id: "dx", title: "📊 Diagnóstico" } },
       { type: "reply", reply: { id: "mas", title: "💼 Asesoría y más" } },
     ] },
   };
@@ -324,7 +211,7 @@ const MAS = {
   },
 };
 
-// Fábricas por línea (Ventas o Productividad Laboral). Separado por completo del Banco Agrario.
+// Fábricas por línea (Ventas o Productividad Laboral).
 // Entrada de la línea → requisitos y diagnóstico gratis → cinco temas en orden → comenzar ya.
 const TEMAS = ["En qué me ayuda", "Qué me promete", "Cómo se hace", "Qué voy a lograr", "Regístrate"];
 const REQUISITOS_FPS =
@@ -610,7 +497,7 @@ export function catalogoMensaje(conectado = !!process.env.WHATSAPP_CATALOG) {
   return {
     type: "button",
     header: { type: "image", image: { link: IMG("bienvenida") } },
-    body: { text: "🛍️ *Catálogo David Arteaga®*\n\nTres paquetes, para que encuentres rápido lo que necesitas:\n\n💼 *Consultoría empresarial:* Fábricas de Productividad, Gestión Comercial y Productividad Laboral.\n🏦 *Gerencia bancaria:* créditos del Banco Agrario para tu empresa o para ti.\n🎓 *Docencia:* conferencias y talleres de la Facultad de Ciencias Económicas y Administrativas del ITM.\n\n¿Cuál quieres ver?" + (conectado ? "" : "\n\nTambién en: " + SITE + "/catalogo/") },
+    body: { text: "🛍️ *Catálogo David Arteaga®*\n\nDos paquetes, para que encuentres rápido lo que necesitas:\n\n💼 *Consultoría empresarial:* Fábricas de Productividad, Gestión Comercial y Productividad Laboral.\n🎓 *Docencia:* conferencias y talleres de la Facultad de Ciencias Económicas y Administrativas del ITM.\n\n¿Cuál quieres ver?" + (conectado ? "" : "\n\nTambién en: " + SITE + "/catalogo/") },
     action: { buttons: PAQUETES.map((p) => ({ type: "reply", reply: { id: `cat-${p.id}`, title: p.boton } })) },
   };
 }
@@ -621,8 +508,8 @@ export function paqueteMensaje(id, conectado = !!process.env.WHATSAPP_CATALOG) {
   return {
     type: "product_list",
     header: { type: "text", text: p.titulo },
-    body: { text: id === "gerencia" ? "Créditos del Banco Agrario de Colombia. Toca uno para ver el detalle y escríbeme si te interesa." : "Toca uno para ver el detalle y escríbeme si te interesa." },
-    footer: { text: id === "gerencia" ? "Aplican términos y condiciones" : id === "consultoria" ? "David Arteaga® · Consultor" : "David Arteaga® · Docente ITM" },
+    body: { text: "Toca uno para ver el detalle y escríbeme si te interesa." },
+    footer: { text: id === "consultoria" ? "David Arteaga® · Consultor" : "David Arteaga® · Docente ITM" },
     action: { catalog_id: CATALOG_ID(), sections: seccionesPaquete(id).map((s) => ({ title: s.title.slice(0, 24), product_items: s.ids.map((r) => ({ product_retailer_id: r })) })) },
   };
 }
@@ -634,21 +521,17 @@ export function desdeCatalogo(rid) {
   if (/^doc-/.test(rid)) return "charlas";
   let m = /^([cp])0(\d)$/.exec(rid);
   if (m) return `${m[1]}${+m[2] - 1}`;
-  m = /^b-(.+)$/.exec(rid);
-  if (m) {
-    const i = BANCA.findIndex(([, n]) => slugCat(n) === m[1]);
-    if (i >= 0) return `b${i}`;
-  }
+  if (/^b-/.test(rid)) return "banca";
   return null;
 }
 async function sendCatalogo(to) {
   return sendInteractive(to, catalogoMensaje());
 }
-const PAQUETE_WEB = { consultoria: "consultoria", gerencia: "gerencia", docencia: "docencia" };
+const PAQUETE_WEB = { consultoria: "consultoria", docencia: "docencia" };
 async function sendPaquete(to, id) {
   const m = paqueteMensaje(id);
   if (m) return sendInteractive(to, m);
-  const sig = { consultoria: { id: "fabricas", title: "🏭 Fábricas" }, gerencia: { id: "banca", title: "🏦 Banco Agrario" }, docencia: { id: "charlas", title: "🎤 Conferencias" } }[id];
+  const sig = { consultoria: { id: "fabricas", title: "🏭 Fábricas" }, docencia: { id: "charlas", title: "🎤 Conferencias" } }[id];
   return sendButtons(to, "Mira el paquete completo aquí:\n" + SITE + "/catalogo/#" + PAQUETE_WEB[id], [sig, MENU_INICIO]);
 }
 
@@ -758,14 +641,7 @@ function rutaPortafolio(text) {
   const m = norm(text).match(/quiero informacion sobre (.+)$/);
   if (!m) return null;
   const t = m[1];
-  const sinNombre = (n) => norm(n).replace(/^credito (de |para )?/, "");
-  const banca = BANCA.findIndex(([, n]) => t.startsWith(sinNombre(n)) || t.includes(sinNombre(n)));
-  if (/banco agrario/.test(t) && banca >= 0) return `b${banca}`;
-  if (/banco agrario/.test(t)) {
-    if (/obligaciones/.test(t)) return `b${BANCA.findIndex((b) => b[1] === "Libranza compra deudas")}`;
-    if (/libranza/.test(t)) return `b${BANCA.findIndex((b) => b[1] === "Libranza libre inversión")}`;
-    return "banca";
-  }
+  if (/banco agrario/.test(t)) return "banca";
   const c = COMERCIAL.findIndex((n) => t.startsWith(norm(n)));
   if (c >= 0) return `c${c}`;
   const pr = PRODUCTIVIDAD.findIndex((n) => t.startsWith(norm(n)));
@@ -789,9 +665,7 @@ export function route(text) {
   if (text.length < 80) {
     if (/^(men[uú]|inicio)$/i.test(text)) return "menu";
     const t = norm(text);
-    const b = BANCA.findIndex(([, n]) => n.length > 8 && t.includes(norm(n)));
-    if (b >= 0) return `b${b}`;
-    if (/\bpyme|empresa.*credito|credito.*empresa/.test(t)) return "bg0";
+    if (/empresa.*credito|credito.*empresa/.test(t)) return "banca";
     for (const [re, id] of RUTAS) if (re.test(text)) return id;
   }
   if (SALUDOS.test(text) && text.length < 40) return "saludo";
@@ -806,7 +680,8 @@ async function doAction(from, contact, id) {
   if (id === "menu") return sendInteractive(from, inicio());
   if (id === "mas") return sendInteractive(from, MAS);
   if (id === "catalogo") return sendCatalogo(from);
-  if (/^cat-(consultoria|gerencia|docencia)$/.test(id)) return sendPaquete(from, id.slice(4));
+  if (/^cat-gerencia$/.test(id)) return sendButtons(from, SIN_BANCA, [{ id: "fabricas", title: "🏭 Fábricas" }, MENU_INICIO]);
+  if (/^cat-(consultoria|docencia)$/.test(id)) return sendPaquete(from, id.slice(4));
   if (id === "fabricas") return sendInteractive(from, fabricasInicio());
   if (/^f[cp]([0-4]|i|r|d)$/.test(id)) {
     const t = fabricasTema(id[1], /\d/.test(id[2]) ? +id[2] : id[2]);
@@ -814,12 +689,6 @@ async function doAction(from, contact, id) {
     if (id[2] === "4") await notifyOwner(from, fullName, `Fábricas: vio el registro (${LINEAS[id[1]].nombre})`);
     if (id[2] === "d") await notifyOwner(from, fullName, `Fábricas: SOLICITA DIAGNÓSTICO GRATIS (${LINEAS[id[1]].nombre})`);
     return;
-  }
-  if (/^d\d{1,2}$/.test(id) && BANCA[+id.slice(1)]) {
-    const i = +id.slice(1);
-    const g = grupoDe(i);
-    await sendButtons(from, bancaDocumentos(i), [dudaBtn(`b${i}`), { id: `bg${g < 0 ? 0 : g}`, title: "⬅️ Otros créditos" }, MENU_INICIO]);
-    return notifyOwner(from, fullName, `pidió documentos de ${BANCA[i][1]}`);
   }
 
   if (id === "dx") {
@@ -838,15 +707,9 @@ async function doAction(from, contact, id) {
     return notifyOwner(from, fullName, resumen);
   }
 
-  if (id === "banca") return sendInteractive(from, bancaMenu());
-  if (/^bg\d$/.test(id) && BANCA_GRUPOS[+id[2]]) return sendInteractive(from, bancaGrupo(+id[2]));
-  if (/^b\d{1,2}$/.test(id) && BANCA[+id.slice(1)]) {
-    const i = +id.slice(1);
-    const g = grupoDe(i);
-    await sendButtons(from, bancaProducto(i),
-      [{ id: `d${i}`, title: "📄 Enviar documentos" }, dudaBtn(`b${i}`), { id: `bg${g < 0 ? 0 : g}`, title: "⬅️ Otros créditos" }], "banca");
-    return notifyOwner(from, fullName, `consulta de banca: ${BANCA[i][1]}`);
-  }
+  // Créditos: David ya no está vinculado al Banco Agrario (desde el 23-dic-2026). Los botones viejos de banca
+  // (banca, bg0, b3, d3…) llegan aquí y reciben este aviso.
+  if (id === "banca" || /^(bg|b|d)\d{1,2}$/.test(id)) return sendButtons(from, SIN_BANCA, [{ id: "fabricas", title: "🏭 Fábricas" }, { id: "mas", title: "💼 Asesoría y más" }, MENU_INICIO]);
 
   if (id === "comercial") return sendInteractive(from, serviciosLista("c"));
   if (id === "productividad") return sendInteractive(from, serviciosLista("p"));

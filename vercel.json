@@ -38,7 +38,7 @@
     },
     {
       "source": "/banca",
-      "destination": "/catalogo/#banca",
+      "destination": "/catalogo/",
       "permanent": false
     },
     {

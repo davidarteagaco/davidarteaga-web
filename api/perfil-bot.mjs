@@ -10,13 +10,11 @@ const NOMBRE = "David Arteaga Gerente Comercial";
 const FOTO = "https://www.davidarteaga.co/media/whatsapp/perfil-bot-304.jpg";
 
 export const PERFIL = {
-  about: "Asistente de David Arteaga®. Consultoría empresarial, Fábricas de Productividad y Banco Agrario. Responde las 24 horas.",
+  about: "Asistente de David Arteaga®. Consultoría empresarial y Fábricas de Productividad. Responde las 24 horas.",
   description: [
     "Ayudo a las empresas a vender más y producir mejor: método, estrategia y ejecución.",
-    "Este asistente responde sobre Gestión Comercial, Productividad Laboral, Fábricas de Productividad y Sostenibilidad, créditos del Banco Agrario y conferencias.",
-    "Consultoría: lunes a viernes de 12 m a 2 p. m. (horario de receso bancario) y de 6 a 8 p. m.; sábados de 7 a. m. a 6 p. m. para Fábricas.",
-    "Gerencia bancaria (Banco Agrario): lunes a viernes de 7 a. m. a 5 p. m.",
-    "Correo del banco: David.arteaga@bancoagrario.gov.co",
+    "Este asistente responde sobre Gestión Comercial, Productividad Laboral, Fábricas de Productividad y Sostenibilidad y conferencias.",
+    "Consultoría: lunes a viernes de 12 m a 2 p. m. y de 6 a 8 p. m.; sábados de 7 a. m. a 6 p. m. para Fábricas.",
   ].join("\n"),
   email: "contacto@davidarteaga.co",
   websites: ["https://www.davidarteaga.co/", "https://www.instagram.com/davidarteaga.co/"],
