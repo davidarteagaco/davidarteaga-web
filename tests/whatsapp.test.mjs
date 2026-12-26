@@ -61,7 +61,7 @@ test("saludo muestra bienvenida y menú", async () => {
   assert.equal(i.type, "button");
   assert.match(i.header.image.link, /\/media\/bot\/bienvenida\.jpg$/);
   assert.match(i.body.text, /Hola, Ana/);
-  assert.deepEqual(i.action.buttons.map((b) => b.reply.id), ["banca", "fabricas", "mas"]);
+  assert.deepEqual(i.action.buttons.map((b) => b.reply.id), ["fabricas", "dx", "mas"]);
   sent.forEach(checkLimits);
 });
 
@@ -125,7 +125,7 @@ test("ids manipulados vuelven al menú", async () => {
   reset();
   await bot.handleMessage(tap("dx9"), contact);
   await bot.handleMessage(tap("ag9"), contact);
-  assert.ok(sent.every((m) => m.interactive?.action?.buttons?.[0]?.reply?.id === "banca"), "vuelve al inicio");
+  assert.ok(sent.every((m) => m.interactive?.action?.buttons?.[0]?.reply?.id === "fabricas"), "vuelve al inicio");
 });
 
 test("todas las respuestas del menú respetan los límites", async () => {
@@ -161,44 +161,22 @@ test("hablar con David entrega el enlace a su WhatsApp personal", async () => {
   assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
 });
 
-test("portafolio: 7 servicios comerciales, 6 de productividad y 17 de banca", () => {
+test("portafolio: 7 servicios comerciales y 6 de productividad; sin banca", () => {
   assert.equal(bot.COMERCIAL.length, 7);
   assert.equal(bot.PRODUCTIVIDAD.length, 6);
-  assert.equal(bot.BANCA.length, 17);
-  for (const [, n, d] of bot.BANCA) { assert.ok(n.length <= 24, n); assert.ok(d.length <= 72, d); }
+  assert.equal(bot.BANCA, undefined);
 });
 
-test("banca: grupos, listas, fichas y aviso a David", async () => {
-  reset();
-  await bot.handleMessage(tap("banca"), contact);
-  assert.equal(sent[0].interactive.type, "button");
-  sent.forEach(checkLimits);
-  let filas = 0;
-  for (let g = 0; g < bot.BANCA_GRUPOS.length; g++) {
+test("créditos: David ya no gestiona productos bancarios; botones viejos reciben el aviso", async () => {
+  for (const id of ["banca", "bg0", "bg1", "b0", "b10", "d3", "d10", "cat-gerencia"]) {
     reset();
-    await bot.handleMessage(tap("bg" + g), contact);
-    assert.equal(sent[0].interactive.type, "list");
+    await bot.handleMessage(tap(id), contact);
+    assert.equal(sent.length, 1, id);
     sent.forEach(checkLimits);
-    const rows = sent[0].interactive.action.sections.flatMap((s) => s.rows);
-    assert.ok(rows.length <= 10);
-    filas += rows.length;
-  }
-  assert.equal(filas, bot.BANCA.length);
-  for (let i = 0; i < bot.BANCA.length; i++) {
-    reset();
-    await bot.handleMessage(tap("b" + i), contact);
-    await bot.handleMessage(tap("d" + i), contact);
-    sent.forEach(checkLimits);
-    const body = sent.map((m) => m.text?.body || m.interactive?.body?.text).join("\n");
-    assert.match(body, /sujeto a estudio y aprobación/);
-    assert.match(body, /Aplican términos y condiciones del Banco Agrario de Colombia/);
-    assert.match(body, /lunes a viernes, de 7:00 a. m. a 12:00 m. y de 2:00 p. m. a 5:00 p. m./);
-    assert.ok(body.includes(bot.CORREO_BANCO), "correo para documentos");
-    assert.ok(body.includes(bot.SOLICITUD_CREDITO), "enlace de solicitud");
-    const [grupo, nombre] = bot.BANCA[i];
-    if (grupo === "Empresas" && nombre !== "Crédito para vehículos") assert.match(body, /IBR \+ 4,9 % E\.A\./);
-    else assert.doesNotMatch(body, /IBR/);
-    assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
+    const t = sent[0].interactive.body.text;
+    assert.equal(t, bot.SIN_BANCA, id);
+    assert.doesNotMatch(t, /Banco Agrario|bancoagrario|IBR/, id);
+    assert.equal(sent[0].interactive.action.buttons[0].reply.id, "fabricas", id);
   }
 });
 
@@ -232,27 +210,21 @@ test("fábricas: dos líneas; entrada, requisitos y diagnóstico gratis, cinco t
   assert.match(bot.NOTA_FPS, /iNNpulsa Colombia, operado en Antioquia por la Cámara de Comercio de Medellín para Antioquia/);
 });
 
-test("banca no mezcla Fábricas", async () => {
-  for (const id of ["banca", "bg0", "bg1", "b10", "d10", "b3", "d3"]) {
+test("ningún mensaje del menú menciona el Banco Agrario", async () => {
+  for (const id of ["menu", "mas", "fabricas", "catalogo", "cat-consultoria", "cat-docencia", "comercial", "productividad", "charlas"]) {
     reset();
     await bot.handleMessage(tap(id), contact);
-    const body = sent.map((m) => [m.text?.body, m.interactive?.body?.text, ...(m.interactive?.action?.sections || []).flatMap((s) => s.rows.map((r) => r.title + r.description))].join(" ")).join(" ");
-    assert.doesNotMatch(body, /Fábricas|iNNpulsa|extensionista/, id);
+    const body = sent.map((m) => JSON.stringify(m)).join(" ");
+    assert.doesNotMatch(body, /Banco Agrario|bancoagrario|Gerencia bancaria/, id);
   }
 });
 
 test("enlaces del portafolio llegan al servicio o producto correcto", () => {
   const r = (t) => bot.route("Hola David, quiero información sobre " + t);
-  assert.equal(r("Cupo de tesorería del Banco Agrario"), "b0");
-  assert.equal(r("Libranza compra de obligaciones del Banco Agrario"), "b8");
-  assert.equal(r("Libranza libre inversión del Banco Agrario"), "b9");
-  assert.equal(r("Crédito de libre destinación del Banco Agrario"), "b7");
-  assert.equal(r("Vivienda No VIS del Banco Agrario"), "b4");
-  assert.equal(r("Vivienda VIS del Banco Agrario"), "b3");
+  assert.equal(r("Cupo de tesorería del Banco Agrario"), "banca");
   assert.equal(r("Embudo de ventas y ciclo comercial"), "c3");
   assert.equal(r("Análisis de cargas laborales"), "p1");
-  assert.equal(bot.route("Necesito capital de trabajo"), "b10");
-  assert.equal(bot.route("Crédito para mi pyme"), "bg0");
+  assert.equal(bot.route("Crédito para mi empresa"), "banca");
   assert.equal(bot.route("Necesito un crédito"), "banca");
 });
 
@@ -298,37 +270,6 @@ test("sin listas numeradas ni contadores en ningún mensaje", async () => {
   }
 });
 
-test("embudo Pyme: banca → Pymes → crédito con condiciones → documentos con oficina y correo", async () => {
-  reset();
-  await bot.handleMessage(tap("banca"), contact);
-  assert.deepEqual(sent[0].interactive.action.buttons.map((b) => b.reply.id), ["bg0", "bg1", "menu"]);
-  reset();
-  await bot.handleMessage(tap("bg0"), contact);
-  const rows = sent[0].interactive.action.sections[0].rows;
-  assert.equal(rows[0].title, "Capital de trabajo");
-  reset();
-  await bot.handleMessage(tap(rows[0].id), contact);
-  const ficha = sent.find((m) => m.interactive).interactive;
-  for (const k of ["Monto", "Plazo", "Tasa", "Garantía"]) assert.match(ficha.body.text, new RegExp("• " + k + ": "));
-  assert.deepEqual(ficha.action.buttons.map((b) => b.reply.title), ["📄 Enviar documentos", "💬 Tengo una duda", "⬅️ Otros créditos"]);
-  reset();
-  await bot.handleMessage(tap(ficha.action.buttons[0].reply.id), contact);
-  const docs = sent.find((m) => m.interactive).interactive.body.text;
-  for (const d of bot.DOCS_EMPRESA) assert.ok(docs.includes(d), d);
-  assert.ok(docs.includes(bot.CORREO_BANCO));
-  assert.match(docs, /oficina del Banco Agrario/);
-  assert.ok(docs.includes(bot.OFICINA_BANCO));
-  assert.equal(sent.filter((m) => m.to !== "573000000000").length, 1, "documentos en un solo mensaje");
-});
-
-test("documentos de personas: asalariado e independiente", async () => {
-  reset();
-  await bot.handleMessage(tap("d3"), contact);
-  const docs = sent.find((m) => m.interactive).interactive.body.text;
-  for (const d of [...bot.DOCS_ASALARIADO, ...bot.DOCS_INDEPENDIENTE]) assert.ok(docs.includes(d), d);
-  assert.doesNotMatch(docs, /Composición accionaria/);
-});
-
 test("servicios: lista por necesidad y ficha con cita o duda", async () => {
   reset();
   await bot.handleMessage(tap("comercial"), contact);
@@ -343,12 +284,12 @@ test("servicios: lista por necesidad y ficha con cita o duda", async () => {
   assert.ok(sent.some((m) => m.to === "573000000000"), "aviso al dueño");
 });
 
-test("catálogo: tres paquetes y lista de productos por paquete", async () => {
+test("catálogo: dos paquetes y lista de productos por paquete", async () => {
   const m = await import("../api/whatsapp.mjs");
   const menu = m.catalogoMensaje(true);
   assert.equal(menu.type, "button");
   assert.ok(menu.body.text.length <= 1024);
-  assert.deepEqual(menu.action.buttons.map((b) => b.reply.id), ["cat-consultoria", "cat-gerencia", "cat-docencia"]);
+  assert.deepEqual(menu.action.buttons.map((b) => b.reply.id), ["cat-consultoria", "cat-docencia"]);
   for (const b of menu.action.buttons) assert.ok(b.reply.title.length <= 20, b.reply.title);
   for (const p of m.PAQUETES) {
     const l = m.paqueteMensaje(p.id, true);
@@ -364,7 +305,7 @@ test("catálogo: cada producto del feed lleva a su ficha en el bot", async () =>
   const m = await import("../api/whatsapp.mjs");
   const fs = await import("node:fs");
   const ids = fs.readFileSync(new URL("../catalogo/feed.csv", import.meta.url), "utf8").trim().split("\n").slice(1).map((l) => l.split(",")[0].replace(/"/g, ""));
-  assert.equal(ids.length, 39);
+  assert.equal(ids.length, 22);
   for (const id of ids) assert.ok(m.desdeCatalogo(id), id);
   const enPaquetes = m.PAQUETES.flatMap((p) => m.seccionesPaquete(p.id).flatMap((s) => s.ids));
   assert.deepEqual([...enPaquetes].sort(), [...ids].sort(), "cada producto está en un paquete");

@@ -11,7 +11,6 @@ export const MENSAJES = {
   herramientas: "Hola David, calculé los indicadores de mi empresa en tu página y quiero revisarlos contigo.",
   whatsapp: "Hola David, vengo de tu página web.",
   directo: "Hola David, vengo de tu página web.",
-  banca: "Hola David, quiero información sobre los créditos del Banco Agrario.",
 };
 
 export function destinoWhatsApp(m, o) {
